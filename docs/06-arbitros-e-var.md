@@ -18,8 +18,9 @@
 | Associação nacional de árbitros (uma por país) | Os árbitros do país | Forma, avalia e nomeia os árbitros para as três ligas do país |
 
 1. **Presidente da IRRF**: eleito pelas associações nacionais, um voto cada, em mandatos de 4 anos, no máximo 2 seguidos.
-2. **Financiamento**: as federações nacionais pagam taxas de arbitragem à associação do país, que paga aos árbitros. A ERU, a ARC e a WRF pagam as taxas dos jogos das suas competições. As contas e os salários dos árbitros são públicos.
-3. **Dimensão por país** (proposta de projeto): cada país tem cerca de 26 jogos por semana (8 da Platinum, 8 da Silver e 10 da Bronze). Isso pede cerca de 40 árbitros, 80 assistentes e 20 videoárbitros por país. Os 4.ºs árbitros saem da lista de árbitros. Os cronometristas são pessoal da associação e não são modelados individualmente.
+2. **Presidente de uma associação nacional**: eleito pelos árbitros filiados e pela federação nacional do país, em mandatos de 4 anos, no máximo 2 seguidos.
+3. **Financiamento**: as federações nacionais pagam taxas de arbitragem à associação do país, que paga aos árbitros. A ERU, a ARC e a WRF pagam as taxas dos jogos das suas competições. As contas e os salários dos árbitros são públicos.
+4. **Dimensão por país** (proposta de projeto): cada país tem cerca de 26 jogos por semana (8 da Platinum, 8 da Silver e 10 da Bronze). Isso pede cerca de 40 árbitros, 80 assistentes e 20 videoárbitros por país. Os 4.ºs árbitros saem da lista de árbitros. Os cronometristas são pessoal da associação e não são modelados individualmente.
 
 ## A equipa de arbitragem
 
@@ -97,7 +98,7 @@ Em cada lance, o motor calcula a probabilidade de o árbitro decidir bem:
 4. **Sem castigo por erro**: um erro grave não deixa o árbitro fora dos jogos. Pesa apenas na nota da época.
 5. **Lista internacional**: os melhores de cada país, escolhidos pela IRRF, apitam as competições continentais e as de seleções.
 6. **Reforma**: quando a condição física cai abaixo do que a categoria exige, normalmente entre os 45 e os 50 anos.
-7. **Depois de arbitrar**: um ex-árbitro pode ocupar cargos nas associações, nas federações e nas entidades, incluindo a presidência (cumpre sempre a regra dos 10 anos sem funções num clube).
+7. **Depois de arbitrar**: um ex-árbitro pode ocupar cargos nas associações, nas federações e nas entidades, incluindo a presidência (cumpre sempre a regra dos 10 anos sem funções num clube). Pode também ser comentador de arbitragem na TV e nos canais de debate. Nunca pode ser treinador.
 
 ## Nomeações
 
@@ -112,7 +113,7 @@ A corrupção é um tema fora do campo: é rara, é escondida, e quando é desco
 1. **Quem corrompe**: dirigentes de clube com propensão para isso (atributo oculto) procuram árbitros com integridade baixa.
 2. **Efeito no jogo**: um árbitro corrompido inclina as decisões marginais a favor de quem o corrompeu. O motor regista essas decisões como verdade, mesmo que ninguém saiba.
 3. **Descoberta**: os jornais de investigação e as auditorias da IRRF podem descobrir o caso ao longo do tempo. Quanto mais casos, mais fácil descobrir.
-4. **Sanções**: o árbitro é suspenso ou irradiado pela IRRF; o dirigente é irradiado e o clube é castigado pela federação nacional.
+4. **Sanções**: o árbitro é suspenso ou irradiado pela IRRF. O clube perde pontos e o caso vai ao Rugball Arbitration Court, que pode irradiar o dirigente e, conforme a gravidade, descer o clube de divisão. Os resultados dos jogos mantêm-se.
 
 ## Arbitragem nos media
 
@@ -122,6 +123,4 @@ A corrupção é um tema fora do campo: é rara, é escondida, e quando é desco
 
 ## Decisões em aberto
 
-- [ ] **Associação nacional de árbitros**: o presidente é eleito pelos árbitros filiados, em mandatos de 4 anos, no máximo 2 seguidos?
-- [ ] **Castigo da corrupção para o clube**: proposta de perda de pontos na época em que o caso é provado. Os resultados dos jogos mantêm-se.
-- [ ] **Ex-árbitros noutras funções**: um ex-árbitro pode ser comentador de arbitragem na TV ou nos canais de debate? Pode tirar o curso de treinador? Proposta: comentador sim; treinador não, para manter as profissões separadas.
+- [ ] **Peso dos votos na eleição da associação nacional**: proposta de 70% para os árbitros filiados e 30% para a federação nacional, para a arbitragem continuar independente.

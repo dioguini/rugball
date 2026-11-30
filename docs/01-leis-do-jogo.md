@@ -84,7 +84,7 @@ Aplica-se a regra do futebol: camisola numerada, calções, meias, caneleiras e 
 
 Cada jogo tem um árbitro, dois árbitros assistentes, um 4.º árbitro, um cronometrista e um videoárbitro (VAR), em todas as ligas. Os árbitros são nomeados pela associação nacional de árbitros, membro da International Rugball Referees Federation (ver [Árbitros e VAR](06-arbitros-e-var.md)).
 
-1. **Árbitro**: tem autoridade total. Apita, dá a vantagem, mostra os cartões e sinaliza o tipo de cada golo (baixo ou alto).
+1. **Árbitro**: tem autoridade total. Apita, dá a vantagem, mostra os cartões e sinaliza o tipo de cada golo (baixo ou alto). Adia o jogo em condições meteorológicas extremas (ver [Meteorologia](07-meteorologia.md)).
 2. **Árbitros assistentes**: assinalam bola fora, fora de jogo e a posição da bola face à linha de terço nos remates com o pé à baliza alta.
 3. **4.º árbitro**: gere as substituições, a zona de suspensão e o tempo das suspensões com cartão azul.
 4. **Cronometrista**: o cronómetro para no instante em que a bola deixa de estar em jogo e volta a contar quando a bola volta a estar em jogo (Lei 7). O cronometrista supervisiona o cronómetro sob as indicações do árbitro.
@@ -103,10 +103,7 @@ O jogo tem duas partes de 10 minutos de tempo útil, com um intervalo de 1 minut
 4. **Fim de cada parte**: quando o cronómetro chega aos 10:00, a parte termina na primeira vez em que a bola deixar de estar em jogo, como no rugby. Um penálti assinalado antes desse momento é sempre marcado.
 5. **Sem descontos**: como o cronómetro só conta tempo útil, não há tempo de compensação.
 6. **Prolongamento** (só nas eliminatórias): após 1 minuto de pausa, duas partes de 3 minutos de tempo útil, com troca de campo e sem intervalo.
-7. **Momentos publicitários**: a publicidade só entra com o jogo parado e nunca interrompe uma jogada. Há três blocos de 1 minuto:
-   - no intervalo;
-   - antes do prolongamento;
-   - antes da série de penáltis.
+7. **Momento publicitário**: há um único bloco de publicidade, de 1 minuto, no intervalo. As pausas de 1 minuto antes do prolongamento e antes da série de penáltis não têm publicidade.
 
 ## Lei 8 — O início e o recomeço do jogo
 
@@ -135,16 +132,19 @@ Cada golo vale 1, na baliza baixa ou na alta. Ganha a equipa que marcar mais gol
 | Penálti (pé, da linha de terço) | Não permitido | Válido |
 | Diretamente de canto, lançamento lateral ou livre na zona de cabeça | Não válido | Não válido |
 | Qualquer outra parte do corpo (peito, coxa, ombro) | Não válido | Não válido |
-| **Autogolo (toque de um defensor, com qualquer parte do corpo, incluindo a mão)** | **Válido** | **Válido** |
+| **Autogolo (toque intencional de um defensor, com qualquer parte do corpo, incluindo a mão)** | **Válido** | **Válido** |
 
 1. **Golo na baliza baixa**: a bola passa inteira a linha de golo, entre os postes e por baixo da barra.
 2. **Golo na baliza alta**: a bola passa inteira por cima da barra, entre os postes ou o seu prolongamento.
-3. **Último toque**: o que conta é o último toque do atacante. Um desvio involuntário num adversário não anula o golo.
+3. **Último toque e desvios**: o que conta é o último toque do atacante. Um desvio involuntário num defensor não muda nada:
+   - uma cabeçada válida que bate num defensor e entra é golo do atacante;
+   - um remate inválido (por exemplo, com o pé na zona de cabeça) que bate num defensor e entra continua a não valer.
 4. **Posição do remate com o pé**: conta onde está a bola no momento do remate, não onde está o jogador.
-5. **Autogolo**: a bola que entra em qualquer das balizas por toque de um defensor, com qualquer parte do corpo, conta sempre como golo para o adversário.
-   - **Autogolo com a mão**: conta como autogolo. A sanção disciplinar pela mão (Lei 13) aplica-se na mesma.
-6. **Golo não válido**: se a bola entra mas o golo não vale, o jogo recomeça com pontapé de baliza para a equipa que defende (Lei 17).
-7. **Eliminatórias**: em caso de empate há prolongamento (Lei 7) e, se o empate continuar, uma série de penáltis (Lei 15).
+5. **Remate com o pé na zona de cabeça**: nunca é golo, mas não tem qualquer sanção (nem cartão, nem livre). Se a bola entrar, o jogo recomeça com pontapé de baliza; se não entrar, o jogo continua.
+6. **Autogolo**: quando o toque do defensor dá a entender que o desvio foi intencional (um alívio, uma cabeçada, uma receção, um passe), é autogolo. Vale sempre, em qualquer baliza e com qualquer parte do corpo.
+   - **Autogolo com a mão**: conta como autogolo e não há qualquer sanção pela mão.
+7. **Golo não válido**: se a bola entra mas o golo não vale, o jogo recomeça com pontapé de baliza para a equipa que defende (Lei 17).
+8. **Eliminatórias**: em caso de empate há prolongamento (Lei 7) e, se o empate continuar, uma série de penáltis (Lei 15).
 
 ## Lei 11 — O fora de jogo
 
@@ -243,11 +243,11 @@ Há canto quando a bola sai pela linha de golo depois de um toque de um defensor
 | Mínimo de jogadores em campo | 7 | 3 |
 | Idade mínima | 18 anos | 3 |
 | Duração | 2 × 10 min de tempo útil | 7 |
-| Intervalo (bloco publicitário) | 1 min | 7 |
+| Intervalo (único bloco publicitário) | 1 min | 7 |
 | Tempo máximo de festejo e regresso após golo | 10 s (excedido = cartão amarelo) | 7, 13 |
 | Paragem do cronómetro | imediata, sempre que a bola deixa de estar em jogo | 7 |
 | Prolongamento | 2 × 3 min de tempo útil, após 1 min de pausa | 7 |
-| Pausa antes da série de penáltis (bloco publicitário) | 1 min | 7 |
+| Pausa antes da série de penáltis (sem publicidade) | 1 min | 7 |
 | Sorteio | pedra, papel ou tesoura, à melhor de 3 | 8 |
 | Valor de cada golo | 1 | 10 |
 | Distância nos livres, cantos e pontapé de saída | 9,15 m | 8, 14, 18 |
@@ -271,9 +271,11 @@ Há canto quando a bola sai pela linha de golo depois de um toque de um defensor
 - **Pontapé de saída**: pode ir diretamente à baliza alta.
 - **Altura dos postes**: 7 m.
 - **Nome da entidade**: Rugball Laws Board.
+- **Desvios e autogolos**: desvio involuntário num defensor → conta o toque do atacante; toque que dá a entender intenção → autogolo. Remate com o pé na zona de cabeça nunca é golo e não tem sanção. Autogolo com a mão não tem sanção.
+- **Falta que provoca concussão**: vermelho com força excessiva, azul obrigatório com imprudência.
+- **Publicidade**: só no intervalo.
+- **Adiamento**: o árbitro adia o jogo em condições meteorológicas extremas.
 
 ### Em aberto
 
-- [ ] **Desvio de um remate inválido**: um atacante remata com o pé dentro da zona de cabeça (inválido) e a bola entra depois de tocar num defensor. Pela Lei 10.3 conta o toque do atacante (não vale); pela Lei 10.5 é autogolo (vale). Proposta: se o toque do defensor for um **desvio involuntário**, conta o toque do atacante e o golo não vale; se o defensor **jogou a bola deliberadamente** (alívio, cabeçada, receção), é autogolo e vale.
-- [ ] **Castigo pela falta que provoca concussão** (Lei 13.4): confirmar vermelho com força excessiva e azul obrigatório com imprudência.
-- [ ] **Publicidade dentro de cada parte**: além dos três blocos atuais, um bloco de 1 minuto em cada parte, na primeira bola parada depois dos 05:00. Como o cronómetro está parado, não tira tempo de jogo, mas atrasa o recomeço.
+- [ ] **Cabeçada dentro da zona de cabeça para a baliza alta**: a tabela da Lei 10 diz que a cabeçada em jogo corrido vale nas duas balizas, de qualquer ponto do campo. Isso inclui a cabeçada de dentro da zona de cabeça que passa por cima da barra (é o golo típico dos cabeceadores altos, ver Modelo de Jogador). Confirmar que se mantém.

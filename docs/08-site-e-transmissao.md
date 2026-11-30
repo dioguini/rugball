@@ -6,7 +6,7 @@
 
 1. **O site é a casa do Rugball**: resultados, classificações, fichas, finanças, notícias e diretos. As redes sociais vêm depois.
 2. **Tudo vem do motor**: o site só mostra o que está registado na simulação.
-3. **Em todas as línguas**: o site está em todas as línguas dos países com competições (ver [Comunicação Social](05-comunicacao-social-e-transmissoes.md#línguas)).
+3. **Em todas as línguas**: o site está em 13 línguas, as dos países com competições (ver [Comunicação Social](05-comunicacao-social-e-transmissoes.md#línguas)).
 4. **Na hora de quem vê**: todos os horários aparecem no fuso horário do visitante.
 5. **Vivo**: as páginas atualizam-se sozinhas quando um jogo acaba (resultado, classificação, estatísticas), sem ser preciso recarregar.
 6. **Rápido**: páginas leves que carregam depressa, também em telemóvel.
@@ -36,7 +36,7 @@
 5. **Câmaras**: câmara principal, repetição dos golos e câmara da zona de suspensão, com as reações dos jogadores com cartão azul ao entrar, durante o castigo e ao sair.
 6. **Celebrações**: os golos e os grandes lances têm reações dos jogadores e das bancadas.
 7. **Narração**: a dupla de analistas (narrador e comentador) relata em texto e, mais tarde, em voz. A intensidade sobe nos momentos que importam.
-8. **Publicidade**: os blocos de 1 minuto previstos nas Leis, com patrocinadores inventados.
+8. **Publicidade**: um único bloco de 1 minuto, no intervalo (Lei 7.7), com patrocinadores inventados.
 9. **Duração**: 20 minutos de tempo útil com o cronómetro parado nas interrupções dão, previsivelmente, 35 a 45 minutos de transmissão. O valor certo sai das primeiras simulações.
 
 ## Decisões em aberto

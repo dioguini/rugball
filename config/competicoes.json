@@ -1,51 +1,345 @@
 {
   "$comment": "Formatos de competição (docs/04-clubes-financas-governacao.md).",
-  "versao": "1.1",
-  "pontos": { "vitoria": 3, "empate": 1, "derrota": 0 },
-  "desempate": ["confronto_direto_pontos", "confronto_direto_diferenca_golos", "diferenca_golos", "golos_marcados", "fair_play", "sorteio"],
-  "ligas": {
-    "platinum": { "clubes": 16, "voltas": 2, "jornadas": 30, "campeao": "mais_pontos", "descem": 2, "playoff_descida_posicao": 14 },
-    "silver":   { "clubes": 16, "voltas": 2, "jornadas": 30, "sobem": 2, "playoff_subida_posicao": 3, "descem": 3 },
-    "bronze":   { "clubes": 20, "voltas": 2, "jornadas": 38, "sobem": 3, "descem": 0 }
+  "versao": "1.2",
+  "pontos": {
+    "vitoria": 3,
+    "empate": 1,
+    "derrota": 0
   },
-  "playoff_descida": { "maos": 2, "segunda_mao_em_casa_de": "platinum", "empate_agregado": ["prolongamento", "penaltis"] },
+  "desempate": [
+    "confronto_direto_pontos",
+    "confronto_direto_diferenca_golos",
+    "diferenca_golos",
+    "golos_marcados",
+    "fair_play",
+    "sorteio"
+  ],
+  "ligas": {
+    "platinum": {
+      "clubes": 16,
+      "voltas": 2,
+      "jornadas": 30,
+      "campeao": "mais_pontos",
+      "descem": 2,
+      "playoff_descida_posicao": 14
+    },
+    "silver": {
+      "clubes": 16,
+      "voltas": 2,
+      "jornadas": 30,
+      "sobem": 2,
+      "playoff_subida_posicao": 3,
+      "descem": 3
+    },
+    "bronze": {
+      "clubes": 20,
+      "voltas": 2,
+      "jornadas": 38,
+      "sobem": 3,
+      "descem": 0
+    }
+  },
+  "playoff_descida": {
+    "maos": 2,
+    "segunda_mao_em_casa_de": "platinum",
+    "empate_agregado": [
+      "prolongamento",
+      "penaltis"
+    ]
+  },
   "continentais": {
-    "formato": { "grupos_voltas": 2, "eliminatorias_maos": 2, "final": "jogo_unico_campo_neutro" },
-    "champions_cup":    { "entidade": "ERU", "acesso": { "platinum": [1, 2] }, "clubes": 24, "grupos": 6, "apurados": { "por_grupo": 2, "melhores_terceiros": 4 } },
-    "european_trophy":  { "entidade": "ERU", "acesso": { "platinum": [3, 4, 5], "silver": [1] }, "clubes": 48, "grupos": 12, "apurados": { "por_grupo": 2, "melhores_terceiros": 8 } },
-    "americas_cup":     { "entidade": "ARC", "acesso": { "platinum": [1, 2] }, "clubes": 12, "grupos": 3, "apurados": { "por_grupo": 2, "melhores_terceiros": 2 } },
-    "americas_trophy":  { "entidade": "ARC", "acesso": { "platinum": [3, 4, 5], "silver": [1] }, "clubes": 24, "grupos": 6, "apurados": { "por_grupo": 2, "melhores_terceiros": 4 } },
-    "intercontinental": { "entidade": "WRF", "participantes": ["vencedor_champions_cup", "vencedor_americas_cup"], "formato": "jogo_unico_campo_neutro" }
+    "formato": {
+      "grupos_voltas": 2,
+      "eliminatorias_maos": 2,
+      "final": "jogo_unico_campo_neutro"
+    },
+    "champions_cup": {
+      "entidade": "ERU",
+      "acesso": {
+        "platinum": [
+          1,
+          2
+        ]
+      },
+      "clubes": 24,
+      "grupos": 6,
+      "apurados": {
+        "por_grupo": 2,
+        "melhores_terceiros": 4
+      }
+    },
+    "european_trophy": {
+      "entidade": "ERU",
+      "acesso": {
+        "platinum": [
+          3,
+          4,
+          5
+        ],
+        "silver": [
+          1
+        ]
+      },
+      "clubes": 48,
+      "grupos": 12,
+      "apurados": {
+        "por_grupo": 2,
+        "melhores_terceiros": 8
+      }
+    },
+    "americas_cup": {
+      "entidade": "ARC",
+      "acesso": {
+        "platinum": [
+          1,
+          2
+        ]
+      },
+      "clubes": 12,
+      "grupos": 3,
+      "apurados": {
+        "por_grupo": 2,
+        "melhores_terceiros": 2
+      }
+    },
+    "americas_trophy": {
+      "entidade": "ARC",
+      "acesso": {
+        "platinum": [
+          3,
+          4,
+          5
+        ],
+        "silver": [
+          1
+        ]
+      },
+      "clubes": 24,
+      "grupos": 6,
+      "apurados": {
+        "por_grupo": 2,
+        "melhores_terceiros": 4
+      }
+    },
+    "intercontinental": {
+      "entidade": "WRF",
+      "participantes": [
+        "vencedor_champions_cup",
+        "vencedor_americas_cup"
+      ],
+      "formato": "jogo_unico_campo_neutro"
+    }
   },
   "selecoes": {
-    "mundial":   { "entidade": "WRF", "periodicidade_anos": 4, "selecoes": 18, "grupos": 3, "por_grupo": 6, "voltas": 1, "apurados": { "por_grupo": 2, "melhores_terceiros": 2 }, "eliminatorias_desde": "quartos" },
-    "europeu":   { "entidade": "ERU", "periodicidade_anos": 4, "desfasamento_mundial_anos": 2, "selecoes": 12, "grupos": 3, "por_grupo": 4, "voltas": 1, "apurados": { "por_grupo": 2, "melhores_terceiros": 2 }, "eliminatorias_desde": "quartos" },
-    "americas":  { "entidade": "ARC", "periodicidade_anos": 4, "desfasamento_mundial_anos": 2, "selecoes": 6, "formato": "liga_uma_volta_e_final_1_contra_2" },
+    "mundial": {
+      "entidade": "WRF",
+      "periodicidade_anos": 4,
+      "selecoes": 18,
+      "grupos": 3,
+      "por_grupo": 6,
+      "voltas": 1,
+      "apurados": {
+        "por_grupo": 2,
+        "melhores_terceiros": 2
+      },
+      "eliminatorias_desde": "quartos"
+    },
+    "europeu": {
+      "entidade": "ERU",
+      "periodicidade_anos": 4,
+      "desfasamento_mundial_anos": 2,
+      "selecoes": 12,
+      "grupos": 3,
+      "por_grupo": 4,
+      "voltas": 1,
+      "apurados": {
+        "por_grupo": 2,
+        "melhores_terceiros": 2
+      },
+      "eliminatorias_desde": "quartos"
+    },
+    "americas": {
+      "entidade": "ARC",
+      "periodicidade_anos": 4,
+      "desfasamento_mundial_anos": 2,
+      "selecoes": 6,
+      "formato": "liga_uma_volta_e_final_1_contra_2"
+    },
     "anfitriao": "rotativo"
   },
   "calendario": {
-    "epoca_meses": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5],
-    "jogo_grande": { "dias": ["sabado", "domingo"], "hora_local": "20:00" },
-    "dias_de_festa_todos_os_paises": ["12-25", "01-01"]
+    "epoca_meses": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "jogo_grande": {
+      "dias": [
+        "sabado",
+        "domingo"
+      ],
+      "hora_local": "20:00"
+    },
+    "dias_de_festa_todos_os_paises": [
+      "12-25",
+      "01-01"
+    ],
+    "dias_de_festa_por_pais": {
+      "GB-ENG": [
+        "12-26"
+      ],
+      "GB-SCT": [
+        "12-26"
+      ],
+      "GB-WLS": [
+        "12-26"
+      ]
+    },
+    "dia_nacional_fora_da_epoca": "primeiro_domingo_de_abril"
   },
   "paises": [
-    { "codigo": "US", "nome": "EUA", "continental": "ARC", "moeda": "USD", "dia_nacional": "07-04", "festa_extra": "thanksgiving_us" },
-    { "codigo": "CA", "nome": "Canadá", "continental": "ARC", "moeda": "CAD", "dia_nacional": "07-01", "festa_extra": "thanksgiving_ca" },
-    { "codigo": "MX", "nome": "México", "continental": "ARC", "moeda": "MXN", "dia_nacional": "09-16" },
-    { "codigo": "BR", "nome": "Brasil", "continental": "ARC", "moeda": "BRL", "dia_nacional": "09-07" },
-    { "codigo": "AR", "nome": "Argentina", "continental": "ARC", "moeda": "ARS", "dia_nacional": "05-25" },
-    { "codigo": "PY", "nome": "Paraguai", "continental": "ARC", "moeda": "PYG", "dia_nacional": "05-15" },
-    { "codigo": "PT", "nome": "Portugal", "continental": "ERU", "moeda": "EUR", "dia_nacional": "06-10" },
-    { "codigo": "ES", "nome": "Espanha", "continental": "ERU", "moeda": "EUR", "dia_nacional": "10-12" },
-    { "codigo": "FR", "nome": "França", "continental": "ERU", "moeda": "EUR", "dia_nacional": "07-14" },
-    { "codigo": "IT", "nome": "Itália", "continental": "ERU", "moeda": "EUR", "dia_nacional": "06-02" },
-    { "codigo": "DE", "nome": "Alemanha", "continental": "ERU", "moeda": "EUR", "dia_nacional": "10-03" },
-    { "codigo": "FI", "nome": "Finlândia", "continental": "ERU", "moeda": "EUR", "dia_nacional": "12-06" },
-    { "codigo": "GB-ENG", "nome": "Inglaterra", "continental": "ERU", "moeda": "GBP", "dia_nacional": "04-23" },
-    { "codigo": "GB-SCT", "nome": "Escócia", "continental": "ERU", "moeda": "GBP", "dia_nacional": "11-30" },
-    { "codigo": "GB-WLS", "nome": "País de Gales", "continental": "ERU", "moeda": "GBP", "dia_nacional": "03-01" },
-    { "codigo": "NO", "nome": "Noruega", "continental": "ERU", "moeda": "NOK", "dia_nacional": "05-17" },
-    { "codigo": "SE", "nome": "Suécia", "continental": "ERU", "moeda": "SEK", "dia_nacional": "06-06" },
-    { "codigo": "DK", "nome": "Dinamarca", "continental": "ERU", "moeda": "DKK", "dia_nacional": "06-05" }
-  ]
+    {
+      "codigo": "US",
+      "nome": "EUA",
+      "continental": "ARC",
+      "moeda": "USD",
+      "dia_nacional": "07-04",
+      "festa_extra": "thanksgiving_us"
+    },
+    {
+      "codigo": "CA",
+      "nome": "Canadá",
+      "continental": "ARC",
+      "moeda": "CAD",
+      "dia_nacional": "07-01",
+      "festa_extra": "thanksgiving_ca"
+    },
+    {
+      "codigo": "MX",
+      "nome": "México",
+      "continental": "ARC",
+      "moeda": "MXN",
+      "dia_nacional": "09-16"
+    },
+    {
+      "codigo": "BR",
+      "nome": "Brasil",
+      "continental": "ARC",
+      "moeda": "BRL",
+      "dia_nacional": "09-07"
+    },
+    {
+      "codigo": "AR",
+      "nome": "Argentina",
+      "continental": "ARC",
+      "moeda": "ARS",
+      "dia_nacional": "05-25"
+    },
+    {
+      "codigo": "PY",
+      "nome": "Paraguai",
+      "continental": "ARC",
+      "moeda": "PYG",
+      "dia_nacional": "05-15"
+    },
+    {
+      "codigo": "PT",
+      "nome": "Portugal",
+      "continental": "ERU",
+      "moeda": "EUR",
+      "dia_nacional": "06-10"
+    },
+    {
+      "codigo": "ES",
+      "nome": "Espanha",
+      "continental": "ERU",
+      "moeda": "EUR",
+      "dia_nacional": "10-12"
+    },
+    {
+      "codigo": "FR",
+      "nome": "França",
+      "continental": "ERU",
+      "moeda": "EUR",
+      "dia_nacional": "07-14"
+    },
+    {
+      "codigo": "IT",
+      "nome": "Itália",
+      "continental": "ERU",
+      "moeda": "EUR",
+      "dia_nacional": "06-02"
+    },
+    {
+      "codigo": "DE",
+      "nome": "Alemanha",
+      "continental": "ERU",
+      "moeda": "EUR",
+      "dia_nacional": "10-03"
+    },
+    {
+      "codigo": "FI",
+      "nome": "Finlândia",
+      "continental": "ERU",
+      "moeda": "EUR",
+      "dia_nacional": "12-06"
+    },
+    {
+      "codigo": "GB-ENG",
+      "nome": "Inglaterra",
+      "continental": "ERU",
+      "moeda": "GBP",
+      "dia_nacional": "04-23"
+    },
+    {
+      "codigo": "GB-SCT",
+      "nome": "Escócia",
+      "continental": "ERU",
+      "moeda": "GBP",
+      "dia_nacional": "11-30"
+    },
+    {
+      "codigo": "GB-WLS",
+      "nome": "País de Gales",
+      "continental": "ERU",
+      "moeda": "GBP",
+      "dia_nacional": "03-01"
+    },
+    {
+      "codigo": "NO",
+      "nome": "Noruega",
+      "continental": "ERU",
+      "moeda": "NOK",
+      "dia_nacional": "05-17"
+    },
+    {
+      "codigo": "SE",
+      "nome": "Suécia",
+      "continental": "ERU",
+      "moeda": "SEK",
+      "dia_nacional": "06-06"
+    },
+    {
+      "codigo": "DK",
+      "nome": "Dinamarca",
+      "continental": "ERU",
+      "moeda": "DKK",
+      "dia_nacional": "06-05"
+    }
+  ],
+  "disciplina": {
+    "corrupcao_clube": [
+      "perda_de_pontos",
+      "rugball_arbitration_court"
+    ],
+    "corrupcao_pode_descer_divisao": true,
+    "resultados_mantem_se": true
+  }
 }

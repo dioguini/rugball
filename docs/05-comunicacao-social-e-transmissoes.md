@@ -21,8 +21,8 @@ O mundo do Rugball é contado por quatro tipos de media, cada um com as suas pes
 
 ## Línguas
 
-1. **Conteúdos de cada país**: saem na língua do país (português em Portugal e no Brasil, espanhol em Espanha, no México, na Argentina e no Paraguai, inglês nos EUA e nos países britânicos, inglês e francês no Canadá, etc.).
-2. **Site**: está disponível em todas as línguas dos países com competições: português, espanhol, francês, italiano, alemão, finlandês, inglês, norueguês, sueco e dinamarquês.
+1. **Conteúdos de cada país**: saem na língua do país: português de Portugal em Portugal, português do Brasil no Brasil, espanhol de Espanha em Espanha, espanhol da América Latina no México, na Argentina e no Paraguai, inglês nos EUA, em Inglaterra e na Escócia, inglês e galês no País de Gales, inglês e francês no Canadá, e a língua nacional nos restantes.
+2. **Site**: está disponível em 13 línguas: português (PT), português (BR), espanhol (ES), espanhol (América Latina), francês, italiano, alemão, finlandês, inglês, galês, norueguês, sueco e dinamarquês. O guarani fica de fora.
 3. **Canal oficial**: em inglês, com legendas nas línguas do site.
 
 ## Jornais e jornalistas
@@ -75,7 +75,7 @@ Só os jogos da Platinum League são transmitidos em direto. Todos os jogos, de 
 | Bronze League | Não | Sim | Narração do resumo |
 
 1. **Horário nobre**: cada país joga a sua jornada ao longo da semana, no horário local, e o jogo grande de cada país é às 20h de sábado ou domingo. Nos dias de festa (ver [Clubes](04-clubes-financas-governacao.md#dias-de-festa)), a jornada inteira joga-se no mesmo dia.
-2. **Publicidade**: segue as Leis do Jogo (Lei 7.7), com blocos de 1 minuto de patrocinadores inventados.
+2. **Publicidade**: segue as Leis do Jogo (Lei 7.7): um único bloco de 1 minuto, no intervalo, com patrocinadores inventados.
 3. **Como é feito o direto**: o jogo é simulado antes, mas o resultado só aparece no site à medida que a transmissão avança, e todos veem o mesmo momento ao mesmo tempo.
 4. **Câmaras**: além da câmara principal, há uma câmara na zona de suspensão, que mostra as reações dos jogadores com cartão azul ao entrar, durante o minuto de castigo e ao sair.
 5. **Celebrações**: os grandes lances têm grandes reações, dos jogadores em campo e das bancadas, e a transmissão mostra-as.
@@ -83,12 +83,18 @@ Só os jogos da Platinum League são transmitidos em direto. Todos os jogos, de 
 
 ## Redes sociais
 
-Ficam para uma fase posterior: primeiro o site. A ideia de partida:
+Ficam para uma fase posterior: primeiro o site.
 
-1. **Uma conta por clube** e **um canal (subreddit) por país no Reddit**.
-2. **YouTube**: possível mais tarde, só com o jogo grande de cada país e os melhores lances.
+1. **Rede social própria**: dentro do site, cada clube, jornal, jornalista e painelista tem a sua conta, e publica e comenta conforme a sua personalidade. Como é nossa, não há limites externos.
+2. **Reddit**: um único subreddit do Rugball, gerido por nós, com vários bots identificados como bots. Cada bot cobre a Platinum League de um país e publica, na língua desse país:
+   - fios de jogo antes de cada jogo, com ligação para o direto no site;
+   - resultado e resumo depois do apito final;
+   - notícias dos jornais desse país, com o nome do jornal;
+   - comentários de análise, sempre identificados como gerados pelo sistema.
 
-## Decisões em aberto
+   As pessoas reais podem participar no subreddit. Os bots só publicam no subreddit do Rugball e nunca votam. O Reddit exige aprovação prévia para usar a sua API com bots, e o nome do subreddit tem de estar livre.
+3. **YouTube**: possível mais tarde, só com o jogo grande de cada país e os melhores lances.
 
-- [ ] **Contas automáticas no Reddit**: o Reddit permite bots identificados como tal, mas as suas regras proíbem redes de contas coordenadas que simulem pessoas. 936 contas de clube automáticas arriscam o bloqueio de todas. Proposta: no Reddit, uma conta oficial identificada como bot por país, a publicar no subreddit desse país; as contas de cada clube vivem dentro do próprio site, numa rede social interna do Rugball.
-- [ ] **Variantes de língua**: português de Portugal e do Brasil e espanhol de Espanha e da América Latina como variantes separadas? E o galês (País de Gales) e o guarani (Paraguai)? Proposta: variantes separadas para o português e o espanhol; galês e guarani ficam de fora.
+## Decisões
+
+Todas as decisões deste documento estão fechadas.

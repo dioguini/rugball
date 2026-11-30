@@ -1,12 +1,15 @@
 {
   "$comment": "Parâmetros das Leis do Jogo (docs/01-leis-do-jogo.md, Anexo A). Unidades: metros, segundos, gramas.",
-  "versao": "1.1",
+  "versao": "1.2",
   "campo": {
     "comprimento_m": 105,
     "largura_m": 68,
     "linha_de_terco_ao_meio_campo_m": 17.5,
     "profundidade_zona_de_cabeca_m": 35,
-    "grande_area": { "largura_m": 40.32, "profundidade_m": 16.5 },
+    "grande_area": {
+      "largura_m": 40.32,
+      "profundidade_m": 16.5
+    },
     "raio_circulo_central_m": 9.15,
     "raio_arco_de_canto_m": 1,
     "linha_de_terco_pertence_a": "zona_de_remate"
@@ -19,9 +22,18 @@
   },
   "bola": {
     "tamanho": 5,
-    "perimetro_cm": [68, 70],
-    "peso_g": [410, 450],
-    "pressao_atm": [0.6, 1.1]
+    "perimetro_cm": [
+      68,
+      70
+    ],
+    "peso_g": [
+      410,
+      450
+    ],
+    "pressao_atm": [
+      0.6,
+      1.1
+    ]
   },
   "jogadores": {
     "em_campo": 11,
@@ -43,10 +55,21 @@
     "cronometro_para_imediatamente_com_bola_parada": true,
     "fim_de_parte": "primeira_bola_parada_apos_tempo",
     "descontos": false,
-    "prolongamento": { "pausa_antes_s": 60, "partes": 2, "tempo_util_por_parte_s": 180, "intervalo_s": 0 },
+    "prolongamento": {
+      "pausa_antes_s": 60,
+      "partes": 2,
+      "tempo_util_por_parte_s": 180,
+      "intervalo_s": 0
+    },
     "festejo_e_regresso_max_s": 10,
     "festejo_excedido_cartao": "amarelo",
-    "blocos_publicitarios_s": { "intervalo": 60, "antes_prolongamento": 60, "antes_serie_penaltis": 60 }
+    "blocos_publicitarios_s": {
+      "intervalo": 60
+    },
+    "pausas_sem_publicidade_s": {
+      "antes_prolongamento": 60,
+      "antes_serie_penaltis": 60
+    }
   },
   "inicio": {
     "sorteio": "pedra_papel_tesoura_melhor_de_3",
@@ -55,39 +78,93 @@
   "golo": {
     "valor": 1,
     "validade": {
-      "cabeca_jogo_corrido": { "baixa": true, "alta": true },
-      "cabeca_direta_de_canto_ou_livre": { "baixa": true, "alta": false },
-      "pe_zona_de_remate": { "baixa": false, "alta": true },
-      "pe_zona_de_cabeca": { "baixa": false, "alta": false },
-      "penalti": { "baixa": false, "alta": true },
-      "direto_de_canto_lateral_ou_livre_zona_de_cabeca": { "baixa": false, "alta": false },
-      "outra_parte_do_corpo": { "baixa": false, "alta": false },
-      "autogolo_qualquer_parte_do_corpo_incluindo_mao": { "baixa": true, "alta": true }
-    }
+      "cabeca_jogo_corrido": {
+        "baixa": true,
+        "alta": true
+      },
+      "cabeca_direta_de_canto_ou_livre": {
+        "baixa": true,
+        "alta": false
+      },
+      "pe_zona_de_remate": {
+        "baixa": false,
+        "alta": true
+      },
+      "pe_zona_de_cabeca": {
+        "baixa": false,
+        "alta": false
+      },
+      "penalti": {
+        "baixa": false,
+        "alta": true
+      },
+      "direto_de_canto_lateral_ou_livre_zona_de_cabeca": {
+        "baixa": false,
+        "alta": false
+      },
+      "outra_parte_do_corpo": {
+        "baixa": false,
+        "alta": false
+      },
+      "autogolo_toque_intencional_qualquer_parte_do_corpo_incluindo_mao": {
+        "baixa": true,
+        "alta": true
+      }
+    },
+    "desvio_involuntario_em_defensor": "conta_toque_do_atacante",
+    "remate_pe_zona_de_cabeca": {
+      "golo": false,
+      "sancao": "nenhuma",
+      "se_entrar": "pontape_de_baliza",
+      "se_nao_entrar": "jogo_continua"
+    },
+    "autogolo_com_mao_sancao": "nenhuma"
   },
   "fora_de_jogo": {
     "referencia": "ultimo_defensor",
-    "excecoes": ["lancamento_lateral", "canto", "pontape_de_baliza"]
+    "excecoes": [
+      "lancamento_lateral",
+      "canto",
+      "pontape_de_baliza"
+    ]
   },
-  "distancias": { "livres_cantos_pontape_saida_m": 9.15 },
+  "distancias": {
+    "livres_cantos_pontape_saida_m": 9.15
+  },
   "cartoes": {
     "azul_tempo_util_s": 60,
     "azuis_no_jogo_para_vermelho": 2,
     "amarelos_no_jogo_para_vermelho": 2,
     "azuis_acumulados_para_suspensao": 3,
     "jogos_suspensao_por_azuis": 1,
-    "vermelho_suspensao_minima_jogos": 1
+    "vermelho_suspensao_minima_jogos": 1,
+    "falta_que_provoca_concussao": {
+      "forca_excessiva": "vermelho",
+      "imprudente": "azul"
+    }
   },
   "penalti": {
     "local": "qualquer_ponto_da_linha_de_terco",
     "baliza": "alta",
-    "serie": { "penaltis_por_equipa": 5, "depois": "morte_subita" }
+    "serie": {
+      "penaltis_por_equipa": 5,
+      "depois": "morte_subita"
+    }
   },
   "lancamento_lateral": {
-    "jogadores_alinhamento": [2, 7],
-    "distancia_alinhamento_linha_lateral_m": [5, 15],
+    "jogadores_alinhamento": [
+      2,
+      7
+    ],
+    "distancia_alinhamento_linha_lateral_m": [
+      5,
+      15
+    ],
     "distancia_entre_filas_m": 1,
     "distancia_restantes_jogadores_m": 10,
     "bola_tem_de_tocar_no_chao": true
+  },
+  "arbitragem": {
+    "adiamento_meteorologia_extrema": true
   }
 }

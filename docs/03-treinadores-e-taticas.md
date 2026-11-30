@@ -6,7 +6,7 @@
 
 Todos os treinadores se formam na Rugball International Academy School (RIAS), acabam o curso com mais de 16 valores (em 20) e fazem estágio como treinador adjunto na Bronze League. Depois sobem de liga conforme os resultados.
 
-1. **Curso**: dura **3 anos**. Qualquer pessoa pode candidatar-se, incluindo ex-jogadores. A nota final (0 a 20) depende das capacidades iniciais do treinador.
+1. **Curso**: dura **3 anos**. Qualquer pessoa pode candidatar-se, incluindo ex-jogadores. Árbitros e ex-árbitros não podem. A nota final (0 a 20) depende das capacidades iniciais do treinador.
 2. **Aprovação**: só quem acaba com mais de 16 valores pode treinar no Rugball. Os outros ficam fora do desporto ou noutras funções (por exemplo, analistas ou dirigentes).
 3. **Estágio**: uma ou duas épocas como treinador adjunto num clube da Bronze League. As capacidades do treinador evoluem durante o estágio.
 4. **Progressão**: adjunto → treinador principal na Bronze League → Silver League → Platinum League. A subida depende dos resultados e da reputação, e um treinador também pode descer de liga.

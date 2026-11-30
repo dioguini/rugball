@@ -4,7 +4,7 @@
 
 ## Estrutura do desporto
 
-O Rugball tem cinco entidades globais, uma federação por país e três ligas em cada país. A World Rugball Federation administra o desporto; o Rugball Laws Board, à parte, define as Leis do Jogo; a International Rugball Referees Federation, independente dos clubes, forma e nomeia os árbitros.
+O Rugball tem seis entidades globais, uma federação por país e três ligas em cada país. A World Rugball Federation administra o desporto; o Rugball Laws Board, à parte, define as Leis do Jogo; a International Rugball Referees Federation, independente dos clubes, forma e nomeia os árbitros; o Rugball Arbitration Court julga os casos graves.
 
 ```
  ┌──────────────────┐  ┌────────────────────────────┐  ┌──────────────────┐  ┌────────────────────────┐
@@ -36,6 +36,7 @@ O Rugball tem cinco entidades globais, uma federação por país e três ligas e
 | World Rugball Federation (WRF) | Administra o desporto, organiza o Mundial e o Intercontinental e gere a Academy School |
 | Rugball Laws Board (RLB) | Define e altera as Leis do Jogo; é independente das competições |
 | International Rugball Referees Federation (IRRF) | Forma, avalia e nomeia os árbitros; é independente dos clubes; tem uma associação de árbitros em cada país (ver [Árbitros e VAR](06-arbitros-e-var.md)) |
+| Rugball Arbitration Court (RAC) | Tribunal arbitral independente de todas as outras entidades. Julga os casos graves (corrupção, falências fraudulentas) e os recursos das decisões disciplinares; pode tirar pontos, descer clubes de divisão e irradiar pessoas |
 | European Rugball Union (ERU) | Organiza a Champions Cup, o European Trophy e o Europeu de seleções |
 | American Rugball Confederation (ARC) | Organiza a Americas Cup, o Americas Trophy e o Campeonato das Américas |
 | Federação nacional (uma por país) | Organiza a Platinum, a Silver e a Bronze League, o draft nacional e a seleção; vende os direitos de transmissão |
@@ -76,6 +77,8 @@ Todas as entidades e todos os clubes elegem o seu presidente por voto, em mandat
 | Presidente da American Rugball Confederation | As federações nacionais americanas | 4 anos, no máximo 2 seguidos |
 | Presidente do Rugball Laws Board | O conselho do Board (4 membros da WRF, 2 da ERU e 2 da ARC) | 4 anos, no máximo 2 seguidos |
 | Presidente da International Rugball Referees Federation | As associações nacionais de árbitros, um voto cada | 4 anos, no máximo 2 seguidos |
+| Presidente de uma associação nacional de árbitros | Os árbitros filiados e a federação nacional do país | 4 anos, no máximo 2 seguidos |
+| Presidente do Rugball Arbitration Court | As federações nacionais, um voto cada; os juízes não podem ter tido funções em clubes nos 10 anos anteriores | 4 anos, no máximo 2 seguidos |
 | Presidente de uma federação nacional | Os clubes do país: 3 votos por clube da Platinum, 2 da Silver e 1 da Bronze | 4 anos, no máximo 2 seguidos |
 | Presidente de um clube | Os sócios do clube | 4 anos, sem limite de mandatos |
 
@@ -123,9 +126,10 @@ As finanças dos clubes, das federações e das entidades são públicas: o orç
 1. **Direitos de transmissão**: são vendidos em conjunto por cada federação. A maior parte vai para a Platinum League, e uma parte fixa é distribuída pela Silver e pela Bronze como solidariedade.
 2. **Limite salarial**: os salários do plantel não podem passar de 70% das receitas do clube.
 3. **Castigos**: um clube que não cumpra o limite ou que tenha dívidas em atraso leva primeiro uma multa, depois proibição de inscrever jogadores e, por fim, perda de pontos. Uma falência dá descida administrativa à Bronze League.
-4. **O que é publicado**: orçamento no início da época, contas no fim, massa salarial, salário de cada jogador e de cada treinador, valor de cada transferência e dívida. Os valores são tema para os jornalistas e para os programas de debate. Também são publicadas as contas das federações, das entidades e da IRRF, incluindo os salários dos presidentes e dos árbitros.
-5. **Federações e entidades**: recebem uma parte dos direitos de transmissão e das receitas das competições, e pagam a arbitragem (taxas pagas à associação nacional de árbitros, que paga aos árbitros), as seleções, a Academy School e o apoio às ligas Bronze.
-6. **Patrocinadores**: as marcas que patrocinam clubes, competições e blocos publicitários são inventadas. Nunca se usam empresas ou marcas reais.
+4. **Corrupção**: um clube cujo dirigente corrompeu um árbitro perde pontos e o caso vai ao Rugball Arbitration Court. Conforme a gravidade, o clube pode descer de divisão. Os resultados dos jogos mantêm-se.
+5. **O que é publicado**: orçamento no início da época, contas no fim, massa salarial, salário de cada jogador e de cada treinador, valor de cada transferência e dívida. Os valores são tema para os jornalistas e para os programas de debate. Também são publicadas as contas das federações, das entidades e da IRRF, incluindo os salários dos presidentes e dos árbitros.
+6. **Federações e entidades**: recebem uma parte dos direitos de transmissão e das receitas das competições, e pagam a arbitragem (taxas pagas à associação nacional de árbitros, que paga aos árbitros), as seleções, a Academy School e o apoio às ligas Bronze.
+7. **Patrocinadores**: as marcas que patrocinam clubes, competições e blocos publicitários são inventadas. Nunca se usam empresas ou marcas reais.
 
 ## Competições
 
@@ -173,7 +177,7 @@ Em cada país há três ligas, com subidas e descidas todas as épocas. Por cima
 
 Em certos dias, uma jornada inteira joga-se no mesmo dia, de manhã à noite, com os jogos da Platinum League em horários seguidos para que todos possam ser vistos em direto, e o jogo grande às 20h.
 
-1. **Natal (25 de dezembro) e Ano Novo (1 de janeiro)**: jornada completa nas três ligas, nos 18 países.
+1. **Natal (25 de dezembro) e Ano Novo (1 de janeiro)**: jornada completa nas três ligas, nos 18 países. Em Inglaterra, na Escócia e no País de Gales há também jornada completa a 26 de dezembro (Boxing Day).
 2. **Dia nacional de cada país**:
 
 | País | Dia | Na época? |
@@ -198,9 +202,8 @@ Em certos dias, uma jornada inteira joga-se no mesmo dia, de manhã à noite, co
 | Paraguai | 15 de maio | Sim |
 
 3. **Dia nacional dentro da época**: a jornada dessa semana joga-se toda nesse dia.
-4. **Dia nacional fora da época**: ver decisões em aberto.
+4. **Dia nacional fora da época** (Portugal, França, Itália, Suécia, Dinamarca, EUA, Canadá): o dia de festa passa para o **1.º domingo de abril**, com jornada completa.
 
-## Decisões em aberto
+## Decisões
 
-- [ ] **Dia nacional fora da época** (Portugal, França, Itália, Suécia, Dinamarca, EUA, Canadá): proposta de um "Dia da Nação" com a Supertaça (campeão da Platinum contra campeão da Silver) e um Jogo das Estrelas.
-- [ ] **Natal nos países britânicos**: em Inglaterra, Escócia e País de Gales, a tradição é jogar no Boxing Day (26 de dezembro). Proposta: nesses três países, o dia de festa de Natal passa para 26 de dezembro.
+Todas as decisões deste documento estão fechadas.

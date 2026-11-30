@@ -16,6 +16,21 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-11-30 (2.ª ronda)
+
+- Desvio involuntário num defensor: conta o toque do atacante. Toque que dá a entender intenção: autogolo.
+- Remate com o pé na zona de cabeça: nunca é golo, sem qualquer sanção.
+- Autogolo com a mão: sem sanção.
+- Falta que provoca concussão: vermelho com força excessiva, azul com imprudência.
+- Publicidade só no intervalo.
+- Dia nacional fora da época passa para o 1.º domingo de abril. Inglaterra, Escócia e País de Gales jogam a 25 e a 26 de dezembro.
+- Rede social própria no site; no Reddit, um subreddit do Rugball com bots identificados por país (Platinum League).
+- Línguas: PT-PT, PT-BR, ES (Espanha), ES (América Latina) e galês; guarani fica de fora.
+- Associação nacional de árbitros: presidente eleito pelos árbitros e pela federação nacional.
+- Corrupção: o clube perde pontos e vai ao Rugball Arbitration Court (nova entidade), que pode descê-lo de divisão.
+- Ex-árbitros podem ser comentadores, nunca treinadores.
+- Adiamento de jogos em tempo extremo.
+
 ### 2026-11-30
 
 - Não há playoff para o título: é campeão quem tiver mais pontos. A Champions Cup recebe o 1.º e o 2.º.
