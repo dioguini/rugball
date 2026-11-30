@@ -1,0 +1,42 @@
+# Rugball — Especificações
+
+| N.º | Documento | Conteúdo |
+|---|---|---|
+| 01 | [Leis do Jogo](01-leis-do-jogo.md) | As 18 Leis, parâmetros do motor |
+| 02 | [Modelo de Jogador](02-modelo-de-jogador.md) | Posições, corpo, capacidades, carreira, mercado |
+| 03 | [Treinadores e Táticas](03-treinadores-e-taticas.md) | Percurso, perfil, estilos de jogo, equipa técnica |
+| 04 | [Clubes, Finanças e Governação](04-clubes-financas-governacao.md) | Entidades, eleições, clubes, finanças, competições, calendário |
+| 05 | [Comunicação Social e Transmissões](05-comunicacao-social-e-transmissoes.md) | Jornais, debate, analistas, transmissões, línguas |
+| 06 | [Árbitros e VAR](06-arbitros-e-var.md) | IRRF, perfil, modelo de erro, VAR, carreira, corrupção |
+| 07 | [Meteorologia](07-meteorologia.md) | Dados reais, história desde 1990, efeitos no jogo |
+| 08 | [Site e Transmissão](08-site-e-transmissao.md) | O que o site mostra, o direto |
+| 09 | [Arquitetura técnica](09-arquitetura.md) | Stack, módulos, motor, autonomia, fases |
+
+Parâmetros numéricos para o motor: [`config/`](../config).
+
+## Registo de decisões
+
+### 2026-11-30
+
+- Não há playoff para o título: é campeão quem tiver mais pontos. A Champions Cup recebe o 1.º e o 2.º.
+- Pontos 3-1-0; desempate por confronto direto, diferença de golos, golos marcados, fair-play e sorteio.
+- Playoff de descida a duas mãos, a segunda em casa do clube da Platinum.
+- Continentais: grupos a duas voltas, eliminatórias a duas mãos, final em jogo único em campo neutro.
+- Formatos do Mundial, do Europeu e do Campeonato das Américas.
+- Autogolo válido com qualquer parte do corpo, incluindo a mão.
+- Concussão: substituição normal se houver disponível; se não, a equipa fica com menos um.
+- Festejo e regresso depois de um golo: 10 segundos; quem ultrapassar leva amarelo.
+- O cronómetro para imediatamente sempre que a bola deixa de estar em jogo.
+- Dois azuis no mesmo jogo dão vermelho. O pontapé de saída pode ir à baliza alta. Postes de 7 m.
+- Árbitros: International Rugball Referees Federation, com associações nacionais; independentes dos clubes; nunca apitam jogos do seu país nas competições internacionais; um erro grave não afasta o árbitro; VAR em todas as ligas.
+- Jogador e árbitro são profissões separadas.
+- Meteorologia real, incluindo a história desde 1990.
+- Academias, pensão de 50% durante 8 anos, plantel de 25, draft em junho, janelas em julho e janeiro.
+- Curso de treinador de 3 anos; equipa técnica com capacidades próprias.
+- Jornais: 5 a 10 por país. Site em todas as línguas dos países com competições.
+- Dias de festa: Natal, Ano Novo e dia nacional de cada país.
+- Stack: TypeScript, PostgreSQL, Next.js. Direto em 2D, desenhado no browser.
+
+### 2026-11-18 a 2026-11-23
+
+- Versões iniciais dos documentos 01 a 05.
