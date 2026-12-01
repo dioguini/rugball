@@ -1,11 +1,11 @@
 {
   "$comment": "Parâmetros das Leis do Jogo (docs/01-leis-do-jogo.md, Anexo A). Unidades: metros, segundos, gramas.",
-  "versao": "1.5",
+  "versao": "1.6",
   "campo": {
     "comprimento_m": 105,
     "largura_m": 68,
-    "linha_de_terco_ao_meio_campo_m": 17.5,
-    "profundidade_zona_de_cabeca_m": 35,
+    "linha_de_terco_ao_meio_campo_m": 12.5,
+    "profundidade_zona_de_cabeca_m": 40,
     "grande_area": {
       "largura_m": 40.32,
       "profundidade_m": 16.5
@@ -16,7 +16,7 @@
   },
   "baliza": {
     "largura_interior_m": 7.32,
-    "altura_barra_m": 2.44,
+    "altura_barra_m": 2.2,
     "altura_postes_m": 7,
     "baliza_alta_acima_dos_postes": "prolongamento_imaginario"
   },

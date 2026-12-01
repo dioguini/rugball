@@ -17,6 +17,10 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-12-01 (fase 2, 3.ª ronda)
+
+- Linha de terço a 40 m da linha de golo (zona de cabeça de 40 × 68 m) e barra a 2,20 m, para haver menos golos. A largura da baliza não muda.
+
 ### 2026-12-01 (fase 2, 2.ª ronda)
 
 - Partes de 15 minutos de tempo útil.

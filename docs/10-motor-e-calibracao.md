@@ -13,29 +13,30 @@
 7. **Táticas**: os seis estilos com as suas formações, modos defender, procurar o golo e gerir, marcação ao pontapeador adversário, guardião a guardar a linha de golo, substituições por cansaço e lesão.
 8. **Determinismo**: a mesma semente dá sempre o mesmo jogo.
 
-## Calibração atual (100 jogos simulados, 2 × 15 minutos)
+## Calibração atual (100 jogos, 2 × 15 minutos, linha de terço a 40 m, barra a 2,20 m)
 
 | Medida | Valor |
 |---|---|
-| Golos por jogo | 7,5 (55% baliza baixa, 45% alta); eram 9,6 antes de melhorar as defesas |
-| Remates de pé à baliza alta | 16 por jogo, 16% de conversão, golo médio a 39 m |
-| Cruzamentos | 45 por jogo; cerca de 1 em cada 3 chega à cabeça de um colega |
-| Penáltis | 0,6 por jogo, 57% convertidos |
-| Faltas | 22 por jogo |
-| Cartões | 4,4 amarelos, 0,8 azuis, 0,9 vermelhos por jogo |
-| Festejos | do golo ao pontapé de saída: mediana 42 s; 2% dos golos com amarelo pelo limite de 1 minuto |
-| Erro decisivo do árbitro | 1 em cada 4,8 jogos antes do VAR (alvo 4); 1 em cada 16,7 depois (alvo 20) |
-| Duração real | cerca de 43 minutos (31 de tempo útil), mais o intervalo |
+| Golos por jogo | 5,45 (68% de cabeça na baliza baixa, 32% de pé na alta); cerca de 1 golo a cada 6 minutos de tempo útil |
+| Evolução | 9,6 (2 × 15 min) → 7,5 (defesas melhores) → 5,45 (linha a 40 m e barra a 2,20 m) |
+| Remates de pé à baliza alta | 8 por jogo, 19% de conversão, golo médio a 43 m |
+| Cruzamentos | 43 por jogo |
+| Penáltis (agora a 40 m) | 0,5 por jogo, 51% convertidos |
+| Faltas | 24 por jogo |
+| Cartões | 4,6 amarelos, 0,7 azuis, 1,2 vermelhos por jogo |
+| Festejos | do golo ao pontapé de saída: mediana 43 s; 2% dos golos com amarelo pelo limite de 1 minuto |
+| Erro decisivo do árbitro | 1 em cada 5 jogos antes do VAR (alvo 4); 1 em cada 25 depois (alvo 20) |
+| Duração real | cerca de 41 minutos (31 de tempo útil), mais o intervalo |
 
 Para repetir: `pnpm sim 100`. Para comparar outro limite de festejo: `FESTEJO=180 pnpm sim 100`. Para gravar um jogo para o visualizador: `pnpm replay <semente>`.
 
 ## Por afinar
 
-- [ ] **Golos por jogo**: falta o alvo. Está em 7,5.
-- [ ] **Vermelhos**: 0,9 por jogo é alto.
+- [ ] **Equilíbrio entre balizas**: 68% dos golos são de cabeça e 32% de pé.
+- [ ] **Vermelhos**: 1,2 por jogo é alto.
 - [ ] **Passes**: cerca de 60% dos passes rasteiros chegam ao colega (no futebol, cerca de 80%).
 - [ ] **Velocidade**: cerca de 1 segundo por jogo. A história desde 1990 (cerca de 500 mil jogos) precisa de um modo rápido.
 
 ## Decisões em aberto
 
-- [ ] **Alvo de golos por jogo** e, se for preciso descer muito, se mudamos as Leis (ver opções no registo de decisões).
+- [ ] **Equilíbrio entre cabeça e pé**: aceitar 2 golos de cabeça por cada golo de pé, ou reequilibrar sem mudar as Leis.

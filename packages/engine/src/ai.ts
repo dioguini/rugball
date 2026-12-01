@@ -38,7 +38,7 @@ const goalY = (m: Match) => m.W / 2;
 export function threat(m: Match, side: Side, x: number, y: number): number {
   const d = m.distToGoal(side, x);
   const off = Math.abs(y - goalY(m));
-  const shot = d >= m.laws.headZone ? 0.16 * Math.exp(-(((d - 38) / 8) ** 2)) * Math.exp(-((off / 16) ** 2)) : 0;
+  const shot = d >= m.laws.headZone ? 0.16 * Math.exp(-(((d - m.laws.headZone - 3) / 8) ** 2)) * Math.exp(-((off / 16) ** 2)) : 0;
   const cross = 0.12 * sigmoid((40 - d) / 4) * (0.55 + 0.45 * Math.min(1, off / 22));
   return 0.01 + 0.03 * (1 - d / m.L) + Math.max(shot, cross);
 }
@@ -69,7 +69,7 @@ export function shapeTarget(m: Match, p: PlayerState, possSide: Side, bx: number
       case 'G': u = clamp(ballU * 0.45 + 8 + att * 4, 10, 45); v = s.v; break;
       case 'L': u = clamp(ballU - 10 + att * 5, 18, 84); v = s.v < 34 ? 6 : 62; break;
       case 'M': u = clamp(ballU - 4 + (s.v < 34 ? -3 : 3) + att * 3, 22, 82); v = lerp(s.v, by, 0.3); break;
-      case 'P': u = clamp(ballU - 3, 38, 66); v = lerp(s.v, 34, 0.5); break;
+      case 'P': u = clamp(ballU - 3, 38, m.L - m.laws.headZone - 4); v = lerp(s.v, 34, 0.5); break;
       case 'E': u = s.v === 34 ? clamp(ballU + 8, 45, 88) : clamp(ballU + 14 + att * 4, 45, 94); v = s.v === 34 ? 34 : s.v < 34 ? 5 : 63; break;
       case 'C': default: u = ballU > 48 ? 95 - Math.abs(s.v - 34) * 0.4 : clamp(ballU + 22, 55, 95); v = s.v; break;
     }
@@ -115,7 +115,7 @@ function boxDefence(m: Match, side: Side, targets: Map<PlayerState, { x: number;
   if (guard) targets.set(guard, xy(m, side, 1.0, clamp(lerp(goalY(m), m.ball.y, 0.35), goalY(m) - 2.5, goalY(m) + 2.5)));
   // Atacantes na zona de cabeça, do mais perigoso para o menos perigoso.
   const opp = m.onPitch((1 - side) as Side)
-    .filter((o) => m.u(side, o.x) < 38 && o !== m.owner)
+    .filter((o) => m.u(side, o.x) < m.laws.headZone + 3 && o !== m.owner)
     .sort((a, b) => (b.contact - a.contact) - (m.u(side, a.x) - m.u(side, b.x)) * 0.05);
   // Marcam primeiro os guardiões; com a bola perto, os laterais e médios também recuam para marcar.
   const order: Record<string, number> = { G: 0, L: 1, M: 2, P: 3, E: 4, C: 5 };
@@ -178,7 +178,7 @@ export function liveTick(m: Match) {
       scored.sort((a, b) => a.ic.k - b.ic.k || dist(a.p.x, a.p.y, a.ic.x, a.ic.y) - dist(b.p.x, b.p.y, b.ic.x, b.ic.y));
       const high = m.ball.z > 1.4 || (m.pred[5]?.z ?? 0) > 1.4;
       const landU = m.u(side, m.pred[Math.min(10, m.pred.length - 1)].x);
-      const nChase = high && landU < 38 ? 3 : high && landU > 67 ? 2 : 1;
+      const nChase = high && landU < m.laws.headZone + 3 ? 3 : high && landU > m.L - m.laws.headZone - 3 ? 2 : 1;
       for (const s of scored.slice(0, nChase)) {
         chase.add(s.p);
         targets.set(s.p, { x: s.ic.x, y: s.ic.y });
@@ -193,7 +193,7 @@ export function liveTick(m: Match) {
     if (possSide === side) continue;
     for (const k of m.onPitch((1 - side) as Side).filter((o) => o.pos === 'P' && o !== m.owner)) {
       const dk = m.distToGoal(k.side, k.x);
-      if (dk < 33 || dk > 52) continue;
+      if (dk < m.laws.headZone - 2 || dk > m.laws.headZone + 17) continue;
       const mk = m.onPitch(side).filter((q) => (q.pos === 'M' || q.pos === 'P') && !targets.has(q) && !press.has(q))
         .sort((a, b) => dist(a.x, a.y, k.x, k.y) - dist(b.x, b.y, k.x, k.y))[0];
       if (!mk) continue;
@@ -331,7 +331,7 @@ function passOptions(m: Match, p: PlayerState, pressure: number): Option[] {
     const useLob = D > 25 && lofted > ground + 0.05;
     const P = useLob ? lofted : ground;
     const V = threat(m, side, lx, ly);
-    const loss = m.u(side, p.x) < 35 ? 0.06 : 0.025;
+    const loss = m.u(side, p.x) < m.laws.headZone ? 0.06 : 0.025;
     const progress = (m.u(side, lx) - m.u(side, p.x)) / 100;
     const ev = P * V - (1 - P) * loss + (cons < 0 ? 0.012 * P * -cons : 0) + (cons > 0 ? 0.03 * progress * cons : 0);
     out.push({ kind: useLob ? 'lob' : 'pass', ev, target: q, tx: lx, ty: ly });
@@ -454,7 +454,7 @@ function act(m: Match, p: PlayerState, part: BodyPart, contested: boolean) {
   const side = p.side;
   const b = m.ball;
   const toOwn = (m.oppGoalX(side) === m.L ? -b.vx : b.vx) > 4;
-  const inDanger = m.u(side, b.x) < 36;
+  const inDanger = m.u(side, b.x) < m.laws.headZone + 1;
   if (part === 'cabeca') {
     // Um adversário encostado também perturba a cabeçada.
     contested = contested || m.onPitch((1 - side) as Side).some((o) => dist(o.x, o.y, b.x, b.y) < 2.2);

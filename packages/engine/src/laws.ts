@@ -26,14 +26,14 @@ export interface GoalTruth {
   reason: string;
   /** Toque que decide a validade. */
   decisive: TouchRec | null;
-  /** Para remates com o pé: distância à linha de golo no remate menos 35 (positivo = zona de remate). */
+  /** Para remates com o pé: distância à linha de golo no remate menos a profundidade da zona de cabeça (positivo = zona de remate). */
   lineMargin: number | null;
   /** A cabeçada ou remate veio diretamente de uma bola parada. */
   directFrom: RestartType | null;
 }
 
 /** A linha de terço pertence à zona de remate. */
-export const inShootingZone = (distToGoal: number, headZone = 35) => distToGoal >= headZone;
+export const inShootingZone = (distToGoal: number, headZone = 40) => distToGoal >= headZone;
 
 /**
  * Validade de um golo segundo a Lei 10 (versão 1.3):
@@ -42,7 +42,7 @@ export const inShootingZone = (distToGoal: number, headZone = 35) => distToGoal 
  * - desvio involuntário de um defensor: conta o toque do atacante;
  * - toque intencional de um defensor: autogolo, válido em qualquer baliza e com qualquer parte do corpo.
  */
-export function evaluateGoal(history: readonly TouchRec[], defendingSide: Side, kind: GoalKind, headZone = 35): GoalTruth {
+export function evaluateGoal(history: readonly TouchRec[], defendingSide: Side, kind: GoalKind, headZone = 40): GoalTruth {
   const attackingSide = (1 - defendingSide) as Side;
   const base = { scoringSide: attackingSide, ownGoal: false, lineMargin: null, directFrom: null } as const;
   if (history.length === 0) return { ...base, valid: false, reason: 'sem_toque', decisive: null };

@@ -1,7 +1,7 @@
 # Rugball — Leis do Jogo
 
 > Publicadas pelo **Rugball Laws Board (RLB)**. Aplicam-se a todas as competições oficiais.
-> Versão 1.6 · 2026-12-01 · Os valores numéricos estão reunidos no [Anexo A](#anexo-a--parâmetros-para-o-motor-de-simulação) e em [`config/leis.json`](../config/leis.json).
+> Versão 1.7 · 2026-12-01 · Os valores numéricos estão reunidos no [Anexo A](#anexo-a--parâmetros-para-o-motor-de-simulação) e em [`config/leis.json`](../config/leis.json).
 
 ## Princípios
 
@@ -13,7 +13,7 @@ As Leis tomam como base as Leis do Jogo do IFAB (futebol) e as Leis do Rugby da 
 
 ### Termos usados
 
-- **Linha de terço**: linha paralela à linha de meio-campo, em cada metade, a um terço da metade (17,5 m do meio-campo, 35 m da linha de golo).
+- **Linha de terço**: linha paralela à linha de meio-campo, em cada metade, a 12,5 m do meio-campo e a 40 m da linha de golo. Mantém o nome histórico, de quando ficava a um terço da metade.
 - **Zona de cabeça**: área entre a linha de terço e a linha de golo de cada metade. Dentro dela só valem golos de cabeça.
 - **Zona de remate**: para a equipa que ataca, todo o campo fora da zona de cabeça do adversário. A linha de terço pertence à zona de remate.
 - **Baliza baixa**: a baliza de futebol, por baixo da barra.
@@ -26,11 +26,11 @@ As Leis tomam como base as Leis do Jogo do IFAB (futebol) e as Leis do Rugby da 
 O campo mede 105 × 68 m em todas as competições oficiais, com as marcações do futebol e uma linha de terço em cada metade.
 
 1. **Marcações**: linhas laterais, linhas de golo, linha de meio-campo, círculo central (raio de 9,15 m), grande área (40,32 × 16,5 m) e arcos de canto (raio de 1 m). Não há pequena área nem marca de penálti.
-2. **Linhas de terço**: uma em cada metade, paralelas à linha de meio-campo, a 17,5 m dela e a 35 m da linha de golo. São marcadas a uma cor diferente das restantes linhas.
-3. **Zona de cabeça**: área de 35 × 68 m entre a linha de terço e a linha de golo. A bola sobre a linha de terço está fora da zona de cabeça.
+2. **Linhas de terço**: uma em cada metade, paralelas à linha de meio-campo, a 12,5 m dela e a 40 m da linha de golo. São marcadas a uma cor diferente das restantes linhas.
+3. **Zona de cabeça**: área de 40 × 68 m entre a linha de terço e a linha de golo. A bola sobre a linha de terço está fora da zona de cabeça.
 4. **Baliza**: estrutura em H, colocada ao centro de cada linha de golo.
    - Postes afastados 7,32 m (medida interior) e com 7 m de altura acima do solo.
-   - Barra horizontal a 2,44 m do solo.
+   - Barra horizontal a 2,20 m do solo (mais baixa do que no futebol).
    - **Baliza baixa**: abaixo da barra, com rede.
    - **Baliza alta**: acima da barra e entre os postes, sem rede. Acima do topo dos postes conta o prolongamento imaginário dos postes.
 5. **Zona de suspensão**: junto à linha de meio-campo, do lado do 4.º árbitro, com um lugar por equipa. Tem uma câmara própria nas transmissões.
@@ -45,14 +45,14 @@ O campo mede 105 × 68 m em todas as competições oficiais, com as marcações 
  ├───┘              ┆        ╰─┼─╯        ┆              └───┤
  │                  ┆          │          ┆                  │
  └──────────────────┴──────────┴──────────┴──────────────────┘
- |<----- 35 m ----->|<-17,5 m->|<-17,5 m->|<----- 35 m ----->|
+ |<----- 40 m ----->|<-12,5 m->|<-12,5 m->|<----- 40 m ----->|
  |<------------------------- 105 m ------------------------->|
 
  Baliza vista de frente
    │               │  ← postes: 7 m (e prolongamento imaginário)
    │  BALIZA ALTA  │    pé: só com a bola fora da zona de cabeça; penálti só aqui
    │   sem rede    │    cabeça: nunca (por cima da barra é pontapé de baliza)
-   ├───────────────┤  ← barra: 2,44 m
+   ├───────────────┤  ← barra: 2,20 m
    │  BALIZA BAIXA │    só golos de cabeça, também a partir de canto ou livre
    │   com rede    │
    └───── 7,32 m ──┘
@@ -233,11 +233,11 @@ Há canto quando a bola sai pela linha de golo depois de um toque de um defensor
 | Parâmetro | Valor | Lei |
 |---|---|---|
 | Campo (comprimento × largura) | 105 × 68 m | 1 |
-| Distância da linha de terço ao meio-campo | 17,5 m | 1 |
-| Profundidade da zona de cabeça | 35 m | 1 |
+| Distância da linha de terço ao meio-campo | 12,5 m | 1 |
+| Profundidade da zona de cabeça | 40 m | 1 |
 | Grande área | 40,32 × 16,5 m | 1 |
 | Largura da baliza (interior) | 7,32 m | 1 |
-| Altura da barra | 2,44 m | 1 |
+| Altura da barra | 2,20 m | 1 |
 | Altura dos postes | 7 m | 1 |
 | Bola | tamanho 5, 410–450 g | 2 |
 | Jogadores em campo / suplentes / substituições | 11 / 9 / 5 | 3 |
@@ -264,6 +264,7 @@ Há canto quando a bola sai pela linha de golo depois de um toque de um defensor
 ### Fechadas
 
 - **Duração**: 2 × 15 minutos de tempo útil (era 2 × 10).
+- **Linha de terço a 40 m da linha de golo** (era 35 m) e **barra a 2,20 m** (era 2,44 m), para haver menos golos. A largura da baliza não muda. O penálti passa a ser marcado a 40 m.
 - **Regresso depois de um golo**: 1 minuto para festejar e regressar (era 10 segundos, fisicamente impossível para quem marca perto da baliza); quem ultrapassar leva amarelo. O cronómetro está sempre parado com o jogo parado.
 - **Substituições**: 5 por equipa.
 - **Fim de cada parte**: na primeira bola parada depois dos 15:00.
