@@ -77,8 +77,10 @@ export function ballHitsReferee(m: Match) {
   const r = m.ref(), b = m.ball;
   if (m.t < m.refHitUntil || b.z > 1.85) return;
   const sp = Math.hypot(b.vx, b.vy);
-  if (sp < 2 || dist(r.x, r.y, b.x, b.y) > 0.35) return;
+  if (sp < 2 || dist(r.x, r.y, b.x, b.y) > 0.3) return;
   m.refHitUntil = m.t + 0.5;
+  // Na maioria das vezes o árbitro desvia-se da bola a tempo.
+  if (m.rng.chance(0.85)) return;
   const ang = Math.atan2(b.y - r.y, b.x - r.x) + m.rng.normal(0, 0.5);
   b.vx = Math.cos(ang) * sp * 0.35; b.vy = Math.sin(ang) * sp * 0.35; b.vz = Math.abs(b.vz) * 0.3;
   m.event('bola_no_arbitro');

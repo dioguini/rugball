@@ -5,6 +5,9 @@ import { loadLaws } from '../src/node';
 const N = Number(process.argv[2] ?? 200);
 const seed = process.argv[3] ?? 'calibracao';
 const laws = loadLaws();
+if (process.env.FESTEJO) laws.celebrationS = Number(process.env.FESTEJO);
+const celebTimes: number[] = [];
+let goalsWithYellow = 0, goalEvents = 0;
 const rng = new Rng(seed);
 const styles = Object.keys(STYLES) as StyleName[];
 
@@ -50,6 +53,14 @@ for (let i = 0; i < N; i++) {
   }
   if (initWrong) acc.decisiveInitialWrong++;
   if (finalWrong) acc.decisiveFinalWrong++;
+  r.events.forEach((e, j) => {
+    if (e.type !== 'golo') return;
+    goalEvents++;
+    const ko = r.events.slice(j + 1).find((x) => x.type === 'recomeco' || x.type === 'fim_periodo' || x.type === 'golo_anulado_var');
+    if (ko && ko.type === 'recomeco') celebTimes.push(ko.t - e.t);
+    const next = r.events.slice(j + 1).findIndex((x) => x.type === 'recomeco');
+    if (r.events.slice(j + 1, j + 1 + (next < 0 ? 0 : next)).some((x) => x.type === 'festejo_excedido')) goalsWithYellow++;
+  });
   for (const e of r.events) {
     if (e.type === 'penalti') acc.pens++;
     if (e.type === 'festejo_excedido') acc.celebrationYellows++;
@@ -79,4 +90,7 @@ console.log(`Erro decisivo inicial    1 em cada ${(N / Math.max(1, acc.decisiveI
 console.log(`Erro decisivo após VAR   1 em cada ${(N / Math.max(1, acc.decisiveFinalWrong)).toFixed(1)} jogos (alvo: 20)`);
 console.log(`Revisões VAR             ${pg(acc.varReviews)} por jogo`);
 console.log(`Bola no árbitro          ${pg(acc.refHits)} · postes ${pg(acc.posts)} · barra ${pg(acc.bars)}`);
+celebTimes.sort((a, b) => a - b);
+const q = (f: number) => celebTimes[Math.floor(f * (celebTimes.length - 1))]?.toFixed(0);
+console.log(`Festejos (limite ${laws.celebrationS} s): do golo ao pontapé de saída mediana ${q(0.5)} s, 90% até ${q(0.9)} s, máximo ${q(1)} s; golos com amarelo por festejo ${pct(goalsWithYellow, goalEvents)}`);
 console.log(`Duração real             ${(acc.real / N / 60).toFixed(1)} min (tempo útil ${(acc.useful / N / 60).toFixed(1)} min)\n`);

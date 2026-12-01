@@ -13,5 +13,5 @@ Estado: fase 1 (especificações) concluída; fase 2 (motor de jogo e visualizad
 pnpm install
 pnpm test          # testes das Leis e do motor
 pnpm sim 100       # calibração: 100 jogos simulados
-pnpm replay estreia && (cd apps/viewer && python3 -m http.server)   # ver um jogo em http://localhost:8000
+pnpm replay derby-da-serra && (cd apps/viewer && python3 -m http.server)   # ver um jogo em http://localhost:8000
 ```

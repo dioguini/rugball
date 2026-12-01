@@ -8,26 +8,27 @@
 2. **Jogadores com corpo**: aceleração, velocidade máxima, rotação, cansaço e altura de contacto no cabeceamento, tudo a partir das capacidades do [Modelo de Jogador](02-modelo-de-jogador.md).
 3. **Árbitros com corpo**: o árbitro corre a diagonal do campo e o seu posicionamento depende da capacidade; os assistentes correm fora das linhas laterais, alinhados com o último defensor; o 4.º árbitro fica junto à linha de meio-campo, ao lado da zona de suspensão; na revisão do VAR o árbitro corre até ao monitor. A bola pode bater no árbitro e seguir em jogo (Lei 9).
 4. **O que os árbitros veem depende de onde estão**: distância, ângulo e jogadores na linha de visão. O fora de jogo e a linha de terço dependem do alinhamento do assistente com a linha.
-5. **Leis 1 a 18** aplicadas lance a lance: validade de cada golo (Lei 10), fora de jogo, faltas e cartões amarelo, azul e vermelho, zona de suspensão, penálti da linha de terço, lançamento lateral ao estilo do rugby, cantos, livres, pontapés de baliza, festejos de 10 segundos, cronómetro de tempo útil, fim de parte na primeira bola parada, prolongamento e série de penáltis.
+5. **Leis 1 a 18** aplicadas lance a lance: validade de cada golo (Lei 10), fora de jogo, faltas e cartões amarelo, azul e vermelho, zona de suspensão, penálti da linha de terço, lançamento lateral ao estilo do rugby, cantos, livres, pontapés de baliza, festejos com limite de 3 minutos, cronómetro de tempo útil, fim de parte na primeira bola parada, prolongamento e série de penáltis.
 6. **VAR**: verifica todos os golos, penáltis e vermelhos; chama o árbitro ao monitor nos erros claros; também pode errar.
 7. **Táticas**: os seis estilos com as suas formações, modos defender, procurar o golo e gerir, marcação ao pontapeador adversário, guardião a guardar a linha de golo, substituições por cansaço e lesão.
 8. **Determinismo**: a mesma semente dá sempre o mesmo jogo.
 
-## Calibração atual (100 jogos simulados)
+## Calibração atual (100 jogos simulados, 2 × 15 minutos)
 
 | Medida | Valor |
 |---|---|
-| Golos por jogo | 6,8 (54% baliza baixa, 46% alta) |
-| Remates de pé à baliza alta | 14,6 por jogo, 20% de conversão, golo médio a 39 m |
-| Cruzamentos | 30 por jogo |
-| Penáltis | 0,5 por jogo, 58% convertidos |
-| Faltas | 14 por jogo |
-| Lançamentos laterais / cantos | 15,7 / 1,1 por jogo |
-| Cartões | 2,9 amarelos, 0,6 azuis, 0,5 vermelhos por jogo |
-| Erro decisivo do árbitro | 1 em cada 4,3 jogos antes do VAR (alvo 4); 1 em cada 10 depois do VAR (alvo 20) |
-| Duração real | cerca de 28 minutos (21 de tempo útil, contando o fim de parte na primeira bola parada) |
+| Golos por jogo | 9,6 (57% baliza baixa, 43% alta); cerca de 1 golo a cada 3 minutos de tempo útil |
+| Remates de pé à baliza alta | 21 por jogo, 17% de conversão, golo médio a 39 m |
+| Cruzamentos | 46 por jogo |
+| Penáltis | 0,7 por jogo, 70% convertidos |
+| Faltas | 20 por jogo |
+| Lançamentos laterais / cantos | 24 / 1,9 por jogo |
+| Cartões | 3,7 amarelos, 0,7 azuis, 0,7 vermelhos por jogo |
+| Festejos | do golo ao pontapé de saída: mediana 42 s, 90% em menos de 74 s; nenhum amarelo com o limite de 3 minutos |
+| Erro decisivo do árbitro | 1 em cada 2,7 jogos antes do VAR; 1 em cada 5,3 depois do VAR (os alvos foram definidos para jogos de 20 minutos) |
+| Duração real | cerca de 46 minutos (31 de tempo útil, contando o fim de parte na primeira bola parada), mais o intervalo |
 
-Para repetir: `pnpm sim 100`. Para gravar um jogo para o visualizador: `pnpm replay <semente>`.
+Para repetir: `pnpm sim 100`. Para comparar outro limite de festejo: `FESTEJO=60 pnpm sim 100`. Para gravar um jogo para o visualizador: `pnpm replay <semente>`.
 
 ## Por afinar
 
@@ -39,4 +40,5 @@ Para repetir: `pnpm sim 100`. Para gravar um jogo para o visualizador: `pnpm rep
 
 ## Decisões em aberto
 
-- [ ] **Festejos (Lei 7.3)**: um cabeceador que marca perto da baliza tem de correr cerca de 47 m até ao meio-campo, o que leva perto de 8 segundos mesmo sem festejar. Com a leitura estrita (amarelo a quem não está no seu meio-campo aos 10 s), havia cerca de 1,5 amarelos por golo. O motor usa agora esta leitura: leva amarelo quem ainda festeja aos 10 s, ou quem está fora do seu meio-campo sem estar a regressar a correr. Resultado: cerca de 1 amarelo por festejo em cada 6 jogos.
+- [ ] **Alvos por jogo com 30 minutos**: golos por jogo e erros decisivos do árbitro (os alvos de 1 em 4 e 1 em 20 foram pensados para 20 minutos).
+- [ ] **Limite do festejo**: com 3 minutos, ninguém o ultrapassa nas simulações. Com 1 minuto, cerca de 98% dos golos cumprem e o festejo típico é o mesmo (42 s).

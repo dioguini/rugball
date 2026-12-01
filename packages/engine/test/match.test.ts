@@ -22,10 +22,10 @@ describe('motor de jogo', () => {
     expect(a.realSeconds).toBe(b.realSeconds);
   });
 
-  it('joga 2 × 10 minutos de tempo útil e termina', () => {
+  it('joga 2 × 15 minutos de tempo útil e termina', () => {
     const r = new Match(setup('duracao'), laws).run();
-    expect(r.usefulSeconds).toBeGreaterThanOrEqual(1200);
-    expect(r.usefulSeconds).toBeLessThan(1300);
+    expect(r.usefulSeconds).toBeGreaterThanOrEqual(1800);
+    expect(r.usefulSeconds).toBeLessThan(2100); // a parte acaba na primeira bola parada depois dos 15:00
     expect(r.events.at(-1)?.type).toBe('fim_do_jogo');
     expect(r.score[0] + r.score[1]).toBe(r.goals.length);
   });

@@ -17,6 +17,11 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-12-01 (fase 2, 2.ª ronda)
+
+- Partes de 15 minutos de tempo útil.
+- Festejos: até 3 minutos para festejar e regressar ao meio-campo; o pontapé de saída é dado logo que todos estejam prontos.
+
 ### 2026-12-01 (fase 2)
 
 - O árbitro, os dois assistentes e o 4.º árbitro são corpos no relvado, como os jogadores; o que veem depende de onde estão.

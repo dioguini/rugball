@@ -595,12 +595,9 @@ export class Match {
     if (!c.checked && el >= this.laws.celebrationS) {
       c.checked = true;
       for (const p of this.onPitch()) {
+        // Lei 7.3: ao fim do tempo de festejo, quem não está no seu meio-campo leva amarelo.
         const inOwnHalf = this.u(p.side, p.x) <= this.L / 2 + 0.5;
-        // Pronto a recomeçar: no seu meio-campo ou a regressar a correr. Quem ainda festeja leva amarelo.
-        const backDir = this.attacksPlusX[p.side] ? -p.vx : p.vx;
-        const returning = backDir > 0.6 * p.vmax * (0.8 + 0.2 * p.stamina);
-        const stillCelebrating = p.celebrateUntil > this.t;
-        if (stillCelebrating || (!inOwnHalf && !returning)) {
+        if (!inOwnHalf || p.celebrateUntil > this.t) {
           this.decision('festejo', 'ref', 'amarelo', 'amarelo', false, { side: p.side, pid: p.def.id });
           this.event('festejo_excedido', { side: p.side, pid: p.def.id });
           this.showCard(p, 1, 'festejo');
@@ -622,14 +619,15 @@ export class Match {
       });
       return;
     }
-    if (el >= this.laws.celebrationS && AI.kickoffPositionsOk(this, (1 - c.side) as Side)) {
+    const celebrating = this.onPitch().some((p) => p.celebrateUntil > this.t);
+    if (el >= 4 && !celebrating && AI.kickoffPositionsOk(this, (1 - c.side) as Side)) {
       this.celebration = null;
       const conceding = (1 - c.side) as Side;
       if (this.clock >= this.periodLength()) { this.endPeriod(); return; }
       this.atStoppage();
       if (this.phase === 'end') return;
       this.setupRestart('kickoff', conceding, this.L / 2, this.W / 2, { minWait: 0.5 });
-    } else if (el > 45) {
+    } else if (el > this.laws.celebrationS + 30) {
       this.celebration = null;
       this.atStoppage();
       if (this.phase === 'end') return;

@@ -949,24 +949,28 @@ function runTime(p: PlayerState, d: number) {
   return d <= dAcc ? Math.sqrt((2 * d) / a) : v / a + (d - dAcc) / v;
 }
 
-const CELEB: Record<string, number> = { extrovertido: 8.5, temperamental: 7.5, lider: 5.5, reservado: 4, profissional: 3.5 };
+/** Duração típica do festejo do marcador (segundos), por traço de personalidade. */
+const CELEB: Record<string, number> = { extrovertido: 32, temperamental: 28, lider: 22, reservado: 14, profissional: 12 };
 
 export function startCelebration(m: Match) {
   const c = m.celebration!;
   const scorer = c.scorer;
   const close = m.period >= 2 && m.clock > m.periodLength() - 120 && Math.abs(m.score[0] - m.score[1]) <= 1;
+  for (const p of m.onPitch()) p.celebrateUntil = 0;
+  if (!scorer) return;
+  // Duração do festejo do grupo: personalidade do marcador, importância do golo, derby, e uma cauda longa.
+  const base = Math.max(...scorer.def.traits.map((t) => CELEB[t] ?? 18));
+  const group = base * (1 + 0.4 * m.setup.importance + (close ? 0.7 : 0) + (m.setup.derby ? 0.3 : 0)) * Math.exp(m.rng.normal(0, 0.45));
   for (const p of m.onPitch(c.side)) {
-    const near = scorer && (p === scorer || dist(p.x, p.y, scorer.x, scorer.y) < 25);
-    if (!near) { p.celebrateUntil = 0; continue; }
-    const base = Math.max(...p.def.traits.map((t) => CELEB[t] ?? 5)) * (p === scorer ? 1 : 0.6);
-    let dur = base + m.setup.importance * 2 + (close ? 2 : 0) + m.rng.normal(0, 1.2);
-    // Todos conhecem a regra dos 10 s; os mais temperamentais e extrovertidos às vezes esquecem-na.
+    if (p !== scorer && dist(p.x, p.y, scorer.x, scorer.y) > 25) continue;
+    let dur = group * (p === scorer ? 1 : m.rng.range(0.55, 0.95));
+    // Todos conhecem o limite; os mais temperamentais e extrovertidos às vezes perdem a noção do tempo.
     const forget = p.def.traits.includes('temperamental') ? 0.05 : p.def.traits.includes('extrovertido') ? 0.04 : 0.006;
     if (!m.rng.chance(forget * (1.3 - n(p.def.attrs.disciplina)))) {
-      const back = runTime(p, Math.max(0, m.u(p.side, scorer!.x) - m.L / 2 + 1) + 2);
-      dur = Math.min(dur, m.laws.celebrationS - back - 0.6 - (1 - n(p.def.attrs.posicionamento)) * 0.8);
-    }
-    p.celebrateUntil = m.t + Math.max(0.5, dur);
+      const back = runTime(p, Math.max(0, m.u(p.side, scorer.x) - m.L / 2 + 1) + 2) * 1.6;
+      dur = Math.min(dur, m.laws.celebrationS - back - 3 - (1 - n(p.def.attrs.posicionamento)) * 4);
+    } else dur *= 1.6;
+    p.celebrateUntil = m.t + Math.max(1, dur);
   }
 }
 
@@ -992,7 +996,7 @@ export function celebrationTargets(m: Match) {
       p.tx = t.x; p.ty = t.y;
       const left = c.start + m.laws.celebrationS - m.t;
       const needed = runTime(p, Math.max(0, m.u(p.side, p.x) - m.L / 2 + 1));
-      p.want = needed > left - 4.5 ? 1 : needed > 0 ? 0.85 : 0.4;
+      p.want = needed > left - 5 ? 1 : needed > 0 ? 0.55 : 0.35;
     }
   }
 }
