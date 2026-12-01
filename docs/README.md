@@ -20,7 +20,9 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 ### 2026-12-01 (fase 2, 2.ª ronda)
 
 - Partes de 15 minutos de tempo útil.
-- Festejos: até 3 minutos para festejar e regressar ao meio-campo; o pontapé de saída é dado logo que todos estejam prontos.
+- Festejos: até 1 minuto para festejar e regressar ao meio-campo (cerca de 98% dos golos cumprem); o pontapé de saída é dado logo que todos estejam prontos.
+- Alvos de arbitragem mantêm-se para jogos de 30 minutos: 1 erro decisivo em cada 4 jogos antes do VAR, 1 em cada 20 depois.
+- Menos golos: primeiro com defesas mais realistas, sem mudar as Leis.
 
 ### 2026-12-01 (fase 2)
 

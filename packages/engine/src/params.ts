@@ -55,10 +55,10 @@ export const TUNING = {
   accBase: 2.6, accGain: 3.2,
   kickMaxBase: 21, kickMaxGain: 13,
   // remates (desvio angular em radianos)
-  shotYawBase: 0.055, shotYawSkill: 0.075,
-  shotOpenPlay: 2.5, shotPressure: 1.1,
-  crossErr: 1.6, passYawBase: 0.025, passYawSkill: 0.06,
-  headerYawBase: 0.22, headerYawSkill: 0.18,
+  shotYawBase: 0.065, shotYawSkill: 0.08,
+  shotOpenPlay: 2.9, shotPressure: 1.1,
+  crossErr: 2.3, passYawBase: 0.025, passYawSkill: 0.06,
+  headerYawBase: 0.27, headerYawSkill: 0.18,
   // decisões
   decisionEvery: 0.4,
   softmaxT: 0.012,

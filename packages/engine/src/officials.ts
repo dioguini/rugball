@@ -263,11 +263,13 @@ export function judgeIncident(m: Match, inc: Incident, victimKeepsBall: boolean)
   const isFoul = inc.kind !== 'limpo';
   let called: boolean;
   if (isFoul) {
-    const p = clamp((0.45 + 0.45 * n(ra.leitura)) * (0.5 + 0.5 * vis) + 0.35 * inc.obvious + 0.05 * homeBias * pressure, 0.05, 0.985);
+    // Na grande área e nas entradas violentas o árbitro está mais atento.
+    const p = clamp((0.45 + 0.45 * n(ra.leitura)) * (0.5 + 0.5 * vis) + 0.35 * inc.obvious + 0.05 * homeBias * pressure +
+      (inc.inBox ? 0.08 : 0) + (inc.severity === 3 ? 0.2 : 0), 0.05, 0.985);
     called = rng.chance(1 - (1 - p) * (1 - arVis * 0.5));
   } else {
     const est = O.referee.estilo;
-    const p = (0.03 + 0.07 * est) * (1.2 - n(ra.leitura)) * (1 - 0.5 * vis) * (1 + 0.6 * homeBias * pressure);
+    const p = (0.03 + 0.07 * est) * (1.2 - n(ra.leitura)) * (1 - 0.5 * vis) * (1 + 0.6 * homeBias * pressure) * (inc.inBox ? 0.6 : 1);
     called = rng.chance(clamp(p, 0, 0.3));
   }
   let severity = 0;
@@ -292,7 +294,7 @@ export function judgeIncident(m: Match, inc: Incident, victimKeepsBall: boolean)
   const va = O.var.attrs;
   let reviewS = 0;
   if (decisivePen && called !== isFoul) {
-    if (rng.chance(clamp(0.35 + 0.7 * inc.obvious, 0, 0.97) * (0.75 + 0.25 * n(va.analise)))) {
+    if (rng.chance(clamp(0.5 + 0.6 * inc.obvious, 0, 0.97) * (0.75 + 0.25 * n(va.analise)))) {
       decFoul.varReviewed = true;
       called = isFoul;
       reviewS = rng.range(25, 70);
@@ -302,7 +304,7 @@ export function judgeIncident(m: Match, inc: Incident, victimKeepsBall: boolean)
     }
   }
   if (decCard && (truthSev === 3) !== (called && severity === 3)) {
-    if (rng.chance(clamp(0.35 + 0.7 * inc.obvious, 0, 0.97) * (0.75 + 0.25 * n(va.analise)))) {
+    if (rng.chance(clamp(0.5 + 0.6 * inc.obvious, 0, 0.97) * (0.75 + 0.25 * n(va.analise)))) {
       decCard.varReviewed = true;
       if (truthSev === 3) { called = true; severity = 3; } else if (severity === 3) severity = truthSev;
       reviewS = Math.max(reviewS, rng.range(30, 60));

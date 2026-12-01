@@ -108,22 +108,29 @@ function designateGuards(m: Match) {
 /** Defesa da zona de cabeça: guardiões marcam os atacantes mais perigosos e um guarda a linha de golo. */
 function boxDefence(m: Match, side: Side, targets: Map<PlayerState, { x: number; y: number }>) {
   const ballU = m.u(side, m.ball.x);
-  if (ballU > 45) return;
-  const gs = m.onPitch(side).filter((p) => p.pos === 'G' && !setOf(pressing, m).has(p) && !setOf(chasing, m).has(p));
-  if (!gs.length) return;
-  const opp = m.onPitch((1 - side) as Side)
-    .filter((o) => m.u(side, o.x) < 38 && o !== m.owner)
-    .sort((a, b) => (b.contact - a.contact) - (m.u(side, a.x) - m.u(side, b.x)) * 0.05);
+  if (ballU > 50) return;
+  const busy = (p: PlayerState) => setOf(pressing, m).has(p) || setOf(chasing, m).has(p) || targets.has(p);
   const gx = m.ownGoalX(side);
   const guard = goalGuard(m, side);
   if (guard) targets.set(guard, xy(m, side, 1.0, clamp(lerp(goalY(m), m.ball.y, 0.35), goalY(m) - 2.5, goalY(m) + 2.5)));
-  let k = 0;
-  for (const g of gs) {
-    if (g === guard) continue;
-    const o = opp[k++];
-    if (!o) break;
+  // Atacantes na zona de cabeça, do mais perigoso para o menos perigoso.
+  const opp = m.onPitch((1 - side) as Side)
+    .filter((o) => m.u(side, o.x) < 38 && o !== m.owner)
+    .sort((a, b) => (b.contact - a.contact) - (m.u(side, a.x) - m.u(side, b.x)) * 0.05);
+  // Marcam primeiro os guardiões; com a bola perto, os laterais e médios também recuam para marcar.
+  const order: Record<string, number> = { G: 0, L: 1, M: 2, P: 3, E: 4, C: 5 };
+  const pool = m.onPitch(side).filter((p) => p !== guard && !busy(p) && (p.pos === 'G' || (ballU < 40 && (p.pos === 'L' || p.pos === 'M'))))
+    .sort((a, b) => order[a.pos] - order[b.pos]);
+  for (const o of opp) {
+    let best: PlayerState | null = null, bd = Infinity;
+    for (const d of pool) {
+      if (targets.has(d)) continue;
+      const dd = dist(d.x, d.y, o.x, o.y) + order[d.pos] * 6;
+      if (dd < bd) { bd = dd; best = d; }
+    }
+    if (!best) break;
     const dx = gx - o.x, dy = goalY(m) - o.y, d = Math.hypot(dx, dy) || 1;
-    targets.set(g, { x: o.x + (dx / d) * 1.1, y: o.y + (dy / d) * 1.1 });
+    targets.set(best, { x: o.x + (dx / d) * 1.0, y: o.y + (dy / d) * 1.0 });
   }
 }
 
@@ -259,7 +266,7 @@ function shotOption(m: Match, p: PlayerState, pressure: number, setPiece: boolea
 
 function aerialStrength(p: PlayerState, z = 2.3) {
   const a = p.def.attrs;
-  return (p.contact - z) * 4 + n(a.cabeceamento) * 1.5 + n(a.forca) * 0.6 + n(a.equilibrio) * 0.3 + n(a.posicionamento) * 0.5 + (p.pos === 'G' ? 0.3 : 0);
+  return (p.contact - z) * 4 + n(a.cabeceamento) * 1.5 + n(a.forca) * 0.6 + n(a.equilibrio) * 0.3 + n(a.posicionamento) * 0.5 + (p.pos === 'G' ? 0.6 : 0);
 }
 
 function crossOption(m: Match, p: PlayerState, pressure: number): Option | null {
@@ -449,6 +456,8 @@ function act(m: Match, p: PlayerState, part: BodyPart, contested: boolean) {
   const toOwn = (m.oppGoalX(side) === m.L ? -b.vx : b.vx) > 4;
   const inDanger = m.u(side, b.x) < 36;
   if (part === 'cabeca') {
+    // Um adversário encostado também perturba a cabeçada.
+    contested = contested || m.onPitch((1 - side) as Side).some((o) => dist(o.x, o.y, b.x, b.y) < 2.2);
     const gx = m.oppGoalX(side);
     const dg = dist(b.x, b.y, gx, goalY(m));
     const a = p.def.attrs;
@@ -460,8 +469,8 @@ function act(m: Match, p: PlayerState, part: BodyPart, contested: boolean) {
       const ty = goalY(m) + away * m.rng.range(1.8, 3.0);
       const tz = m.rng.range(0.3, 1.5);
       const speed = 6 + 9 * n(a.cabeceamento) + 0.22 * incoming;
-      const yaw = Math.atan2(ty - b.y, gx - b.x) + m.rng.normal(0, TUNING.headerYawBase + TUNING.headerYawSkill * (1 - n(a.cabeceamento)) + (contested ? 0.08 : 0));
-      const elev = Math.atan2(tz - b.z, dg) + 2.2 / Math.max(6, speed) * (dg / Math.max(6, speed)) + m.rng.normal(0, 0.08 + 0.08 * (1 - n(a.cabeceamento)) + (contested ? 0.05 : 0));
+      const yaw = Math.atan2(ty - b.y, gx - b.x) + m.rng.normal(0, TUNING.headerYawBase + TUNING.headerYawSkill * (1 - n(a.cabeceamento)) + (contested ? 0.13 : 0));
+      const elev = Math.atan2(tz - b.z, dg) + 2.2 / Math.max(6, speed) * (dg / Math.max(6, speed)) + m.rng.normal(0, 0.08 + 0.08 * (1 - n(a.cabeceamento)) + (contested ? 0.08 : 0));
       m.release(p, { vx: Math.cos(yaw) * Math.cos(elev) * speed, vy: Math.sin(yaw) * Math.cos(elev) * speed, vz: Math.sin(elev) * speed }, 'cabeca', 'header');
       let onTarget = false;
       { const t: Ball = { ...m.ball }; for (let i = 0; i < 150; i++) { const px = t.x; stepBall(t, m.env, 0.01); if ((px - gx) * (t.x - gx) <= 0) { onTarget = Math.abs(t.y - goalY(m)) < m.laws.goalW / 2 - R && t.z + R < m.laws.barH; break; } } }
@@ -513,7 +522,7 @@ export function touchCheck(m: Match): boolean {
     else if (b.z <= p.contact && (chase.has(p) || d < 0.8)) { reach = 0.65; part = 'cabeca'; }
     else continue;
     // O guarda da linha estica-se (pé, perna ou corpo) para cortar bolas baixas que vão para a baliza.
-    if (p === goalGuard(m, p.side) && b.z < 1.7 && m.u(p.side, b.x) < 4) reach = Math.max(reach, 1.45);
+    if (p === goalGuard(m, p.side) && b.z < 1.7 && m.u(p.side, b.x) < 4) reach = Math.max(reach, 1.75);
     if (d <= reach) cands.push({ p, d, part });
   }
   if (!cands.length) return false;
@@ -522,7 +531,7 @@ export function touchCheck(m: Match): boolean {
     // Adversários a menos de 1,5 m que chegam à altura da bola disputam o lance.
     const sides = new Set(heads.map((c) => c.p.side));
     const extra = m.onPitch().filter((q) => !heads.some((c) => c.p === q) && !sides.has(q.side) && q.contact >= b.z - 0.1 &&
-      dist(q.x, q.y, b.x, b.y) < 1.5 && q.lockUntil <= m.t);
+      dist(q.x, q.y, b.x, b.y) < (q.pos === 'G' ? 2.4 : 1.9) && q.lockUntil <= m.t);
     const all = [...heads.map((c) => c.p), ...extra];
     if (new Set(all.map((q) => q.side)).size === 2) return aerialDuel(m, all);
   }
@@ -598,7 +607,7 @@ function aerialDuel(m: Match, ps: PlayerState[]): boolean {
   const b = m.ball;
   for (const p of ps) m.tried.add(p);
   const scores = ps.map((p) => (p.contact - b.z) * 2 + n(p.def.attrs.cabeceamento) * 0.8 + n(p.def.attrs.forca) * 0.6 +
-    n(p.def.attrs.equilibrio) * 0.4 + n(p.def.attrs.posicionamento) * 0.4 + m.rng.normal(0, 0.6));
+    n(p.def.attrs.equilibrio) * 0.4 + n(p.def.attrs.posicionamento) * 0.4 + (p.pos === 'G' ? 0.4 : 0) + (m.u(p.side, b.x) < 40 ? 0.3 : 0) + m.rng.normal(0, 0.6));
   let wi = 0;
   scores.forEach((s, i) => { if (s > scores[wi]) wi = i; });
   const winner = ps[wi];
@@ -699,7 +708,7 @@ export function contests(m: Match, dt: number) {
         q.lockUntil = m.t + 0.3; own.lockUntil = m.t + 0.4;
       }
       // Contacto limpo: o árbitro pode ver falta onde não há.
-      const inc: Incident = { kind: 'limpo', severity: 0, offender: q, victim: own, x: own.x, y: own.y, t: m.t, obvious: 0.2, inBox: m.inOwnBox(q.side, own.x, own.y), causedConcussion: false };
+      const inc: Incident = { kind: 'limpo', severity: 0, offender: q, victim: own, x: own.x, y: own.y, t: m.t, obvious: m.rng.range(0.5, 1), inBox: m.inOwnBox(q.side, own.x, own.y), causedConcussion: false };
       if (resolveIncident(m, inc, false)) return;
       continue;
     }

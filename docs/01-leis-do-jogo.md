@@ -1,7 +1,7 @@
 # Rugball — Leis do Jogo
 
 > Publicadas pelo **Rugball Laws Board (RLB)**. Aplicam-se a todas as competições oficiais.
-> Versão 1.5 · 2026-12-01 · Os valores numéricos estão reunidos no [Anexo A](#anexo-a--parâmetros-para-o-motor-de-simulação) e em [`config/leis.json`](../config/leis.json).
+> Versão 1.6 · 2026-12-01 · Os valores numéricos estão reunidos no [Anexo A](#anexo-a--parâmetros-para-o-motor-de-simulação) e em [`config/leis.json`](../config/leis.json).
 
 ## Princípios
 
@@ -96,9 +96,9 @@ O jogo tem duas partes de 15 minutos de tempo útil, com um intervalo de 1 minut
 
 1. **Cronómetro parado**: o cronómetro para **imediatamente** sempre que a bola deixa de estar em jogo: bola fora, falta apitada, golo, lesão, substituição, revisão do VAR ou qualquer outra interrupção do árbitro. Não há forma de gastar tempo com o jogo parado.
 2. **Reinício**: o cronómetro só volta a contar no momento em que a bola volta a estar em jogo (por exemplo, quando o lançamento lateral é feito).
-3. **Festejos e regresso**: depois de um golo, os jogadores têm no máximo **3 minutos** para festejar e regressar ao seu meio-campo para o pontapé de saída. Regra geral, demora muito menos.
-   - O jogador que, ao fim dos 3 minutos, ainda festeja ou não está no seu meio-campo leva **cartão amarelo**.
-   - O pontapé de saída é dado logo que todos estejam nas suas posições, sem esperar pelo fim dos 3 minutos.
+3. **Festejos e regresso**: depois de um golo, os jogadores têm no máximo **1 minuto** para festejar e regressar ao seu meio-campo para o pontapé de saída. Regra geral, demora menos (cerca de 40 segundos).
+   - O jogador que, ao fim do minuto, ainda festeja ou não está no seu meio-campo leva **cartão amarelo**.
+   - O pontapé de saída é dado logo que todos estejam nas suas posições, sem esperar pelo fim do minuto.
    - O cronómetro continua parado até a bola voltar a estar em jogo.
    - No motor, a duração do festejo depende do marcador e do momento (personalidade, importância do golo, derby, golo nos minutos finais). Um jogador muito exaltado pode, raramente, ultrapassar o limite.
 4. **Fim de cada parte**: quando o cronómetro chega aos 15:00, a parte termina na primeira vez em que a bola deixar de estar em jogo, como no rugby. Um penálti assinalado antes desse momento é sempre marcado.
@@ -174,7 +174,7 @@ Há três cartões: amarelo (advertência), azul (1 minuto fora) e vermelho (exp
 
 | Cartão | Efeito no jogo | Efeito fora do jogo | Infrações típicas |
 |---|---|---|---|
-| Amarelo | Advertência. O segundo amarelo no mesmo jogo dá vermelho | Acumulação definida no Regulamento Disciplinar | As do futebol: conduta antidesportiva, protestos, atrasar o recomeço, não respeitar a distância, faltas repetidas. **Festejar além dos 3 minutos ou não estar no seu meio-campo ao fim deles** (Lei 7.3) |
+| Amarelo | Advertência. O segundo amarelo no mesmo jogo dá vermelho | Acumulação definida no Regulamento Disciplinar | As do futebol: conduta antidesportiva, protestos, atrasar o recomeço, não respeitar a distância, faltas repetidas. **Festejar além de 1 minuto ou não estar no seu meio-campo ao fim dele** (Lei 7.3) |
 | Azul | O jogador sai 1 minuto de tempo útil para a zona de suspensão e a equipa joga com menos um. **O segundo azul no mesmo jogo dá vermelho** | 3 azuis acumulados dão 1 jogo de suspensão | Falta tática que trava um ataque prometedor, placagem ou agarrar deliberado, negar uma ocasião clara de golo sem usar as mãos |
 | Vermelho | Expulsão. A equipa joga com menos um até ao fim | Suspensão imediata de pelo menos 1 jogo; o castigo final é decidido pelo órgão disciplinar | As do futebol: conduta violenta, força excessiva, cuspir, linguagem ofensiva, negar um golo com a mão, segundo amarelo, segundo azul |
 
@@ -245,7 +245,7 @@ Há canto quando a bola sai pela linha de golo depois de um toque de um defensor
 | Idade mínima | 18 anos | 3 |
 | Duração | 2 × 15 min de tempo útil | 7 |
 | Intervalo (único bloco publicitário) | 1 min | 7 |
-| Tempo máximo de festejo e regresso após golo | 3 min (excedido = cartão amarelo) | 7, 13 |
+| Tempo máximo de festejo e regresso após golo | 1 min (excedido = cartão amarelo) | 7, 13 |
 | Paragem do cronómetro | imediata, sempre que a bola deixa de estar em jogo | 7 |
 | Prolongamento | 2 × 3 min de tempo útil, após 1 min de pausa | 7 |
 | Pausa antes da série de penáltis (sem publicidade) | 1 min | 7 |
@@ -264,7 +264,7 @@ Há canto quando a bola sai pela linha de golo depois de um toque de um defensor
 ### Fechadas
 
 - **Duração**: 2 × 15 minutos de tempo útil (era 2 × 10).
-- **Regresso depois de um golo**: 3 minutos para festejar e regressar (era 10 segundos, fisicamente impossível para quem marca perto da baliza); quem ultrapassar leva amarelo. O cronómetro está sempre parado com o jogo parado.
+- **Regresso depois de um golo**: 1 minuto para festejar e regressar (era 10 segundos, fisicamente impossível para quem marca perto da baliza); quem ultrapassar leva amarelo. O cronómetro está sempre parado com o jogo parado.
 - **Substituições**: 5 por equipa.
 - **Fim de cada parte**: na primeira bola parada depois dos 15:00.
 - **Autogolos**: valem sempre, em qualquer baliza e com qualquer parte do corpo, incluindo a mão.

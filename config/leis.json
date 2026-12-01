@@ -1,6 +1,6 @@
 {
   "$comment": "Parâmetros das Leis do Jogo (docs/01-leis-do-jogo.md, Anexo A). Unidades: metros, segundos, gramas.",
-  "versao": "1.4",
+  "versao": "1.5",
   "campo": {
     "comprimento_m": 105,
     "largura_m": 68,
@@ -61,7 +61,7 @@
       "tempo_util_por_parte_s": 180,
       "intervalo_s": 0
     },
-    "festejo_e_regresso_max_s": 180,
+    "festejo_e_regresso_max_s": 60,
     "festejo_excedido_cartao": "amarelo",
     "blocos_publicitarios_s": {
       "intervalo": 60
