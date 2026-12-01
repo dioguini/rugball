@@ -37,7 +37,7 @@
 6. **Celebrações**: os golos e os grandes lances têm reações dos jogadores e das bancadas.
 7. **Narração**: a dupla de analistas (narrador e comentador) relata em texto e, mais tarde, em voz. A intensidade sobe nos momentos que importam.
 8. **Publicidade**: um único bloco de 1 minuto, no intervalo (Lei 7.7), com patrocinadores inventados.
-9. **Duração**: 20 minutos de tempo útil com o cronómetro parado nas interrupções dão, previsivelmente, 35 a 45 minutos de transmissão. O valor certo sai das primeiras simulações.
+9. **Duração**: nas primeiras simulações, 20 minutos de tempo útil dão cerca de 28 minutos de jogo real, mais o intervalo.
 
 ## Decisões em aberto
 

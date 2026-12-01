@@ -1,0 +1,298 @@
+<meta charset="utf-8">
+<title>Rugball em direto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a TV broadcast of a live match
+   IDEA the broadcast gallery: pitch camera, score bug, match ticker, sin-bin camera
+   PICTURE the whole pitch from above with 22 players, the referee, both assistants, the 4th official, benches and sin bin
+   COLOUR night-green ground, white ink, referee yellow as accent, team blue and red
+   TYPE Barlow Condensed (scoreboard lettering) + Inter
+   LAYOUT laptop: pitch left ~70%, ticker and stats right; 720px and phone: bug, pitch, controls, ticker */
+:root{color-scheme:dark;--bg:#0b1a12;--panel:#12261a;--line:#24402e;--ink:#f3f7f4;--mute:#9db5a6;--ref:#ffd400;--home:#1d4ed8;--away:#dc2626}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 32px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(30px,4vw,44px)/1.05 'Barlow Condensed',sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.main{display:grid;gap:18px}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 330px}}
+.bug{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;font-family:'Barlow Condensed',sans-serif;margin-bottom:10px}
+.bug>div{display:flex;align-items:center;padding:6px 12px;font-weight:700;font-size:22px;line-height:1}
+.team{gap:8px}.team i{width:10px;height:22px;display:inline-block}
+.score{background:var(--ink);color:#0b1a12;font-size:26px!important;font-weight:800!important;font-variant-numeric:tabular-nums}
+.clock{background:#000;font-variant-numeric:tabular-nums;gap:8px}
+.clock small{font:600 13px Inter,sans-serif;color:var(--mute)}
+.phase{background:var(--ref);color:#111;font-size:16px!important}
+.stage{position:relative;background:#0e2216;border:1px solid var(--line)}
+.fig{position:relative;width:100%;aspect-ratio:113/82}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.flash{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:800 clamp(40px,8vw,96px)/1 'Barlow Condensed',sans-serif;color:#fff;text-shadow:0 3px 0 #000;pointer-events:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-top:1px solid var(--line)}
+button,select{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ref)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ref);outline-offset:2px}
+#play{background:var(--ref);color:#111;border-color:var(--ref);min-width:92px}
+input[type=range]{flex:1 1 220px;accent-color:var(--ref);min-height:40px}
+.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.card h2{font:700 20px/1.1 'Barlow Condensed',sans-serif;margin:0 0 8px}
+.cams{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.cam{position:relative;aspect-ratio:17/8;background:#0e2216}
+.cam canvas{position:absolute;inset:0;width:100%;height:100%}
+.cam span{position:absolute;left:8px;top:6px;font:700 13px 'Barlow Condensed',sans-serif;background:#000;padding:2px 6px;letter-spacing:.02em}
+#ticker{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+#ticker li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:6px 4px;border-top:1px solid var(--line);cursor:pointer;color:var(--mute)}
+#ticker li.past{color:var(--ink)}
+#ticker li:hover{background:#1a3324}
+#ticker b{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;width:10px;height:13px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.goal{color:#fff;font-weight:700}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:4px 2px;border-top:1px solid var(--line)}
+td:first-child,td:last-child{width:3.5em;font-weight:600}
+td:last-child{text-align:right}
+td:nth-child(2){text-align:center;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:13px;padding:8px 10px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+#status{padding:40px 10px;color:var(--mute)}
+</style>
+
+<div class="wrap">
+  <h1 id="title">Rugball em direto</h1>
+  <p class="sub" id="sub">A carregar o jogo…</p>
+  <div class="main">
+    <section>
+      <div class="bug" id="bug" hidden>
+        <div class="team"><i id="hc"></i><span id="hn"></span></div>
+        <div class="score" id="sc">0–0</div>
+        <div class="team"><span id="an"></span><i id="ac"></i></div>
+        <div class="clock"><span id="clk">00:00</span><small id="per">1.ª parte</small></div>
+        <div class="phase" id="ph">Em jogo</div>
+      </div>
+      <div class="stage">
+        <div class="fig" id="fig"><canvas id="cv" aria-label="Campo visto de cima"></canvas><div class="flash" id="flash" hidden>GOLO</div></div>
+        <div class="legend">
+          <span><i style="background:var(--home)"></i><span id="lh">Casa</span></span>
+          <span><i style="background:var(--away)"></i><span id="la">Fora</span></span>
+          <span><i style="background:var(--ref);border:2px solid #000"></i>Árbitro (Á), assistentes (A1, A2) e 4.º árbitro</span>
+          <span><i style="background:#ff8a1a"></i>Bola acima da barra</span>
+        </div>
+        <div class="controls">
+          <button id="play" type="button">Pausa</button>
+          <select id="speed" aria-label="Velocidade">
+            <option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="10">10×</option><option value="30">30×</option>
+          </select>
+          <button id="next" type="button">Próximo golo</button>
+          <input id="seek" type="range" min="0" max="1" value="0" step="1" aria-label="Posição no jogo">
+        </div>
+        <div id="status" hidden></div>
+      </div>
+      <p class="note">Jogo simulado pelo motor do Rugball. Os nomes, clubes e árbitros são inventados.</p>
+    </section>
+    <aside class="side">
+      <div class="card">
+        <h2>Câmaras</h2>
+        <div class="cams">
+          <div class="cam"><canvas id="sb"></canvas><span>ZONA DE SUSPENSÃO</span></div>
+        </div>
+      </div>
+      <div class="card"><h2>Lances</h2><ol id="ticker"></ol></div>
+      <div class="card"><h2>Estatísticas</h2><table id="stats"></table></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PHASE = ['Bola parada', 'Em jogo', 'Festejo', 'Revisão VAR', 'Intervalo', 'Fim do jogo'];
+const PER = ['', '1.ª parte', '2.ª parte', 'Prolong. 1', 'Prolong. 2'];
+const REASON = {
+  pe_baliza_alta: 'pé, baliza alta', cabeca_baliza_baixa: 'cabeça, baliza baixa', penalti: 'penálti', autogolo: 'autogolo',
+  pe_na_baliza_baixa: 'pé na baliza baixa', cabeca_por_cima_da_barra: 'cabeçada por cima da barra', pe_na_zona_de_cabeca: 'pé na zona de cabeça',
+  outra_parte_do_corpo: 'outra parte do corpo', fora_de_jogo: 'fora de jogo', direto_de_canto: 'direto de canto', mao_do_atacante: 'mão do atacante',
+  falta: 'falta', tatica: 'falta tática', ocasiao: 'negou ocasião de golo', mao: 'mão', festejo: 'festejo além dos 10 s', limpo: 'falta',
+};
+const CARD = { amarelo: '#ffd400', azul: '#2f8bff', vermelho: '#ff2d2d' };
+let R, F, M, B, bodyIdx = {}, cur = 0, playing = true, speed = 4, last = 0, goalsF = [];
+const view = { x0: -4, x1: 109, y0: -10, y1: 72 };
+
+fetch('replay.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(() => {
+  $('#status').hidden = false; $('#status').textContent = 'Não foi possível carregar o jogo (replay.json).'; $('#sub').textContent = '';
+});
+
+function fIdx(t) { return Math.max(0, Math.min(F.length - 1, Math.round(t / 0.2) - 1)); }
+function name(pid) { const b = B[bodyIdx[pid]]; return b ? `${b.name} (${b.number})` : ''; }
+
+function init(r) {
+  R = r; F = r.tracking.frames; M = r.tracking.meta; B = r.tracking.bodies;
+  B.forEach((b, i) => { bodyIdx[b.id] = i; });
+  document.documentElement.style.setProperty('--home', r.home.colors.primary);
+  document.documentElement.style.setProperty('--away', r.away.colors.primary);
+  $('#title').textContent = `${r.home.name} ${r.score[0]}–${r.score[1]} ${r.away.name}`;
+  const w = r.weather;
+  $('#sub').textContent = `${r.home.style} (${r.home.formation}) contra ${r.away.style} (${r.away.formation}) · árbitro ${r.officials.referee} · ${w.covered ? 'estádio coberto' : `${w.tempC} °C, vento ${w.windKmh} km/h${w.precipMmH ? ', chuva' : ''}`}`;
+  $('#hn').textContent = r.home.short; $('#an').textContent = r.away.short; $('#lh').textContent = r.home.name; $('#la').textContent = r.away.name;
+  $('#hc').style.background = r.home.colors.primary; $('#ac').style.background = r.away.colors.primary;
+  $('#bug').hidden = false;
+  $('#seek').max = F.length - 1;
+  buildTicker(); buildStats();
+  goalsF = r.events.filter((e) => e.type === 'golo').map((e) => fIdx(e.t));
+  const ro = new ResizeObserver(() => { size($('#cv')); size($('#sb')); draw(); });
+  ro.observe($('#fig'));
+  requestAnimationFrame(loop);
+}
+
+function describe(e) {
+  const side = e.side === 0 ? R.home.short : e.side === 1 ? R.away.short : '';
+  const d = e.data || {};
+  switch (e.type) {
+    case 'golo': return `<span class="goal">GOLO ${esc(side)} · ${esc(name(e.pid) || 'autogolo')}</span><br>${esc(d.ownGoal ? 'autogolo' : REASON[d.reason] || d.reason)}${d.kind === 'alta' && !d.ownGoal ? ` · ${esc(d.distance)} m` : ''} · ${esc(d.score.join('–'))}`;
+    case 'golo_nao_valido': return `Não vale: ${esc(REASON[d.reason] || d.reason)} (${esc(side)})`;
+    case 'golo_anulado': return `Golo anulado ao ${esc(side)}: ${esc(REASON[d.reason] || d.reason)}`;
+    case 'golo_anulado_var': return `VAR anula o golo do ${esc(side)}`;
+    case 'golo_validado_var': return `VAR valida o golo do ${esc(side)}`;
+    case 'cartao': return `<span class="chip" style="background:${CARD[d.color]}"></span>${esc(name(e.pid))}: ${esc(REASON[d.reason] || d.reason)}${d.second ? ' (segundo cartão)' : ''}`;
+    case 'var_revisao': return `Revisão VAR no monitor (${esc(d.seconds)} s)`;
+    case 'penalti': return `Penálti para o ${esc(side)}`;
+    case 'fora_de_jogo': return `Fora de jogo: ${esc(name(e.pid))}`;
+    case 'substituicao': return `Entra ${esc(name(e.pid))}, sai ${esc(name(e.pid2))}`;
+    case 'concussao': return `Concussão: ${esc(name(e.pid))} sai de imediato`;
+    case 'lesao': return `Lesão: ${esc(name(e.pid))}`;
+    case 'inicio_periodo': return `Início da ${esc(PER[d.period] || 'parte')}`;
+    case 'intervalo': return 'Intervalo · bloco publicitário de 1 minuto';
+    case 'fim_do_jogo': return `Fim do jogo · ${esc(d.score.join('–'))}`;
+    case 'bola_no_arbitro': return 'A bola bate no árbitro e segue em jogo';
+    case 'poste': return 'Bola no poste';
+    case 'barra': return 'Bola na barra';
+    case 'festejo_excedido': return `${esc(name(e.pid))} não regressou a tempo`;
+    case 'regresso_azul': return `${esc(name(e.pid))} regressa da zona de suspensão`;
+    case 'corte_na_linha': return `Corte em cima da linha: ${esc(name(e.pid))}`;
+    case 'lancamento_irregular': return 'Lançamento irregular';
+    case 'mao': return `Mão de ${esc(name(e.pid))}`;
+    case 'sorteio': return `Pedra, papel ou tesoura: ganha o ${esc(side)}`;
+    default: return null;
+  }
+}
+function clockOf(e) { const s = Math.floor(e.clock); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+
+function buildTicker() {
+  const items = R.events.map((e) => ({ e, html: describe(e), f: fIdx(e.t) })).filter((x) => x.html);
+  $('#ticker').innerHTML = items.map((x) => `<li data-f="${x.f}"><b>${x.e.period > 0 ? clockOf(x.e) : ''}</b><span>${x.html}</span></li>`).join('');
+  $('#ticker').addEventListener('click', (ev) => { const li = ev.target.closest('li'); if (li) { cur = Math.max(0, +li.dataset.f - 12); draw(); } });
+}
+function buildStats() {
+  const [h, a] = R.stats;
+  const pos = h.possession + a.possession || 1;
+  const rows = [
+    [Math.round((100 * h.possession) / pos) + '%', 'Posse', Math.round((100 * a.possession) / pos) + '%'],
+    [h.shotsHigh, 'Remates à baliza alta', a.shotsHigh],
+    [h.headers, 'Cabeçadas', a.headers], [h.crosses, 'Cruzamentos', a.crosses],
+    [h.passesOk + '/' + h.passes, 'Passes certos', a.passesOk + '/' + a.passes],
+    [h.fouls, 'Faltas', a.fouls], [h.corners, 'Cantos', a.corners], [h.offsides, 'Foras de jogo', a.offsides],
+    [`${R.cards.yellow[0]}/${R.cards.blue[0]}/${R.cards.red[0]}`, 'Amarelos / azuis / vermelhos', `${R.cards.yellow[1]}/${R.cards.blue[1]}/${R.cards.red[1]}`],
+  ];
+  $('#stats').innerHTML = rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+}
+
+function size(c) {
+  const dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(c.clientWidth * dpr); c.height = Math.round(c.clientHeight * dpr);
+}
+
+function drawScene(c, vw) {
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const k = Math.min(W / (vw.x1 - vw.x0), H / (vw.y1 - vw.y0));
+  const ox = (W - k * (vw.x1 - vw.x0)) / 2 - vw.x0 * k, oy = (H - k * (vw.y1 - vw.y0)) / 2 - vw.y0 * k;
+  const X = (x) => ox + x * k, Y = (y) => oy + y * k;
+  ctx.fillStyle = '#0e2216'; ctx.fillRect(0, 0, W, H);
+  // relva às riscas
+  for (let i = 0; i < 14; i++) { ctx.fillStyle = i % 2 ? '#2f7d3f' : '#2a7339'; ctx.fillRect(X(-2 + i * 7.79), Y(-2), 7.79 * k + 1, 72 * k); }
+  ctx.fillStyle = 'rgba(80,160,255,.08)'; ctx.fillRect(X(0), Y(0), 35 * k, 68 * k); ctx.fillRect(X(70), Y(0), 35 * k, 68 * k);
+  const lw = Math.max(1, 0.12 * k);
+  ctx.strokeStyle = '#eef6ef'; ctx.lineWidth = lw;
+  ctx.strokeRect(X(0), Y(0), 105 * k, 68 * k);
+  ctx.beginPath(); ctx.moveTo(X(52.5), Y(0)); ctx.lineTo(X(52.5), Y(68)); ctx.stroke();
+  ctx.beginPath(); ctx.arc(X(52.5), Y(34), 9.15 * k, 0, 7); ctx.stroke();
+  ctx.strokeRect(X(0), Y(34 - 20.16), 16.5 * k, 40.32 * k); ctx.strokeRect(X(105 - 16.5), Y(34 - 20.16), 16.5 * k, 40.32 * k);
+  for (const [cx, cy, a0] of [[0, 0, 0], [105, 0, Math.PI / 2], [105, 68, Math.PI], [0, 68, -Math.PI / 2]]) { ctx.beginPath(); ctx.arc(X(cx), Y(cy), k, a0, a0 + Math.PI / 2); ctx.stroke(); }
+  ctx.save(); ctx.strokeStyle = '#7cc4ff'; ctx.setLineDash([6, 5]); ctx.lineWidth = lw * 1.4;
+  for (const x of [35, 70]) { ctx.beginPath(); ctx.moveTo(X(x), Y(0)); ctx.lineTo(X(x), Y(68)); ctx.stroke(); }
+  ctx.restore();
+  // balizas: rede da baliza baixa e postes
+  for (const gx of [0, 105]) {
+    const d = gx === 0 ? -1.8 : 1.8;
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(X(Math.min(gx, gx + d)), Y(34 - 3.66), 1.8 * k, 7.32 * k);
+    ctx.fillStyle = '#fff'; for (const py of [34 - 3.66, 34 + 3.66]) { ctx.beginPath(); ctx.arc(X(gx), Y(py), Math.max(2, 0.25 * k), 0, 7); ctx.fill(); }
+  }
+  // bancos e zona de suspensão
+  ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(X(29), Y(-8), 12 * k, 2 * k); ctx.fillRect(X(63), Y(-8), 12 * k, 2 * k);
+  ctx.fillStyle = 'rgba(47,139,255,.35)'; ctx.fillRect(X(49), Y(-5.4), 2 * k, 1.8 * k); ctx.fillRect(X(54), Y(-5.4), 2 * k, 1.8 * k);
+  if (vw === view && k > 5) { ctx.fillStyle = '#9db5a6'; ctx.font = `600 ${Math.max(10, k * 1.3)}px Inter`; ctx.textAlign = 'center'; ctx.fillText('Suplentes', X(35), Y(-8.4)); ctx.fillText('Suplentes', X(69), Y(-8.4)); }
+
+  const i = Math.floor(cur), a = cur - i, f0 = F[i], f1 = F[Math.min(F.length - 1, i + 1)];
+  const P = (j) => (f0[j] + (f1[j] - f0[j]) * a) / 10;
+  const r = Math.max(3.5, 0.95 * k);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  B.forEach((b, n) => {
+    const x = P(3 + n * 2), y = P(4 + n * 2);
+    if (x < vw.x0 - 2 || x > vw.x1 + 2 || y < vw.y0 - 2 || y > vw.y1 + 2) return;
+    const official = b.side < 0;
+    const rr = official ? r * 0.9 : r;
+    ctx.beginPath(); ctx.arc(X(x), Y(y), rr, 0, 7);
+    ctx.fillStyle = official ? '#ffd400' : b.side === 0 ? R.home.colors.primary : R.away.colors.primary;
+    ctx.globalAlpha = y < -6 ? 0.55 : 1; ctx.fill();
+    ctx.lineWidth = Math.max(1, rr * 0.22); ctx.strokeStyle = official ? '#000' : '#fff'; ctx.stroke(); ctx.globalAlpha = 1;
+    if (rr >= 6) {
+      ctx.fillStyle = official ? '#000' : '#fff';
+      ctx.font = `700 ${Math.round(rr * 1.05)}px 'Barlow Condensed',sans-serif`;
+      ctx.fillText(official ? { ref: 'Á', ar1: 'A1', ar2: 'A2', fourth: '4' }[b.id] : b.number, X(x), Y(y) + 1);
+    }
+  });
+  // bola com sombra e altura
+  const bx = P(0), by = P(1), bz = P(2);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(X(bx), Y(by), Math.max(2, 0.35 * k), Math.max(1.5, 0.22 * k), 0, 0, 7); ctx.fill();
+  const lift = bz * k * 0.55, br = Math.max(2.5, (0.3 + bz * 0.025) * k);
+  ctx.beginPath(); ctx.arc(X(bx), Y(by) - lift, br, 0, 7);
+  ctx.fillStyle = bz > 2.44 ? '#ff8a1a' : '#fff'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = '#000'; ctx.stroke();
+  if (bz > 1.3 && vw === view) {
+    ctx.font = `600 ${Math.max(11, k * 1.4)}px Inter`; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
+    const t = bz.toFixed(1).replace('.', ',') + ' m';
+    const right = X(bx) > W - 70, tx = right ? X(bx) - br - 22 : X(bx) + br + 22;
+    ctx.strokeText(t, tx, Y(by) - lift); ctx.fillText(t, tx, Y(by) - lift);
+  }
+}
+
+function draw() {
+  if (!F) return;
+  drawScene($('#cv'), view);
+  drawScene($('#sb'), { x0: 44.5, x1: 60.5, y0: -8.5, y1: -1 });
+  const m = M[Math.floor(cur)];
+  const s = Math.floor(m[0] / 10);
+  $('#clk').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  $('#per').textContent = PER[m[1]] || '';
+  $('#sc').textContent = `${m[2]}–${m[3]}`;
+  $('#ph').textContent = PHASE[m[4]];
+  $('#flash').hidden = !goalsF.some((g) => cur >= g && cur < g + 15);
+  $('#seek').value = Math.floor(cur);
+  for (const li of $('#ticker').children) li.classList.toggle('past', +li.dataset.f <= cur);
+}
+
+function loop(now) {
+  const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+  if (playing && F) { cur = Math.min(F.length - 1.001, cur + dt * 5 * speed); if (cur >= F.length - 1.01) setPlay(false); draw(); }
+  requestAnimationFrame(loop);
+}
+function setPlay(v) { playing = v; $('#play').textContent = v ? 'Pausa' : 'Ver'; }
+$('#play').addEventListener('click', () => { if (!playing && cur >= F.length - 1.01) cur = 0; setPlay(!playing); });
+$('#speed').addEventListener('change', (e) => { speed = +e.target.value; });
+$('#seek').addEventListener('input', (e) => { cur = +e.target.value; draw(); });
+$('#next').addEventListener('click', () => { const g = goalsF.find((g) => g - 20 > cur + 1); cur = g !== undefined ? g - 20 : 0; setPlay(true); draw(); });
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); setPlay(!playing); } });
+}
+</script>

@@ -11,10 +11,15 @@
 | 07 | [Meteorologia](07-meteorologia.md) | Dados reais, história desde 1990, efeitos no jogo |
 | 08 | [Site e Transmissão](08-site-e-transmissao.md) | O que o site mostra, o direto |
 | 09 | [Arquitetura técnica](09-arquitetura.md) | Stack, módulos, motor, autonomia, fases |
+| 10 | [Motor de jogo e calibração](10-motor-e-calibracao.md) | O que o motor faz, números atuais, o que falta afinar |
 
 Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
+
+### 2026-12-01 (fase 2)
+
+- O árbitro, os dois assistentes e o 4.º árbitro são corpos no relvado, como os jogadores; o que veem depende de onde estão.
 
 ### 2026-12-01
 

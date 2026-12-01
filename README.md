@@ -7,4 +7,11 @@ O Rugball joga-se com os pés e a cabeça, com uma bola redonda, numa baliza dup
 - Especificações: [`docs/`](docs/README.md)
 - Parâmetros do motor: [`config/`](config)
 
-Estado: fase 1 (especificações) concluída. Próxima fase: motor de jogo e visualizador 2D.
+Estado: fase 1 (especificações) concluída; fase 2 (motor de jogo e visualizador 2D) em curso.
+
+```bash
+pnpm install
+pnpm test          # testes das Leis e do motor
+pnpm sim 100       # calibração: 100 jogos simulados
+pnpm replay estreia && (cd apps/viewer && python3 -m http.server)   # ver um jogo em http://localhost:8000
+```
