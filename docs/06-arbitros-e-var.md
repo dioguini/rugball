@@ -18,7 +18,7 @@
 | Associação nacional de árbitros (uma por país) | Os árbitros do país | Forma, avalia e nomeia os árbitros para as três ligas do país |
 
 1. **Presidente da IRRF**: eleito pelas associações nacionais, um voto cada, em mandatos de 4 anos, no máximo 2 seguidos.
-2. **Presidente de uma associação nacional**: eleito pelos árbitros filiados e pela federação nacional do país, em mandatos de 4 anos, no máximo 2 seguidos.
+2. **Presidente de uma associação nacional**: eleito pelos árbitros filiados (70% dos votos) e pela federação nacional do país (30%), em mandatos de 4 anos, no máximo 2 seguidos.
 3. **Financiamento**: as federações nacionais pagam taxas de arbitragem à associação do país, que paga aos árbitros. A ERU, a ARC e a WRF pagam as taxas dos jogos das suas competições. As contas e os salários dos árbitros são públicos.
 4. **Dimensão por país** (proposta de projeto): cada país tem cerca de 26 jogos por semana (8 da Platinum, 8 da Silver e 10 da Bronze). Isso pede cerca de 40 árbitros, 80 assistentes e 20 videoárbitros por país. Os 4.ºs árbitros saem da lista de árbitros. Os cronometristas são pessoal da associação e não são modelados individualmente.
 
@@ -121,6 +121,6 @@ A corrupção é um tema fora do campo: é rara, é escondida, e quando é desco
 2. Nos lances de interpretação, os jornais, os painelistas e os comentadores dão opinião, e é aí que entra a tendenciosidade.
 3. Os árbitros quase não falam em público. A associação nacional pode publicar um esclarecimento depois de um caso polémico.
 
-## Decisões em aberto
+## Decisões
 
-- [ ] **Peso dos votos na eleição da associação nacional**: proposta de 70% para os árbitros filiados e 30% para a federação nacional, para a arbitragem continuar independente.
+Todas as decisões deste documento estão fechadas.

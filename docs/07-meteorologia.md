@@ -35,7 +35,7 @@ Os dados da Open-Meteo são publicados sob licença CC BY 4.0, o que obriga a cr
 | Condição | Efeito no motor |
 |---|---|
 | **Vento** | Desvia e trava (ou empurra) a bola longa. É decisivo nos remates de longe à baliza alta e nos cruzamentos. A direção conta face ao sentido de ataque, por isso o efeito muda quando as equipas trocam de campo |
-| **Chuva** | Bola mais pesada e escorregadia: pior controlo, drible e precisão de passe; mais escorregadelas; ressaltos mais rápidos no relvado |
+| **Chuva** | Bola mais pesada e escorregadia: pior controlo, drible e precisão de passe; mais escorregadelas, sobretudo nos jogadores com pouco equilíbrio; ressaltos mais rápidos no relvado |
 | **Calor** (acima de cerca de 28 °C) | Fadiga mais rápida, sobretudo com humidade alta |
 | **Frio** (abaixo de cerca de 0 °C) | Mais risco de lesões musculares |
 

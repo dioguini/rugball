@@ -16,6 +16,13 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-12-01
+
+- A cabeçada só vale na baliza baixa; por cima da barra é pontapé de baliza. Regra de ouro: cabeça em baixo, pé em cima.
+- Equilíbrio passa a ser a 21.ª capacidade visível (grupo físico).
+- Associação nacional de árbitros: votos 70% árbitros, 30% federação.
+- Rugball Arbitration Court aprovado.
+
 ### 2026-11-30 (2.ª ronda)
 
 - Desvio involuntário num defensor: conta o toque do atacante. Toque que dá a entender intenção: autogolo.

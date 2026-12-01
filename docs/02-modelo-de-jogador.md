@@ -50,11 +50,11 @@ A altura e o peso são sorteados primeiro, a partir de uma média por posição.
 4. **Efeito da altura**: por cada centímetro acima da média da posição, agilidade −0,5 e equilíbrio −0,3.
 5. **Altura de contacto no cabeceamento**: altura − 8 cm + salto vertical. O salto vertical é 40 cm + 0,4 × impulsão (60 cm com impulsão 50; cerca de 80 cm com 99).
 
-O ponto 5 tem uma consequência direta nas Leis do Jogo. Um cabeceador de 192 cm com boa impulsão chega à bola a cerca de 2,55 m, acima da barra de 2,44 m, por isso o golo de cabeça na baliza alta é sobretudo dos jogadores altos. Um extremo de 175 cm só lá chega com impulsão de elite (cerca de 2,47 m com 99). É raro mas pode acontecer, e quando acontece é notícia de destaque.
+O ponto 5 decide quem ganha a bola no ar. Um cabeceador de 192 cm com boa impulsão chega à bola a cerca de 2,55 m; um extremo de 175 cm só chega a cerca de 2,47 m com impulsão de elite (99). Num cruzamento disputado entre um cabeceador e um guardião, ganha quem chega mais alto e mais cedo. Como a cabeçada só vale na baliza baixa (Lei 10), o cabeceador tem de ganhar a bola alta e mandá-la para baixo, por baixo da barra.
 
 ## Capacidades
 
-Cada jogador tem 20 capacidades visíveis, de 0 a 99, e 3 atributos ocultos. A média de cada capacidade vem do perfil da posição, o corpo ajusta as capacidades físicas e o resto é variação individual.
+Cada jogador tem 21 capacidades visíveis, de 0 a 99, e 3 atributos ocultos. A média de cada capacidade vem do perfil da posição, o corpo ajusta as capacidades físicas e o resto é variação individual.
 
 | Grupo | Capacidade | O que decide no motor |
 |---|---|---|
@@ -64,6 +64,7 @@ Cada jogador tem 20 capacidades visíveis, de 0 a 99, e 3 atributos ocultos. A m
 | Física | Força | Cargas de ombro e disputas no ar |
 | Física | Impulsão | Salto vertical (e, com a altura, a altura de contacto) |
 | Física | Agilidade | Rotações e fintas |
+| Física | Equilíbrio | Manter-se de pé nas cargas de ombro, na aterragem depois de um salto e em relvado molhado |
 | Física | Robustez | Risco de lesão e tempo de recuperação |
 | Técnica | Cabeceamento | Precisão e potência da cabeçada |
 | Técnica | Potência de remate | Distância máxima útil de um remate à baliza alta |
@@ -82,7 +83,6 @@ Cada jogador tem 20 capacidades visíveis, de 0 a 99, e 3 atributos ocultos. A m
 | Oculto | Empenho | Rapidez com que se aproxima do potencial e com que decai |
 | Oculto | Propensão para problemas | Probabilidade de casos fora do campo (multas, suspensões) |
 
-> Nota: o "equilíbrio" referido no efeito da altura é um modificador interno do motor (estabilidade nas disputas), não uma capacidade visível.
 
 1. **Perfil da posição**: cada posição tem uma média por capacidade, de 70 a 80 nas capacidades-chave e de 45 a 55 nas restantes. A variação individual tem desvio-padrão de 8.
 2. **Elite**: cerca de 1 em cada 20 jogadores é elite numa capacidade, com 90 ou mais.

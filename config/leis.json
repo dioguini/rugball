@@ -1,6 +1,6 @@
 {
   "$comment": "Parâmetros das Leis do Jogo (docs/01-leis-do-jogo.md, Anexo A). Unidades: metros, segundos, gramas.",
-  "versao": "1.2",
+  "versao": "1.3",
   "campo": {
     "comprimento_m": 105,
     "largura_m": 68,
@@ -80,7 +80,7 @@
     "validade": {
       "cabeca_jogo_corrido": {
         "baixa": true,
-        "alta": true
+        "alta": false
       },
       "cabeca_direta_de_canto_ou_livre": {
         "baixa": true,
@@ -118,7 +118,8 @@
       "se_entrar": "pontape_de_baliza",
       "se_nao_entrar": "jogo_continua"
     },
-    "autogolo_com_mao_sancao": "nenhuma"
+    "autogolo_com_mao_sancao": "nenhuma",
+    "cabecada_por_cima_da_barra": "pontape_de_baliza"
   },
   "fora_de_jogo": {
     "referencia": "ultimo_defensor",

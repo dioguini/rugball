@@ -9,7 +9,7 @@ O Rugball joga-se com os pés e a cabeça, com uma bola redonda, num campo de fu
 
 As Leis tomam como base as Leis do Jogo do IFAB (futebol) e as Leis do Rugby da World Rugby.
 
-**No ataque, o pé só serve para marcar de longe, na baliza alta. Junto à baliza só vale a cabeça.**
+**Cabeça em baixo, pé em cima: a cabeça só marca na baliza baixa; o pé só marca de longe, na baliza alta.**
 
 ### Termos usados
 
@@ -51,7 +51,7 @@ O campo mede 105 × 68 m em todas as competições oficiais, com as marcações 
  Baliza vista de frente
    │               │  ← postes: 7 m (e prolongamento imaginário)
    │  BALIZA ALTA  │    pé: só com a bola fora da zona de cabeça; penálti só aqui
-   │   sem rede    │    cabeça: só em jogo corrido, nunca diretamente de canto ou livre
+   │   sem rede    │    cabeça: nunca (por cima da barra é pontapé de baliza)
    ├───────────────┤  ← barra: 2,44 m
    │  BALIZA BAIXA │    só golos de cabeça, também a partir de canto ou livre
    │   com rede    │
@@ -88,7 +88,7 @@ Cada jogo tem um árbitro, dois árbitros assistentes, um 4.º árbitro, um cron
 2. **Árbitros assistentes**: assinalam bola fora, fora de jogo e a posição da bola face à linha de terço nos remates com o pé à baliza alta.
 3. **4.º árbitro**: gere as substituições, a zona de suspensão e o tempo das suspensões com cartão azul.
 4. **Cronometrista**: o cronómetro para no instante em que a bola deixa de estar em jogo e volta a contar quando a bola volta a estar em jogo (Lei 7). O cronometrista supervisiona o cronómetro sob as indicações do árbitro.
-5. **VAR**: só intervém em erros claros ou incidentes graves não vistos, como no futebol: golos, penáltis, cartões vermelhos diretos e identidade errada. Nos golos verifica também o tipo de golo: parte do corpo usada, baliza, posição do remate face à linha de terço e se a cabeçada veio diretamente de um canto ou de um livre. O cronómetro está parado durante a revisão.
+5. **VAR**: só intervém em erros claros ou incidentes graves não vistos, como no futebol: golos, penáltis, cartões vermelhos diretos e identidade errada. Nos golos verifica também o tipo de golo: parte do corpo usada, baliza, posição do remate face à linha de terço e se o toque de um defensor foi intencional (autogolo). O cronómetro está parado durante a revisão.
 
 ## Lei 7 — A duração do jogo
 
@@ -125,8 +125,7 @@ Cada golo vale 1, na baliza baixa ou na alta. Ganha a equipa que marcar mais gol
 
 | Como chega a bola | Baliza baixa | Baliza alta |
 |---|---|---|
-| Cabeça, em jogo corrido | Válido, de qualquer ponto do campo | Válido, de qualquer ponto do campo |
-| Cabeça, diretamente de um canto ou de um livre | Válido | Não válido |
+| Cabeça, em jogo corrido ou diretamente de um canto ou de um livre | Válido, de qualquer ponto do campo | Não válido |
 | Pé, com a bola na zona de remate | Não válido | Válido |
 | Pé, com a bola na zona de cabeça | Não válido | Não válido |
 | Penálti (pé, da linha de terço) | Não permitido | Válido |
@@ -140,11 +139,12 @@ Cada golo vale 1, na baliza baixa ou na alta. Ganha a equipa que marcar mais gol
    - uma cabeçada válida que bate num defensor e entra é golo do atacante;
    - um remate inválido (por exemplo, com o pé na zona de cabeça) que bate num defensor e entra continua a não valer.
 4. **Posição do remate com o pé**: conta onde está a bola no momento do remate, não onde está o jogador.
-5. **Remate com o pé na zona de cabeça**: nunca é golo, mas não tem qualquer sanção (nem cartão, nem livre). Se a bola entrar, o jogo recomeça com pontapé de baliza; se não entrar, o jogo continua.
-6. **Autogolo**: quando o toque do defensor dá a entender que o desvio foi intencional (um alívio, uma cabeçada, uma receção, um passe), é autogolo. Vale sempre, em qualquer baliza e com qualquer parte do corpo.
+5. **Cabeçada por cima da barra**: a cabeçada só vale na baliza baixa. Se passar por cima da barra, não é golo e o jogo recomeça com pontapé de baliza.
+6. **Remate com o pé na zona de cabeça**: nunca é golo, mas não tem qualquer sanção (nem cartão, nem livre). Se a bola entrar, o jogo recomeça com pontapé de baliza; se não entrar, o jogo continua.
+7. **Autogolo**: quando o toque do defensor dá a entender que o desvio foi intencional (um alívio, uma cabeçada, uma receção, um passe), é autogolo. Vale sempre, em qualquer baliza e com qualquer parte do corpo.
    - **Autogolo com a mão**: conta como autogolo e não há qualquer sanção pela mão.
-7. **Golo não válido**: se a bola entra mas o golo não vale, o jogo recomeça com pontapé de baliza para a equipa que defende (Lei 17).
-8. **Eliminatórias**: em caso de empate há prolongamento (Lei 7) e, se o empate continuar, uma série de penáltis (Lei 15).
+8. **Golo não válido**: se a bola entra mas o golo não vale, o jogo recomeça com pontapé de baliza para a equipa que defende (Lei 17).
+9. **Eliminatórias**: em caso de empate há prolongamento (Lei 7) e, se o empate continuar, uma série de penáltis (Lei 15).
 
 ## Lei 11 — O fora de jogo
 
@@ -276,6 +276,8 @@ Há canto quando a bola sai pela linha de golo depois de um toque de um defensor
 - **Publicidade**: só no intervalo.
 - **Adiamento**: o árbitro adia o jogo em condições meteorológicas extremas.
 
+- **Cabeçada**: só vale na baliza baixa; por cima da barra é pontapé de baliza.
+
 ### Em aberto
 
-- [ ] **Cabeçada dentro da zona de cabeça para a baliza alta**: a tabela da Lei 10 diz que a cabeçada em jogo corrido vale nas duas balizas, de qualquer ponto do campo. Isso inclui a cabeçada de dentro da zona de cabeça que passa por cima da barra (é o golo típico dos cabeceadores altos, ver Modelo de Jogador). Confirmar que se mantém.
+Nenhuma.

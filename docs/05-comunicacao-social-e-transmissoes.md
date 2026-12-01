@@ -17,7 +17,7 @@ O mundo do Rugball é contado por quatro tipos de media, cada um com as suas pes
 2. **A tendenciosidade está no enquadramento**: um jornal ou um jornalista tendencioso escolhe que factos destaca, que adjetivos usa e a quem dá a culpa. Nunca inventa nem altera factos.
 3. **Arbitragem — facto e opinião**: só se pode afirmar que "o árbitro errou" quando o motor registou um erro objetivo. Os lances de interpretação são opinião, e é aí que entra a tendenciosidade (ver [Árbitros e VAR](06-arbitros-e-var.md)).
 4. **Finanças públicas**: os orçamentos e as contas dos clubes e das entidades são públicos e podem ser consultados no site. São também tema para os jornais e para os debates.
-5. **Destaques**: os acontecimentos raros têm mais cobertura. Por exemplo, um golo de cabeça na baliza alta marcado por um jogador baixo, uma exclusão por lesão na cabeça, ou um fora de série da Bronze League contratado por um clube da Platinum League.
+5. **Destaques**: os acontecimentos raros têm mais cobertura. Por exemplo, um golo direto do pontapé de saída, um golo de cabeça de um extremo baixo que ganhou a bola no ar a um guardião alto, uma exclusão por lesão na cabeça, ou um fora de série da Bronze League contratado por um clube da Platinum League.
 
 ## Línguas
 

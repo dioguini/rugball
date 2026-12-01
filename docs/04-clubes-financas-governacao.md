@@ -77,7 +77,7 @@ Todas as entidades e todos os clubes elegem o seu presidente por voto, em mandat
 | Presidente da American Rugball Confederation | As federações nacionais americanas | 4 anos, no máximo 2 seguidos |
 | Presidente do Rugball Laws Board | O conselho do Board (4 membros da WRF, 2 da ERU e 2 da ARC) | 4 anos, no máximo 2 seguidos |
 | Presidente da International Rugball Referees Federation | As associações nacionais de árbitros, um voto cada | 4 anos, no máximo 2 seguidos |
-| Presidente de uma associação nacional de árbitros | Os árbitros filiados e a federação nacional do país | 4 anos, no máximo 2 seguidos |
+| Presidente de uma associação nacional de árbitros | Os árbitros filiados (70% dos votos) e a federação nacional do país (30%) | 4 anos, no máximo 2 seguidos |
 | Presidente do Rugball Arbitration Court | As federações nacionais, um voto cada; os juízes não podem ter tido funções em clubes nos 10 anos anteriores | 4 anos, no máximo 2 seguidos |
 | Presidente de uma federação nacional | Os clubes do país: 3 votos por clube da Platinum, 2 da Silver e 1 da Bronze | 4 anos, no máximo 2 seguidos |
 | Presidente de um clube | Os sócios do clube | 4 anos, sem limite de mandatos |
