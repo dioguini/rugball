@@ -2,3 +2,4 @@ node_modules/
 dist/
 *.log
 apps/viewer/replay.json
+/data/

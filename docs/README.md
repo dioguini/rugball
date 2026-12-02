@@ -12,12 +12,16 @@
 | 08 | [Site e Transmissão](08-site-e-transmissao.md) | O que o site mostra, o direto |
 | 09 | [Arquitetura técnica](09-arquitetura.md) | Stack, módulos, motor, autonomia, fases |
 | 10 | [Motor de jogo e calibração](10-motor-e-calibracao.md) | O que o motor faz, números atuais, o que falta afinar |
+| 11 | [Geração do mundo](11-geracao-do-mundo.md) | Países, cidades, clubes, plantéis, treinadores e árbitros de 1990 |
 
 Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
 ### 2026-12-02
+
+- Modo rápido: motor 2,3 vezes mais rápido e jogos em paralelo. Calibração passa a ser feita com 1000 jogos.
+- Geração do mundo de 1990: 936 clubes com nomes inventados em cidades reais, 23 400 jogadores, 936 treinadores, 2 520 árbitros.
 
 - Aceite o equilíbrio de cerca de 2 golos de cabeça por cada golo de pé.
 - Menos vermelhos, sem mudar as Leis: os jogadores com cartão defendem com mais cuidado e os treinadores substituem os que arriscam a expulsão. Alvo: cerca de 0,2 por jogo.

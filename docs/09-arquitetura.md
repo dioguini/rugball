@@ -74,8 +74,8 @@ Cada tarefa é idempotente: se falhar, pode ser repetida sem duplicar factos.
 ## Fases
 
 1. Especificações e parâmetros no repositório. **Feito.**
-2. Motor de jogo, árbitros em campo e visualizador 2D; calibração. **Em curso** (ver [Motor e calibração](10-motor-e-calibracao.md)).
-3. Geração do mundo e história desde 1990.
+2. Motor de jogo, árbitros em campo e visualizador 2D; calibração. **Feito** (ver [Motor e calibração](10-motor-e-calibracao.md)); a afinação continua.
+3. Geração do mundo e história desde 1990. **Em curso**: o mundo de 1990 está feito (ver [Geração do mundo](11-geracao-do-mundo.md)); falta a história.
 4. Época completa: competições, mercado, finanças, eleições.
 5. Site em todas as línguas, com direto.
 6. Media (textos e voz), redes sociais e operação autónoma.
