@@ -20,7 +20,7 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 ### 2026-12-02
 
 - Aceite o equilíbrio de cerca de 2 golos de cabeça por cada golo de pé.
-- Menos vermelhos, sem mudar as Leis: os jogadores com cartão defendem com mais cuidado e os treinadores substituem os que arriscam a expulsão.
+- Menos vermelhos, sem mudar as Leis: os jogadores com cartão defendem com mais cuidado e os treinadores substituem os que arriscam a expulsão. Alvo: cerca de 0,2 por jogo.
 
 ### 2026-12-01 (fase 2, 3.ª ronda)
 

@@ -274,7 +274,7 @@ export function judgeIncident(m: Match, inc: Incident, victimKeepsBall: boolean)
   }
   let severity = 0;
   if (called) {
-    const base = isFoul ? inc.severity : (rng.chance(0.15 + 0.2 * O.referee.estilo) ? 1 : 0);
+    const base = isFoul ? inc.severity : (rng.chance(0.08 + 0.12 * O.referee.estilo) ? 1 : 0);
     severity = base;
     const ok = 0.72 + 0.25 * n(ra.criterio);
     if (!rng.chance(ok)) severity = clamp(base + (rng.chance(0.4 + 0.4 * O.referee.estilo) ? 1 : -1), 0, 3);

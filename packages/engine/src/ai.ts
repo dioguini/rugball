@@ -640,7 +640,7 @@ function concussion(m: Match, victim: PlayerState, foulBy: PlayerState | null) {
   const s = m.benchSpot(victim.side, 10); victim.tx = s.x; victim.ty = s.y;
   if (foulBy) {
     const inc: Incident = {
-      kind: 'falta', severity: m.rng.chance(0.35) ? 3 : 2, offender: foulBy, victim, x: m.ball.x, y: m.ball.y, t: m.t,
+      kind: 'falta', severity: m.rng.chance(0.2) ? 3 : 2, offender: foulBy, victim, x: m.ball.x, y: m.ball.y, t: m.t,
       obvious: m.rng.range(0.5, 1), inBox: m.inOwnBox(foulBy.side, m.ball.x, m.ball.y), causedConcussion: true,
     };
     if (resolveIncident(m, inc, false)) return;
@@ -681,7 +681,7 @@ export function contests(m: Match, dt: number) {
     const qa = q.def.attrs, oa = own.def.attrs;
     // Quem já tem um cartão defende com mais cuidado: um segundo cartão é expulsão.
     const booked = q.yellow > 0 || q.blue > 0;
-    const caution = booked ? 0.55 + 0.25 * (1 - n(qa.disciplina)) : 1;
+    const caution = booked ? 0.45 + 0.2 * (1 - n(qa.disciplina)) : 1;
     const aggr = (0.5 + 0.3 * attitude(m, q.side) + 0.3 * (1 - n(qa.disciplina))) * caution;
     const dg = m.distToGoal(own.side, own.x, own.y);
     const goalSide = m.onPitch(q.side).filter((o) => o !== q && m.u(q.side, o.x) < m.u(q.side, own.x)).length;
@@ -716,10 +716,10 @@ export function contests(m: Match, dt: number) {
       continue;
     }
     // Na própria grande área os defensores são mais cautelosos (é penálti).
-    const pFoul = TUNING.foulBase * (1.35 - n(qa.disciplina)) * (m.env.rain > 1 ? 1.25 : 1) * (m.inOwnBox(q.side, own.x, own.y) ? 0.45 : 1) * (booked ? 0.5 : 1);
+    const pFoul = TUNING.foulBase * (1.35 - n(qa.disciplina)) * (m.env.rain > 1 ? 1.25 : 1) * (m.inOwnBox(q.side, own.x, own.y) ? 0.45 : 1) * (booked ? 0.35 : 1);
     if (m.rng.chance(pFoul)) {
       const r = m.rng.next();
-      const severity = (clearChance ? 2 : r < 0.86 ? 0 : r < 0.995 ? 1 : 3) as 0 | 1 | 2 | 3;
+      const severity = (clearChance ? 2 : r < 0.88 ? 0 : r < 0.9975 ? 1 : 3) as 0 | 1 | 2 | 3;
       const inc: Incident = {
         kind: clearChance ? 'ocasiao' : 'falta', severity, offender: q, victim: own, x: own.x, y: own.y, t: m.t,
         obvious: m.rng.range(0.2, 1), inBox: m.inOwnBox(q.side, own.x, own.y), causedConcussion: false,
