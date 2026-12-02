@@ -58,7 +58,7 @@ export const TUNING = {
   shotYawBase: 0.065, shotYawSkill: 0.08,
   shotOpenPlay: 2.9, shotPressure: 1.1,
   crossErr: 2.3, passYawBase: 0.025, passYawSkill: 0.06,
-  headerYawBase: 0.27, headerYawSkill: 0.18,
+  headerYawBase: 0.23, headerYawSkill: 0.16,
   // decisões
   decisionEvery: 0.4,
   softmaxT: 0.012,

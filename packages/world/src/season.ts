@@ -136,7 +136,7 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
         rec.cards.push({ pid: e.pid, club: pidClub(e.pid), color });
         const a = avail.get(e.pid);
         if (!a) continue;
-        if (color === 'vermelho') { a.out = Math.max(a.out, e.data!.second ? 1 : 1 + Math.floor(rng.next() * 3 * rng.next())); a.reason = 'castigo'; }
+        if (color === 'vermelho') { a.out = Math.max(a.out, 1); a.reason = 'castigo'; }
         else if (color === 'azul') { a.blues++; if (a.blues >= 3) { a.blues = 0; a.out = Math.max(a.out, 1); a.reason = 'castigo'; } }
         else { a.yellows++; if (a.yellows >= 5) { a.yellows = 0; a.out = Math.max(a.out, 1); a.reason = 'castigo'; } }
       }

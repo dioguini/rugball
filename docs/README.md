@@ -19,6 +19,11 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-12-02 (3.ª ronda)
+
+- Vermelho: 1 jogo de castigo. Amarelos: 5 acumulados dão 1 jogo.
+- Golos mais espalhados: cruzamentos para o colega mais solto, extremos e médios a entrar na área, e guardiões de linha (2 ou 3 defesas altos na linha de golo) como estratégia defensiva.
+
 ### 2026-12-02 (2.ª ronda)
 
 - Presidentes fundadores (1990-1994): pessoas inventadas, vindas de outros desportos (exceção à regra).

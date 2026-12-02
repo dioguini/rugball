@@ -68,9 +68,16 @@ export function shapeTarget(m: Match, p: PlayerState, possSide: Side, bx: number
     switch (p.pos) {
       case 'G': u = clamp(ballU * 0.45 + 8 + att * 4, 10, 45); v = s.v; break;
       case 'L': u = clamp(ballU - 10 + att * 5, 18, 84); v = s.v < 34 ? 6 : 62; break;
-      case 'M': u = clamp(ballU - 4 + (s.v < 34 ? -3 : 3) + att * 3, 22, 82); v = lerp(s.v, by, 0.3); break;
+      case 'M':
+        // Um dos médios chega à área nos cruzamentos.
+        if (ballU > 66 && Math.abs(by - 34) > 12 && s.v >= 34) { u = 88; v = 34 + (by < 34 ? 3 : -3); break; }
+        u = clamp(ballU - 4 + (s.v < 34 ? -3 : 3) + att * 3, 22, 82); v = lerp(s.v, by, 0.3); break;
       case 'P': u = clamp(ballU - 3, 38, m.L - m.laws.headZone - 4); v = lerp(s.v, 34, 0.5); break;
-      case 'E': u = s.v === 34 ? clamp(ballU + 8, 45, 88) : clamp(ballU + 14 + att * 4, 45, 94); v = s.v === 34 ? 34 : s.v < 34 ? 5 : 63; break;
+      case 'E': {
+        const farSide = Math.abs(by - 34) > 12 && (s.v < 34) !== (by < 34);
+        if (ballU > 62 && farSide) { u = 93; v = 34 + (s.v < 34 ? -4 : 4); break; }
+        u = s.v === 34 ? clamp(ballU + 8, 45, 88) : clamp(ballU + 14 + att * 4, 45, 94); v = s.v === 34 ? 34 : s.v < 34 ? 5 : 63; break;
+      }
       case 'C': default: u = ballU > 48 ? 95 - Math.abs(s.v - 34) * 0.4 : clamp(ballU + 22, 55, 95); v = s.v; break;
     }
     if (p.pos !== 'G' && p.pos !== 'L') {
@@ -91,16 +98,24 @@ export function shapeTarget(m: Match, p: PlayerState, possSide: Side, bx: number
   return xy(m, side, u, v);
 }
 
-const guards = new WeakMap<Match, [PlayerState | null, PlayerState | null]>();
-/** Guardião que guarda a linha de golo quando a bola está perto da própria baliza. */
-export function goalGuard(m: Match, side: Side): PlayerState | null { return guards.get(m)?.[side] ?? null; }
+const guards = new WeakMap<Match, [PlayerState[], PlayerState[]]>();
+/** Guardiões de linha: defesas altos que, com a bola perto, se alinham na linha de golo para cortar as cabeçadas. */
+export function lineGuards(m: Match, side: Side): PlayerState[] { return guards.get(m)?.[side] ?? []; }
+export function goalGuard(m: Match, side: Side): PlayerState | null { return lineGuards(m, side)[0] ?? null; }
+export const isLineGuard = (m: Match, p: PlayerState) => lineGuards(m, p.side).includes(p);
+/** Quantos guardiões de linha: estratégia do estilo (Muralha 3, Cofre 2, os outros 1), mais 1 a defender o resultado. */
+export function lineGuardCount(m: Match, side: Side): number {
+  const base: Record<string, number> = { muralha: 3, cofre: 2, equilibrio: 1, carrossel: 1, canhao: 1, bombardeiro: 1 };
+  return Math.min(3, (base[m.styles[side]] ?? 1) + (modeOf(m, side) === 'defend' ? 1 : 0));
+}
 function designateGuards(m: Match) {
-  const g: [PlayerState | null, PlayerState | null] = [null, null];
+  const g: [PlayerState[], PlayerState[]] = [[], []];
   for (const side of [0, 1] as Side[]) {
     if (m.u(side, m.ball.x) > 48) continue;
-    const gs = m.onPitch(side).filter((p) => p.pos === 'G');
-    const pool = gs.length ? gs : m.onPitch(side).filter((p) => p.pos === 'L' || p.pos === 'M');
-    g[side] = pool.reduce<PlayerState | null>((a, b) => (!a ? b : n(a.def.attrs.posicionamento) - m.u(side, a.x) / 30 > n(b.def.attrs.posicionamento) - m.u(side, b.x) / 30 ? a : b), null);
+    // Os mais altos (altura de contacto) e mais perto da baliza: primeiro os guardiões, depois laterais e médios.
+    const cands = m.onPitch(side).filter((p) => p !== m.owner && (p.pos === 'G' || p.pos === 'L' || p.pos === 'M'));
+    const score = (p: PlayerState) => p.contact * 3 + (p.pos === 'G' ? 2 : 0) + n(p.def.attrs.posicionamento) - m.u(side, p.x) / 25;
+    g[side] = cands.sort((a, b) => score(b) - score(a)).slice(0, lineGuardCount(m, side));
   }
   guards.set(m, g);
 }
@@ -111,15 +126,18 @@ function boxDefence(m: Match, side: Side, targets: Map<PlayerState, { x: number;
   if (ballU > 50) return;
   const busy = (p: PlayerState) => setOf(pressing, m).has(p) || setOf(chasing, m).has(p) || targets.has(p);
   const gx = m.ownGoalX(side);
-  const guard = goalGuard(m, side);
-  if (guard) targets.set(guard, xy(m, side, 1.0, clamp(lerp(goalY(m), m.ball.y, 0.35), goalY(m) - 2.5, goalY(m) + 2.5)));
+  const gl = lineGuards(m, side);
+  const spread = gl.length === 3 ? [-2.5, 0, 2.5] : gl.length === 2 ? [-1.8, 1.8] : [0];
+  const shift = clamp((m.ball.y - goalY(m)) * 0.04, -0.6, 0.6);
+  [...gl].sort((a, b) => a.y - b.y).forEach((g, i) => targets.set(g, xy(m, side, 0.9, goalY(m) + spread[i] + shift)));
+  const guard = gl[0] ?? null;
   // Atacantes na zona de cabeça, do mais perigoso para o menos perigoso.
   const opp = m.onPitch((1 - side) as Side)
     .filter((o) => m.u(side, o.x) < m.laws.headZone + 3 && o !== m.owner)
     .sort((a, b) => (b.contact - a.contact) - (m.u(side, a.x) - m.u(side, b.x)) * 0.05);
   // Marcam primeiro os guardiões; com a bola perto, os laterais e médios também recuam para marcar.
   const order: Record<string, number> = { G: 0, L: 1, M: 2, P: 3, E: 4, C: 5 };
-  const pool = m.onPitch(side).filter((p) => p !== guard && !busy(p) && (p.pos === 'G' || (ballU < 40 && (p.pos === 'L' || p.pos === 'M'))))
+  const pool = m.onPitch(side).filter((p) => !gl.includes(p) && !busy(p) && (p.pos === 'G' || (ballU < 40 && (p.pos === 'L' || p.pos === 'M'))))
     .sort((a, b) => order[a.pos] - order[b.pos]);
   for (const o of opp) {
     let best: PlayerState | null = null, bd = Infinity;
@@ -161,7 +179,7 @@ export function liveTick(m: Match) {
   if (m.owner) {
     const own = m.owner;
     const def = (1 - own.side) as Side;
-    const cands = m.onPitch(def).filter((q) => q !== goalGuard(m, def) && (q.lockUntil <= m.t || dist(q.x, q.y, own.x, own.y) > 2));
+    const cands = m.onPitch(def).filter((q) => !isLineGuard(m, q) && (q.lockUntil <= m.t || dist(q.x, q.y, own.x, own.y) > 2));
     cands.sort((a, b) => dist(a.x, a.y, own.x, own.y) / a.vmax - dist(b.x, b.y, own.x, own.y) / b.vmax);
     const nPress = attitude(m, def) > 0.4 || m.u(def, own.x) < 40 ? 2 : 1;
     for (const q of cands.slice(0, nPress)) {
@@ -173,7 +191,7 @@ export function liveTick(m: Match) {
     }
   } else if (m.pred.length) {
     for (const side of [0, 1] as Side[]) {
-      const ps = m.onPitch(side).filter((p) => !(m.takerLock === p) && p !== goalGuard(m, side));
+      const ps = m.onPitch(side).filter((p) => !(m.takerLock === p) && !isLineGuard(m, p));
       const scored = ps.map((p) => ({ p, ic: interceptFor(m, p) })).filter((s) => s.ic) as { p: PlayerState; ic: NonNullable<ReturnType<typeof interceptFor>> }[];
       scored.sort((a, b) => a.ic.k - b.ic.k || dist(a.p.x, a.p.y, a.ic.x, a.ic.y) - dist(b.p.x, b.p.y, b.ic.x, b.ic.y));
       const high = m.ball.z > 1.4 || (m.pred[5]?.z ?? 0) > 1.4;
@@ -277,20 +295,22 @@ function crossOption(m: Match, p: PlayerState, pressure: number): Option | null 
   const mates = m.onPitch(side).filter((q) => q !== p && m.distToGoal(side, q.x) < 18 && Math.abs(q.y - goalY(m)) < 14);
   if (!mates.length) return null;
   const opps = m.onPitch((1 - side) as Side);
-  let best: Option | null = null;
+  const guardsOnLine = opps.filter((o) => m.u(o.side, o.x) < 2.5 && Math.abs(o.y - goalY(m)) < 4.5).length;
+  const opts: Option[] = [];
   for (const q of mates) {
     const near = opps.filter((o) => dist(o.x, o.y, q.x, q.y) < 4);
     const sd = near.length ? Math.max(...near.map((o) => aerialStrength(o))) : -3;
     const win = near.length ? sigmoid(aerialStrength(q) - sd + 0.2) : 0.85;
     const dg = dist(q.x, q.y, gx, goalY(m));
-    const guard = opps.some((o) => m.u(o.side, o.x) < 2.5 && Math.abs(o.y - goalY(m)) < 4) ? 0.8 : 1;
-    const head = (0.14 + 0.22 * n(q.def.attrs.cabeceamento)) * (dg < 12 ? 1 : 0.55) * guard;
+    const head = (0.14 + 0.22 * n(q.def.attrs.cabeceamento)) * (dg < 12 ? 1 : 0.55) * 0.82 ** guardsOnLine;
     const Dc = dist(m.ball.x, m.ball.y, q.x, q.y);
     const del = clamp(0.4 + 0.45 * n(p.def.attrs.cruzamento) - 0.3 * pressure - 0.004 * Math.max(0, Dc - 25), 0.1, 0.9);
-    const ev = (del * win * head + 0.02) * m.style(side).via.cabeca;
-    if (!best || ev > best.ev) best = { kind: 'cross', ev, target: q };
+    opts.push({ kind: 'cross', ev: (del * win * head + 0.02) * m.style(side).via.cabeca, target: q });
   }
-  return best;
+  // O cruzamento procura quem está mais solto, não sempre o mesmo cabeceador: escolha ponderada.
+  const best = opts.reduce((a, b) => (b.ev > a.ev ? b : a));
+  const pick = opts[m.rng.weighted(opts.map((o) => Math.exp((o.ev - best.ev) / 0.035)))];
+  return { ...pick, ev: best.ev };
 }
 
 function passOptions(m: Match, p: PlayerState, pressure: number): Option[] {
@@ -519,10 +539,10 @@ export function touchCheck(m: Match): boolean {
     if (b.z <= 0.75) { reach = 0.85 + 0.1 * n(p.def.attrs.agilidade); part = 'pe'; }
     else if (b.z <= 1.45) { reach = 0.6; part = b.z < 1.05 ? 'coxa' : 'peito'; }
     else if (b.z <= p.standReach) { reach = 0.6; part = 'cabeca'; }
-    else if (b.z <= p.contact && (chase.has(p) || d < 0.8)) { reach = 0.65; part = 'cabeca'; }
+    else if (b.z <= p.contact && (chase.has(p) || d < 0.8 || isLineGuard(m, p))) { reach = 0.65; part = 'cabeca'; }
     else continue;
-    // O guarda da linha estica-se (pé, perna ou corpo) para cortar bolas baixas que vão para a baliza.
-    if (p === goalGuard(m, p.side) && b.z < 1.7 && m.u(p.side, b.x) < 4) reach = Math.max(reach, 1.75);
+    // Os guardiões de linha esticam-se (pé, perna, corpo ou cabeça) para cortar as bolas que vão para a baliza.
+    if (isLineGuard(m, p) && m.u(p.side, b.x) < 4) reach = Math.max(reach, b.z < 1.7 ? 1.5 : 0.95);
     if (d <= reach) cands.push({ p, d, part });
   }
   if (!cands.length) return false;
@@ -553,7 +573,7 @@ function attempt(m: Match, p: PlayerState, d: number, part: BodyPart): boolean {
   else if (part === 'cabeca') pc = clamp(0.88 - 0.02 * Math.max(0, rel - 12) + 0.1 * (n(a.cabeceamento) - 0.5), 0.2, 0.95);
   else pc = clamp(0.8 - 0.03 * Math.max(0, rel - 8) + 0.15 * (n(a.controlo) - 0.5), 0.1, 0.9);
   if (m.rng.chance(pc * rain)) {
-    if (p === goalGuard(m, p.side) && d > 0.8) {
+    if (isLineGuard(m, p) && d > 0.8) {
       // Corte em esforço: a bola sai desviada, sem controlo.
       const sp = hyp(b.vx, b.vy);
       const up = m.attacksPlusX[p.side] ? 0 : Math.PI;

@@ -174,9 +174,9 @@ Há três cartões: amarelo (advertência), azul (1 minuto fora) e vermelho (exp
 
 | Cartão | Efeito no jogo | Efeito fora do jogo | Infrações típicas |
 |---|---|---|---|
-| Amarelo | Advertência. O segundo amarelo no mesmo jogo dá vermelho | Acumulação definida no Regulamento Disciplinar | As do futebol: conduta antidesportiva, protestos, atrasar o recomeço, não respeitar a distância, faltas repetidas. **Festejar além de 1 minuto ou não estar no seu meio-campo ao fim dele** (Lei 7.3) |
+| Amarelo | Advertência. O segundo amarelo no mesmo jogo dá vermelho | 5 amarelos acumulados dão 1 jogo de suspensão | As do futebol: conduta antidesportiva, protestos, atrasar o recomeço, não respeitar a distância, faltas repetidas. **Festejar além de 1 minuto ou não estar no seu meio-campo ao fim dele** (Lei 7.3) |
 | Azul | O jogador sai 1 minuto de tempo útil para a zona de suspensão e a equipa joga com menos um. **O segundo azul no mesmo jogo dá vermelho** | 3 azuis acumulados dão 1 jogo de suspensão | Falta tática que trava um ataque prometedor, placagem ou agarrar deliberado, negar uma ocasião clara de golo sem usar as mãos |
-| Vermelho | Expulsão. A equipa joga com menos um até ao fim | Suspensão imediata de pelo menos 1 jogo; o castigo final é decidido pelo órgão disciplinar | As do futebol: conduta violenta, força excessiva, cuspir, linguagem ofensiva, negar um golo com a mão, segundo amarelo, segundo azul |
+| Vermelho | Expulsão. A equipa joga com menos um até ao fim | 1 jogo de suspensão | As do futebol: conduta violenta, força excessiva, cuspir, linguagem ofensiva, negar um golo com a mão, segundo amarelo, segundo azul |
 
 1. **Contagem do azul**: o minuto de suspensão é de tempo útil, contado pelo cronómetro do jogo. O intervalo não conta: um jogador suspenso perto do fim da primeira parte começa a segunda na zona de suspensão e cumpre o que falta.
 2. **Regresso**: o jogador só volta com o jogo parado e com autorização do 4.º árbitro.

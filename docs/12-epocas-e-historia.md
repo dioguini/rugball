@@ -9,7 +9,7 @@
 3. **Classificação**: 3-1-0 e os desempates aprovados (confronto direto, diferença de golos, golos marcados, fair-play, sorteio).
 4. **Playoff de descida**: 14.º da Platinum contra 3.º da Silver, a duas mãos, a segunda em casa do clube da Platinum, com prolongamento e penáltis se o agregado ficar empatado.
 5. **Subidas e descidas** conforme o documento de Clubes.
-6. **Disciplina**: o vermelho direto dá 1 a 3 jogos de castigo, um segundo amarelo ou azul dá 1 jogo, 3 azuis acumulados dão 1 jogo, 5 amarelos acumulados dão 1 jogo.
+6. **Disciplina**: o vermelho (direto, por segundo amarelo ou por segundo azul) dá 1 jogo de castigo; 3 azuis acumulados dão 1 jogo; 5 amarelos acumulados dão 1 jogo.
 7. **Lesões**: as lesões musculares param 1 a 6 jogos; as lesões na cabeça seguem a tabela de 5 níveis do Modelo de Jogador, e o nível 5 acaba a carreira. As lesões longas passam para a época seguinte.
 
 ## Fim de época
@@ -35,8 +35,12 @@
 - Eleições (presidentes de clubes, federações e entidades).
 - Meteorologia real histórica (por agora o tempo é plausível para a latitude e o mês).
 
+## Golos e melhores marcadores
+
+Os golos foram espalhados de três formas: os cruzamentos procuram o colega mais solto (não sempre o mesmo cabeceador); o extremo do lado contrário e um médio entram na área nos cruzamentos; e as equipas defensivas alinham 2 ou 3 guardiões de linha (ver [Treinadores e Táticas](03-treinadores-e-taticas.md)).
+
+Numa época portuguesa, os melhores marcadores passaram de 80-105 golos para 55-80 em 30 jogos. Os golos continuam concentrados em duas posições: cerca de 48% são de cabeceadores e 44% de pontapeadores. Só os pontapeadores têm potência para rematar à baliza alta a 40 m ou mais.
+
 ## Decisões em aberto
 
-- [ ] **Acumulação de amarelos**: o Regulamento Disciplinar não estava definido. Proposta em uso: 5 amarelos = 1 jogo de castigo.
-- [ ] **Vermelho direto**: proposta em uso de 1 a 3 jogos, conforme a gravidade.
-- [ ] **Golos concentrados nos especialistas**: 56% dos golos são de cabeceadores e 40% de pontapeadores. Como cada equipa joga quase sempre com um só cabeceador, os melhores marcadores chegam a 75 a 85 golos em 30 jogos (quase 3 por jogo).
+- [ ] **Concentração nos pontapeadores**: para baixar mais os melhores marcadores, é preciso que mais jogadores consigam rematar de 40 m (por exemplo, médios com mais potência de remate no perfil) ou que as equipas joguem mais vezes com 2 pontapeadores e 2 cabeceadores.
