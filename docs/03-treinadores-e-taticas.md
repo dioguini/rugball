@@ -71,12 +71,12 @@ Quanto mais para cima, mais a equipa ataca; quanto mais para a direita, menos te
 
 | Estilo | Ideia de jogo | Formação (G-L-M-P-E-C) | Jogadores de que precisa |
 |---|---|---|---|
-| Equilíbrio | Varia entre cruzamentos e remates de longe conforme o adversário | 3-2-2-1-2-1 | Plantel equilibrado |
+| Equilíbrio | Varia entre cruzamentos e remates de longe conforme o adversário | 3-2-1-2-1-2 | Plantel equilibrado, dois pontapeadores e dois cabeceadores |
 | Bombardeiro | Bola rápida para as alas e muitos cruzamentos para dois cabeceadores | 2-2-1-1-3-2 | Extremos rápidos, cabeceadores altos |
-| Canhão | Leva a bola até à linha de terço e remata à baliza alta | 3-2-2-2-1-1 | Dois pontapeadores, médios com bom passe |
-| Carrossel | Muita posse, paciência e cruzamento só quando há espaço | 2-2-3-1-2-1 | Médios com visão, laterais com resistência |
-| Cofre | Segura a bola para proteger o resultado e remata de longe quando pode | 3-2-3-1-1-1 | Médios calmos, guardiões com passe |
-| Muralha | Bloco baixo e contra-ataque rápido para o pontapeador | 4-2-2-1-1-1 | Guardiões altos, um pontapeador de elite |
+| Canhão | Leva a bola até à linha de terço e remata à baliza alta | 2-2-2-2-1-2 | Dois pontapeadores, médios com bom passe |
+| Carrossel | Muita posse, paciência e cruzamento só quando há espaço | 2-2-2-1-2-2 | Médios com visão, laterais com resistência, dois cabeceadores |
+| Cofre | Segura a bola para proteger o resultado e remata de longe quando pode | 3-2-2-2-1-1 | Médios calmos, guardiões com passe, dois pontapeadores |
+| Muralha | Bloco baixo e contra-ataque rápido para o pontapeador | 4-2-1-2-1-1 | Guardiões altos, dois pontapeadores |
 
 G = guardiões, L = laterais, M = médios, P = pontapeadores, E = extremos, C = cabeceadores.
 

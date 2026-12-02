@@ -16,16 +16,16 @@ Cada jogador é gerado a partir do corpo: primeiro altura, peso e constituição
 
 ## Posições
 
-O Rugball tem seis posições, pensadas para um jogo sem guarda-redes em que se marca de cabeça perto da baliza e com o pé de longe. A formação base é 3-2-3-3: 3 guardiões, 2 laterais, 2 médios e 1 pontapeador, e à frente 2 extremos e 1 cabeceador.
+O Rugball tem seis posições, pensadas para um jogo sem guarda-redes em que se marca de cabeça perto da baliza e com o pé de longe. A formação base é 3-2-3-3: 3 guardiões, 2 laterais, 1 médio e 2 pontapeadores, e à frente 1 extremo e 2 cabeceadores.
 
 | Posição | Na formação base | Função | Capacidades-chave | Corpo típico |
 |---|---|---|---|---|
 | Guardião | 3 | Defende a zona de cabeça e a baliza baixa; como não há guarda-redes, ganha as bolas no ar | Impulsão, cabeceamento defensivo, posicionamento, força | Alto e forte |
 | Lateral | 2 | Corre a linha toda, defende os extremos e cruza | Velocidade, resistência, cruzamento, desarme | Médio e leve |
-| Médio | 2 | Recupera a bola e liga a defesa ao ataque | Passe, desarme, resistência, visão | Médio |
-| Pontapeador | 1 | Remata de longe à baliza alta, marca os penáltis e os livres | Potência de remate, precisão de pontapé, compostura | Médio, pernas fortes |
-| Extremo | 2 | Ganha a linha e cruza para os cabeceamentos | Velocidade, aceleração, drible, cruzamento | Baixo a médio e leve |
-| Cabeceador | 1 | Finaliza de cabeça na zona de cabeça | Cabeceamento, impulsão, força, posicionamento | Muito alto |
+| Médio | 1 | Recupera a bola, liga a defesa ao ataque e também remata de longe | Passe, desarme, resistência, visão, potência de remate | Médio |
+| Pontapeador | 2 | Remata de longe à baliza alta, marca os penáltis e os livres | Potência de remate, precisão de pontapé, compostura | Médio, pernas fortes |
+| Extremo | 1 | Ganha a linha e cruza para os cabeceamentos | Velocidade, aceleração, drible, cruzamento | Baixo a médio e leve |
+| Cabeceador | 2 | Finaliza de cabeça na zona de cabeça | Cabeceamento, impulsão, força, posicionamento | Muito alto |
 
 - **Lançador**: não é uma posição. Cada equipa escolhe quem faz os lançamentos laterais pela capacidade de lançamento.
 - **Posições secundárias**: um jogador pode jogar numa segunda posição com uma penalização nas capacidades-chave dessa posição.

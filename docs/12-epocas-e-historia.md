@@ -39,8 +39,10 @@
 
 Os golos foram espalhados de três formas: os cruzamentos procuram o colega mais solto (não sempre o mesmo cabeceador); o extremo do lado contrário e um médio entram na área nos cruzamentos; e as equipas defensivas alinham 2 ou 3 guardiões de linha (ver [Treinadores e Táticas](03-treinadores-e-taticas.md)).
 
-Numa época portuguesa, os melhores marcadores passaram de 80-105 golos para 55-80 em 30 jogos. Os golos continuam concentrados em duas posições: cerca de 48% são de cabeceadores e 44% de pontapeadores. Só os pontapeadores têm potência para rematar à baliza alta a 40 m ou mais.
+Depois, mais duas mudanças: a potência de remate passou a ser capacidade-chave dos médios (mais jogadores conseguem rematar de 40 m), e todos os estilos jogam com 2 pontapeadores ou 2 cabeceadores (ver [Treinadores e Táticas](03-treinadores-e-taticas.md)).
+
+Resultado numa época: os melhores marcadores passaram de 80-105 golos para cerca de 45-62 em 30 jogos, conforme o mundo gerado. Os golos dividem-se agora por cerca de 40-50% de pontapeadores, 40-50% de cabeceadores e 10% de médios e extremos.
 
 ## Decisões em aberto
 
-- [ ] **Concentração nos pontapeadores**: para baixar mais os melhores marcadores, é preciso que mais jogadores consigam rematar de 40 m (por exemplo, médios com mais potência de remate no perfil) ou que as equipas joguem mais vezes com 2 pontapeadores e 2 cabeceadores.
+Nenhuma de momento.

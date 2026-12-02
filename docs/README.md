@@ -19,6 +19,11 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-12-02 (4.ª ronda)
+
+- Potência de remate passa a capacidade-chave dos médios.
+- Formações com mais especialistas: Equilíbrio 3-2-1-2-1-2, Canhão 2-2-2-2-1-2, Carrossel 2-2-2-1-2-2, Cofre 3-2-2-2-1-1, Muralha 4-2-1-2-1-1 (Bombardeiro mantém 2-2-1-1-3-2).
+
 ### 2026-12-02 (3.ª ronda)
 
 - Vermelho: 1 jogo de castigo. Amarelos: 5 acumulados dão 1 jogo.

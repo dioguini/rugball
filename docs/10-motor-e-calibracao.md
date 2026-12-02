@@ -24,7 +24,7 @@
 
 | Medida | Valor |
 |---|---|
-| Golos por jogo | 4,8 (65% de cabeça na baliza baixa, 35% de pé na alta), com os guardiões de linha; 17% de empates |
+| Golos por jogo | 4,8 (55% de cabeça na baliza baixa, 45% de pé na alta); 16% de empates |
 | Evolução | 9,6 (2 × 15 min) → 7,5 (defesas melhores) → 5,2 (linha a 40 m e barra a 2,20 m) → 4,8 (guardiões de linha nas equipas defensivas) |
 | Remates de pé à baliza alta | 8,3 por jogo, 18% de conversão, golo médio a 43 m |
 | Cruzamentos | 38 por jogo |

@@ -153,7 +153,7 @@ function tierLevelOf(c: Club) { return TIER_LEVEL[c.tier] + (c.size === 'grande'
 function overall(p: PlayerDef): number {
   const keys: Record<Pos, (keyof PlayerDef['attrs'])[]> = {
     G: ['impulsao', 'cabeceamento', 'posicionamento', 'forca'], L: ['velocidade', 'resistencia', 'cruzamento', 'desarme'],
-    M: ['passe', 'desarme', 'resistencia', 'visao'], P: ['potencia_de_remate', 'precisao_de_pontape', 'compostura'],
+    M: ['passe', 'desarme', 'resistencia', 'visao', 'potencia_de_remate'], P: ['potencia_de_remate', 'precisao_de_pontape', 'compostura'],
     E: ['velocidade', 'aceleracao', 'drible', 'cruzamento'], C: ['cabeceamento', 'impulsao', 'forca', 'posicionamento'],
   };
   const k = keys[p.pos];

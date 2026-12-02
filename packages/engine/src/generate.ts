@@ -12,7 +12,7 @@ const ATTRS: (keyof Attributes)[] = [
 export const KEY_ATTRS: Record<Pos, (keyof Attributes)[]> = {
   G: ['impulsao', 'cabeceamento', 'posicionamento', 'forca'],
   L: ['velocidade', 'resistencia', 'cruzamento', 'desarme'],
-  M: ['passe', 'desarme', 'resistencia', 'visao'],
+  M: ['passe', 'desarme', 'resistencia', 'visao', 'potencia_de_remate'],
   P: ['potencia_de_remate', 'precisao_de_pontape', 'compostura'],
   E: ['velocidade', 'aceleracao', 'drible', 'cruzamento'],
   C: ['cabeceamento', 'impulsao', 'forca', 'posicionamento'],

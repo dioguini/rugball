@@ -14,12 +14,12 @@ export interface StyleDef {
 }
 
 export const STYLES: Record<StyleName, StyleDef> = {
-  equilibrio:  { name: 'equilibrio',  label: 'Equilíbrio',  formation: [3, 2, 2, 1, 2, 1], attitude: 0,    construction: 0,    via: { cabeca: 1.0, remate: 1.0 } },
+  equilibrio:  { name: 'equilibrio',  label: 'Equilíbrio',  formation: [3, 2, 1, 2, 1, 2], attitude: 0,    construction: 0,    via: { cabeca: 1.0, remate: 1.0 } },
   bombardeiro: { name: 'bombardeiro', label: 'Bombardeiro', formation: [2, 2, 1, 1, 3, 2], attitude: 0.8,  construction: 0.8,  via: { cabeca: 1.5, remate: 0.7 } },
-  canhao:      { name: 'canhao',      label: 'Canhão',      formation: [3, 2, 2, 2, 1, 1], attitude: 0.6,  construction: -0.3, via: { cabeca: 0.7, remate: 1.5 } },
-  carrossel:   { name: 'carrossel',   label: 'Carrossel',   formation: [2, 2, 3, 1, 2, 1], attitude: 0.3,  construction: -0.8, via: { cabeca: 1.3, remate: 0.8 } },
-  cofre:       { name: 'cofre',       label: 'Cofre',       formation: [3, 2, 3, 1, 1, 1], attitude: -0.6, construction: -0.6, via: { cabeca: 0.8, remate: 1.3 } },
-  muralha:     { name: 'muralha',     label: 'Muralha',     formation: [4, 2, 2, 1, 1, 1], attitude: -0.8, construction: 0.8,  via: { cabeca: 0.8, remate: 1.4 } },
+  canhao:      { name: 'canhao',      label: 'Canhão',      formation: [2, 2, 2, 2, 1, 2], attitude: 0.6,  construction: -0.3, via: { cabeca: 0.7, remate: 1.5 } },
+  carrossel:   { name: 'carrossel',   label: 'Carrossel',   formation: [2, 2, 2, 1, 2, 2], attitude: 0.3,  construction: -0.8, via: { cabeca: 1.3, remate: 0.8 } },
+  cofre:       { name: 'cofre',       label: 'Cofre',       formation: [3, 2, 2, 2, 1, 1], attitude: -0.6, construction: -0.6, via: { cabeca: 0.8, remate: 1.3 } },
+  muralha:     { name: 'muralha',     label: 'Muralha',     formation: [4, 2, 1, 2, 1, 1], attitude: -0.8, construction: 0.8,  via: { cabeca: 0.8, remate: 1.4 } },
 };
 
 export const POS_ORDER: Pos[] = ['G', 'L', 'M', 'P', 'E', 'C'];

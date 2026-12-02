@@ -1,6 +1,6 @@
 {
   "$comment": "Parâmetros do Modelo de Jogador (docs/02-modelo-de-jogador.md). Valores de projeto, a calibrar.",
-  "versao": "1.2",
+  "versao": "1.3",
   "escala": {
     "min": 0,
     "max": 99,
@@ -34,7 +34,7 @@
       ]
     },
     "medio": {
-      "formacao_base": 2,
+      "formacao_base": 1,
       "altura_media_cm": 180,
       "altura_dp_cm": 5,
       "imc_medio": 23.5,
@@ -42,11 +42,12 @@
         "passe",
         "desarme",
         "resistencia",
-        "visao"
+        "visao",
+        "potencia_de_remate"
       ]
     },
     "pontapeador": {
-      "formacao_base": 1,
+      "formacao_base": 2,
       "altura_media_cm": 181,
       "altura_dp_cm": 5,
       "imc_medio": 24,
@@ -57,7 +58,7 @@
       ]
     },
     "extremo": {
-      "formacao_base": 2,
+      "formacao_base": 1,
       "altura_media_cm": 175,
       "altura_dp_cm": 5,
       "imc_medio": 22.5,
@@ -69,7 +70,7 @@
       ]
     },
     "cabeceador": {
-      "formacao_base": 1,
+      "formacao_base": 2,
       "altura_media_cm": 192,
       "altura_dp_cm": 5,
       "imc_medio": 25,
