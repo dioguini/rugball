@@ -63,7 +63,7 @@ export const TUNING = {
   decisionEvery: 0.4,
   softmaxT: 0.012,
   // faltas
-  tackleRate: 0.8, foulBase: 0.1, tacticalFoulRate: 0.35, handballRate: 0.004,
+  tackleRate: 0.8, foulBase: 0.085, tacticalFoulRate: 0.35, handballRate: 0.004,
   headClashRate: 0.0025, injuryRatePerMin: 0.0006,
   // árbitros
   refMaxSpeedBase: 5.8, refMaxSpeedGain: 2.0,

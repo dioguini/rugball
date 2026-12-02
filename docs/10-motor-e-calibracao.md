@@ -17,13 +17,13 @@
 
 | Medida | Valor |
 |---|---|
-| Golos por jogo | 5,45 (68% de cabeça na baliza baixa, 32% de pé na alta); cerca de 1 golo a cada 6 minutos de tempo útil |
+| Golos por jogo | 5,5 a 5,7 (cerca de 2 golos de cabeça na baliza baixa por cada golo de pé na alta); cerca de 1 golo a cada 6 minutos de tempo útil |
 | Evolução | 9,6 (2 × 15 min) → 7,5 (defesas melhores) → 5,45 (linha a 40 m e barra a 2,20 m) |
 | Remates de pé à baliza alta | 8 por jogo, 19% de conversão, golo médio a 43 m |
 | Cruzamentos | 43 por jogo |
 | Penáltis (agora a 40 m) | 0,5 por jogo, 51% convertidos |
-| Faltas | 24 por jogo |
-| Cartões | 4,6 amarelos, 0,7 azuis, 1,2 vermelhos por jogo |
+| Faltas | 22 por jogo |
+| Cartões | 3,9 amarelos, 0,65 azuis, 0,35 a 0,4 vermelhos por jogo (eram 1,2: ver abaixo) |
 | Festejos | do golo ao pontapé de saída: mediana 43 s; 2% dos golos com amarelo pelo limite de 1 minuto |
 | Erro decisivo do árbitro | 1 em cada 5 jogos antes do VAR (alvo 4); 1 em cada 25 depois (alvo 20) |
 | Duração real | cerca de 41 minutos (31 de tempo útil), mais o intervalo |
@@ -32,11 +32,23 @@ Para repetir: `pnpm sim 100`. Para comparar outro limite de festejo: `FESTEJO=18
 
 ## Por afinar
 
-- [ ] **Equilíbrio entre balizas**: 68% dos golos são de cabeça e 32% de pé.
-- [ ] **Vermelhos**: 1,2 por jogo é alto.
+- [ ] **Vermelhos**: 0,35 a 0,4 por jogo; o futebol tem cerca de 0,15 em 90 minutos.
 - [ ] **Passes**: cerca de 60% dos passes rasteiros chegam ao colega (no futebol, cerca de 80%).
 - [ ] **Velocidade**: cerca de 1 segundo por jogo. A história desde 1990 (cerca de 500 mil jogos) precisa de um modo rápido.
 
+## Porque havia tantos vermelhos
+
+Em 100 jogos, havia 1,2 vermelhos por jogo:
+
+| Causa | Por jogo |
+|---|---|
+| Segundo amarelo por falta | 0,75 |
+| Vermelho direto por falta | 0,26 |
+| Segundo amarelo num lance limpo (erro do árbitro) | 0,15 |
+| Outros (festejos, faltas táticas) | 0,04 |
+
+Três razões: os jogadores com amarelo continuavam a defender como se não tivessem nenhum; havia faltas a mais e uma parte grande delas era para amarelo; e as entradas violentas eram demasiado frequentes. Agora quem tem cartão defende com mais cuidado, os treinadores substituem na segunda parte os amarelados com pouca disciplina, e as faltas para amarelo e vermelho são mais raras.
+
 ## Decisões em aberto
 
-- [ ] **Equilíbrio entre cabeça e pé**: aceitar 2 golos de cabeça por cada golo de pé, ou reequilibrar sem mudar as Leis.
+Nenhuma de momento.

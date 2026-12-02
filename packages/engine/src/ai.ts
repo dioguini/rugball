@@ -679,13 +679,16 @@ export function contests(m: Match, dt: number) {
     const d = dist(q.x, q.y, own.x, own.y);
     if (d > 1.4 || q.lockUntil > m.t) continue;
     const qa = q.def.attrs, oa = own.def.attrs;
-    const aggr = 0.5 + 0.3 * attitude(m, q.side) + 0.3 * (1 - n(qa.disciplina));
+    // Quem já tem um cartão defende com mais cuidado: um segundo cartão é expulsão.
+    const booked = q.yellow > 0 || q.blue > 0;
+    const caution = booked ? 0.55 + 0.25 * (1 - n(qa.disciplina)) : 1;
+    const aggr = (0.5 + 0.3 * attitude(m, q.side) + 0.3 * (1 - n(qa.disciplina))) * caution;
     const dg = m.distToGoal(own.side, own.x, own.y);
     const goalSide = m.onPitch(q.side).filter((o) => o !== q && m.u(q.side, o.x) < m.u(q.side, own.x)).length;
     const promising = dg < 55 && goalSide <= 2 && Math.hypot(own.vx, own.vy) > 4;
     const clearChance = dg < 42 && goalSide === 0;
     // Falta tática: agarrar para travar um ataque prometedor.
-    if (promising && m.rng.chance(TUNING.tacticalFoulRate * (1.25 - n(qa.disciplina)) * dt * 2)) {
+    if (promising && m.rng.chance(TUNING.tacticalFoulRate * (1.25 - n(qa.disciplina)) * dt * 2 * (booked ? 0.3 : 1))) {
       const inc: Incident = {
         kind: clearChance ? 'ocasiao' : 'tatica', severity: 2, offender: q, victim: own, x: own.x, y: own.y, t: m.t,
         obvious: m.rng.range(0.5, 1), inBox: m.inOwnBox(q.side, own.x, own.y), causedConcussion: false,
@@ -713,10 +716,10 @@ export function contests(m: Match, dt: number) {
       continue;
     }
     // Na própria grande área os defensores são mais cautelosos (é penálti).
-    const pFoul = TUNING.foulBase * (1.35 - n(qa.disciplina)) * (m.env.rain > 1 ? 1.25 : 1) * (m.inOwnBox(q.side, own.x, own.y) ? 0.45 : 1);
+    const pFoul = TUNING.foulBase * (1.35 - n(qa.disciplina)) * (m.env.rain > 1 ? 1.25 : 1) * (m.inOwnBox(q.side, own.x, own.y) ? 0.45 : 1) * (booked ? 0.5 : 1);
     if (m.rng.chance(pFoul)) {
       const r = m.rng.next();
-      const severity = (clearChance ? 2 : r < 0.8 ? 0 : r < 0.988 ? 1 : 3) as 0 | 1 | 2 | 3;
+      const severity = (clearChance ? 2 : r < 0.86 ? 0 : r < 0.995 ? 1 : 3) as 0 | 1 | 2 | 3;
       const inc: Incident = {
         kind: clearChance ? 'ocasiao' : 'falta', severity, offender: q, victim: own, x: own.x, y: own.y, t: m.t,
         obvious: m.rng.range(0.2, 1), inBox: m.inOwnBox(q.side, own.x, own.y), causedConcussion: false,
@@ -1042,7 +1045,10 @@ export function coachSubstitutions(m: Match, halftime = false) {
     const coach = side === 0 ? m.setup.home.coach : m.setup.away.coach;
     const threshold = halftime ? 0.9 : m.period >= 2 && m.clock > 150 ? 0.86 + 0.04 * n(coach.gestao_fisica) : 0.6;
     const forced = m.players.filter((p) => p.side === side && m.injured.has(p) && (p.status === 'pitch' || p.status === 'leaving') && !m.replaced.has(p));
-    const tired = m.onPitch(side).filter((p) => !m.injured.has(p) && p.stamina < threshold).sort((a, b) => a.stamina - b.stamina);
+    // Cansados primeiro; na segunda parte, também quem tem amarelo e arrisca a expulsão.
+    const atRisk = (p: PlayerState) => m.period >= 2 && m.clock > 240 && (p.yellow > 0 || p.blue > 0) && n(p.def.attrs.disciplina) < 0.6;
+    const tired = m.onPitch(side).filter((p) => !m.injured.has(p) && (p.stamina < threshold || atRisk(p)))
+      .sort((a, b) => (atRisk(b) ? 1 : 0) - (atRisk(a) ? 1 : 0) || a.stamina - b.stamina);
     for (const out of [...forced, ...tired]) {
       if (m.subsUsed[side] >= m.laws.subsMax || made >= maxNow) break;
       const bench = m.players.filter((q) => q.side === side && q.status === 'bench');
