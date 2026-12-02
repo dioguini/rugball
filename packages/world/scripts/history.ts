@@ -1,0 +1,52 @@
+/**
+ * Joga a história do Rugball época a época, a partir de 1990.
+ * Uso: pnpm historia [--ate 1992] [--paises PT,ES] [--semente rugball-1990]
+ * Retoma a partir da última época guardada em data/ (pode ser interrompido e continuado).
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { loadLaws, repoRoot } from '../../engine/src/node';
+import { endOfSeason, generateWorld, overall, playSeason, validateWorld, type World } from '../src/index';
+
+const arg = (k: string, d?: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const seed = arg('--semente', 'rugball-1990')!;
+const until = Number(arg('--ate', '1990'));
+const countries = arg('--paises')?.split(',');
+const dir = resolve(repoRoot, 'data', seed);
+mkdirSync(resolve(dir, 'epocas'), { recursive: true });
+const laws = loadLaws();
+const cfg = JSON.parse(readFileSync(resolve(repoRoot, 'config/jogador.json'), 'utf8'));
+
+let w: World;
+const statePath = resolve(dir, 'mundo.json');
+if (existsSync(statePath)) { w = JSON.parse(readFileSync(statePath, 'utf8')); console.log(`A retomar na época ${w.season}/${w.season + 1}`); }
+else { w = generateWorld(seed); console.log(`Mundo novo "${seed}" (1990)`); }
+if (countries) console.log(`Só os países: ${countries.join(', ')}`);
+
+while (w.season <= until) {
+  const t0 = Date.now();
+  let last = 0;
+  const res = await playSeason(w, laws, {
+    countries,
+    onDate: (date, done, total) => { if (Date.now() - last > 15000) { last = Date.now(); console.log(`  ${date}: ${done}/${total} jogos`); } },
+  });
+  const off = endOfSeason(w, res, cfg);
+  const name = (id: string) => w.clubs.find((c) => c.id === id)?.name ?? id;
+  const pname = (id: string) => w.players.find((p) => p.id === id)?.name ?? w.retired?.find((p) => p.id === id)?.name ?? id;
+  const goals = res.matches.reduce((s, m) => s + m.score[0] + m.score[1], 0);
+  console.log(`\nÉpoca ${res.season}/${res.season + 1}: ${res.matches.length} jogos em ${((Date.now() - t0) / 60000).toFixed(1)} min · ${(goals / res.matches.length).toFixed(2)} golos por jogo`);
+  for (const [country, club] of Object.entries(res.champions)) {
+    const ts = res.topScorers[country][0];
+    const ups = res.movements.filter((m) => m.country === country && m.to === 'platinum').map((m) => name(m.club));
+    const downs = res.movements.filter((m) => m.country === country && m.from === 'platinum').map((m) => name(m.club));
+    console.log(`  ${country}: campeão ${name(club)} · melhor marcador ${ts ? `${pname(ts.pid)} (${ts.goals})` : '-'} · sobem ${ups.join(', ')} · descem ${downs.join(', ')}`);
+  }
+  console.log(`  Defeso: ${off.retired.length} reformas, ${off.draft.length} escolhas no draft, ${off.academy.length} formados nas academias, ${off.signings.length} contratações, ${off.coaches.length} trocas de treinador`);
+  const best = off.draft.sort((a, b) => b.potencial - a.potencial)[0];
+  if (best) console.log(`  Melhor promessa do draft: ${best.name} (${best.country}, potencial ${best.potencial}), escolha n.º ${best.pick} de ${name(best.club)}`);
+  const errs = validateWorld(w);
+  console.log(errs.length ? `  PROBLEMAS nas regras (${errs.length}): ${errs.slice(0, 5).join('; ')}` : '  Regras conferidas: sem problemas.');
+  writeFileSync(resolve(dir, 'epocas', `${res.season}.json`), JSON.stringify({ ...res, offseason: off }));
+  writeFileSync(statePath, JSON.stringify(w));
+  void overall;
+}

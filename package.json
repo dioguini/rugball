@@ -8,7 +8,8 @@
     "sim": "tsx packages/engine/scripts/simulate.ts",
     "replay": "tsx packages/engine/scripts/replay.ts",
     "arbitros": "tsx packages/engine/scripts/referees.ts",
-    "mundo": "tsx packages/world/scripts/world.ts"
+    "mundo": "tsx packages/world/scripts/world.ts",
+    "historia": "tsx packages/world/scripts/history.ts"
   },
   "packageManager": "pnpm@10.28.0",
   "devDependencies": {

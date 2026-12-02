@@ -3,6 +3,7 @@ import { clamp } from '../../engine/src/math';
 import { COUNTRIES, type CityDef, type CountryDef, type Culture } from './data/countries';
 import { CLUB_VOCAB, COLORS, FORBIDDEN_CLUB_WORDS, SYMBOLS } from './data/clubs';
 import { FORBIDDEN_NAMES, NAMES } from './data/names';
+import { currencyFor } from './data/currencies';
 
 export type Tier = 'platinum' | 'silver' | 'bronze';
 export type ClubSize = 'grande' | 'medio' | 'pequeno';
@@ -17,6 +18,11 @@ export interface WorldPlayer extends PlayerDef {
   looks: Looks;
   salaryEUR: number;
   contractUntil: number;
+  /** Jogos de paragem que passam para a época seguinte (999 = fim de carreira). */
+  carryOut?: number;
+  /** Empréstimo de um formado de um clube da Silver ou da Platinum a um clube da Bronze. */
+  loanFrom?: string;
+  draftSeason?: number;
 }
 export interface WorldCoach extends CoachDef { nationality: string; birthDate: string; clubId: string | null; reputation: number; traits: string[]; }
 export interface ClubStaff { adjunto: number; preparadorFisico: number; diagnostico: number; recuperacao: number; }
@@ -25,7 +31,7 @@ export interface Club {
   colors: { primary: string; secondary: string; names: [string, string] }; symbol: string;
   size: ClubSize; members: number; fans: number;
   stadium: { name: string; capacity: number; covered: boolean };
-  tier: Tier; budgetEUR: number; budgetLocal: number; academy: number; staff: ClubStaff;
+  tier: Tier; budgetEUR: number; budgetLocal: number; currency: string; academy: number; staff: ClubStaff;
   presidentId: string; coachId: string; rivals: string[];
 }
 export interface Referee {
@@ -37,8 +43,10 @@ export interface Referee {
 export interface President { id: string; name: string; nationality: string; birthDate: string; personality: 'ambicioso' | 'prudente' | 'populista'; office: string; hidden: { propensao: number }; }
 export interface Federation { country: string; name: string; presidentId: string; refereeAssociation: { name: string; presidentId: string }; }
 export interface Entity { code: string; name: string; presidentId: string; }
+export interface RetiredPlayer { id: string; name: string; nationality: string; birthDate: string; pos: string; lastClub: string; season: number; reason: string; }
 export interface World {
   seed: string; season: number;
+  retired?: RetiredPlayer[];
   countries: Omit<CountryDef, 'cities'>[];
   entities: Entity[]; federations: Federation[];
   clubs: Club[]; players: WorldPlayer[]; coaches: WorldCoach[]; referees: Referee[]; presidents: President[];
@@ -187,7 +195,7 @@ export function generateWorld(seed = 'rugball-1990', season = 1990): World {
         id: `${country.code}-${shortCode(nm.core, usedShort)}`, country: country.code, name: nm.name, short: '', city: city.name, lat: city.lat, lon: city.lon,
         founded: season, colors: { primary: c1[1], secondary: c2[1], names: [c1[0], c2[0]] }, symbol: rng.pick(SYMBOLS),
         size, members: 0, fans: 0, stadium: { name: nm.stadium, capacity: 0, covered: rng.chance(0.1) },
-        tier: 'bronze', budgetEUR: 0, budgetLocal: 0, academy: 0, staff: { adjunto: 0, preparadorFisico: 0, diagnostico: 0, recuperacao: 0 },
+        tier: 'bronze', budgetEUR: 0, budgetLocal: 0, currency: '', academy: 0, staff: { adjunto: 0, preparadorFisico: 0, diagnostico: 0, recuperacao: 0 },
         presidentId: '', coachId: '', rivals: [],
       };
       club.short = club.id.split('-').pop()!;
@@ -206,7 +214,9 @@ export function generateWorld(seed = 'rugball-1990', season = 1990): World {
       const sizeMult = c.size === 'grande' ? 2.2 : c.size === 'medio' ? 1 : 0.6;
       const tierBase = c.tier === 'platinum' ? 12e6 : c.tier === 'silver' ? 4e6 : 1.2e6;
       c.budgetEUR = Math.round(tierBase * sizeMult * country.economy ** 0.9 * Math.exp(rng.normal(0, 0.25)) / 1000) * 1000;
-      c.budgetLocal = Math.round(c.budgetEUR * country.eurRate);
+      const fx = currencyFor(country.code, season);
+      c.budgetLocal = Math.round(c.budgetEUR * fx.perEUR);
+      c.currency = fx.code;
       c.members = Math.round((c.size === 'grande' ? rng.range(30e3, 120e3) : c.size === 'medio' ? rng.range(8e3, 30e3) : rng.range(1e3, 8e3)) * Math.sqrt(country.economy));
       c.fans = Math.round(c.members * rng.range(6, 14));
       c.stadium.capacity = Math.round((c.size === 'grande' ? rng.range(28e3, 60e3) : c.size === 'medio' ? rng.range(10e3, 28e3) : rng.range(2.5e3, 10e3)) / 100) * 100;

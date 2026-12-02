@@ -27,11 +27,10 @@
 
 - **Dimensão do clube**: em cada país, os 6 clubes com mais potencial (cidade maior, mais sorte) são grandes, os 16 seguintes médios e os outros 30 pequenos.
 - **Divisões da primeira época**: os 16 maiores começam na Platinum, os 16 seguintes na Silver, os restantes na Bronze.
-- **Orçamentos** em euros e na moeda local (taxa aproximada atual), em função da divisão, da dimensão e do peso económico do Rugball no país. Cerca de 55% vai para salários (o limite é 70%).
+- **Orçamentos** em euros (ECU antes de 1999) e na moeda local do ano (escudos, pesetas, marcos, cruzeiros, australes…), em função da divisão, da dimensão e do peso económico do Rugball no país. Cerca de 55% vai para salários (o limite é 70%).
 - **Estádios**: capacidade pela dimensão; 10% cobertos.
 - Todos os clubes são fundados em 1990.
 
 ## Decisões em aberto
 
-- [ ] **Presidentes fundadores**: a regra diz que só quem veio do desporto pode presidir a uma entidade, mas em 1990 ninguém vinha do Rugball. Proposta: os primeiros presidentes (1990-1994) são uma exceção, vindos de outros desportos.
-- [ ] **Taxas de câmbio**: estão fixas nos valores atuais. Na história, devem variar por época?
+Nenhuma. Os presidentes fundadores (1990-1994) são pessoas inventadas, vindas de outros desportos, como exceção à regra. Os câmbios seguem os valores históricos aproximados de cada ano, com as moedas anteriores ao euro (ver `packages/world/src/data/currencies.ts`).

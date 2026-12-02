@@ -66,6 +66,8 @@ export interface MatchSetup {
   importance: number;
   derby: boolean;
   recordTracking: boolean;
+  /** Segunda mão de uma eliminatória: golos da primeira mão [desta equipa da casa, desta equipa de fora]. */
+  aggregate?: [number, number];
 }
 
 export type BodyPart = 'pe' | 'cabeca' | 'peito' | 'coxa' | 'mao';

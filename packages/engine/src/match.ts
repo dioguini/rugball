@@ -539,7 +539,9 @@ export class Match {
     this.owner = null;
     const p = this.period;
     this.event('fim_periodo', { data: { period: p, score: [...this.score] } });
-    const tied = this.score[0] === this.score[1];
+    // Eliminatória a duas mãos: conta o agregado (golos da primeira mão do ponto de vista deste jogo).
+    const agg = this.setup.aggregate ?? [0, 0];
+    const tied = this.score[0] + agg[0] === this.score[1] + agg[1];
     if (p === 1) return this.startBreak(this.laws.halftimeS, () => this.startPeriod(2), 'intervalo');
     if (p === 2) {
       if (this.setup.knockout && tied) return this.startBreak(this.laws.etPauseS, () => { this.coinToss(3); this.startPeriod(3); }, 'pausa_prolongamento');

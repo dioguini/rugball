@@ -13,10 +13,17 @@
 | 09 | [Arquitetura técnica](09-arquitetura.md) | Stack, módulos, motor, autonomia, fases |
 | 10 | [Motor de jogo e calibração](10-motor-e-calibracao.md) | O que o motor faz, números atuais, o que falta afinar |
 | 11 | [Geração do mundo](11-geracao-do-mundo.md) | Países, cidades, clubes, plantéis, treinadores e árbitros de 1990 |
+| 12 | [Épocas e história](12-epocas-e-historia.md) | Calendário, ligas, playoff, disciplina, lesões, evolução, draft, defeso |
 
 Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
+
+### 2026-12-02 (2.ª ronda)
+
+- Presidentes fundadores (1990-1994): pessoas inventadas, vindas de outros desportos (exceção à regra).
+- Taxas de câmbio históricas, com as moedas anteriores ao euro e as mudanças de moeda no Brasil, na Argentina e no México.
+- Motor da época: calendário com dias de festa, ligas, playoff de descida, disciplina, lesões, evolução, reformas, academias, draft e defeso.
 
 ### 2026-12-02
 

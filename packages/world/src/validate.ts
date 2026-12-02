@@ -31,6 +31,7 @@ export function validateWorld(w: World): string[] {
     if (!w.coaches.some((k) => k.id === c.coachId)) errs.push(`${c.id}: sem treinador`);
   }
   for (const p of w.players) {
+    if (p.clubId.endsWith('-LIVRE')) continue;
     const age = w.season - Number(p.birthDate.slice(0, 4));
     if (age < 18) errs.push(`${p.id}: menor de 18 anos`);
     if (FORBIDDEN_NAMES.has(p.name)) errs.push(`${p.id}: nome de atleta real (${p.name})`);
