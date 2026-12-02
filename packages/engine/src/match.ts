@@ -1,6 +1,6 @@
 import { airborne, predict, stepBall, type Ball, type BallEnv } from './ball';
 import { evaluateGoal, inShootingZone, type GoalKind, type TouchKind, type TouchRec } from './laws';
-import { clamp, dist, n } from './math';
+import { clamp, dist, n, hyp, hyp3 } from './math';
 import { TUNING, type LawParams } from './params';
 import { Rng } from './rng';
 import type {
@@ -136,12 +136,23 @@ export class Match {
   xOf(side: Side, u: number) { return this.attacksPlusX[side] ? u : this.L - u; }
   distToGoal(side: Side, x: number, y?: number) {
     const dx = this.L - this.u(side, x);
-    return y === undefined ? dx : Math.hypot(dx, y - this.W / 2);
+    return y === undefined ? dx : hyp(dx, y - this.W / 2);
   }
   inOwnBox(side: Side, x: number, y: number) {
     return this.u(side, x) <= this.laws.boxD && Math.abs(y - this.W / 2) <= this.laws.boxW / 2;
   }
-  onPitch(side?: Side) { return this.players.filter((p) => p.status === 'pitch' && (side === undefined || p.side === side)); }
+  private pitchCache: { tick: number; all: PlayerState[]; by: [PlayerState[], PlayerState[]] } | null = null;
+  /** Jogadores em campo. Calculado uma vez por passo (é chamado muitas vezes); não alterar o array devolvido. */
+  onPitch(side?: Side): PlayerState[] {
+    let c = this.pitchCache;
+    if (!c || c.tick !== this.tick) {
+      const all = this.players.filter((p) => p.status === 'pitch');
+      c = this.pitchCache = { tick: this.tick, all, by: [all.filter((p) => p.side === 0), all.filter((p) => p.side === 1)] };
+    }
+    return side === undefined ? c.all : c.by[side];
+  }
+  /** Invalida a cache de jogadores em campo (quando um estado muda a meio de um passo). */
+  rosterChanged() { this.pitchCache = null; }
   ref() { return this.officials[0]; }
   periodLength() { return this.period <= 2 ? this.laws.halfS : this.laws.etHalfS; }
   benchSpot(side: Side, i: number) { return { x: side === 0 ? 30 + i * 1.2 : 64 + i * 1.2, y: -7 }; }
@@ -183,7 +194,7 @@ export class Match {
       if ((a + 1) % 3 === b) wins[1]++; else wins[0]++;
     }
     const winner: Side = wins[0] === 2 ? 0 : 1;
-    const strongWind = Math.hypot(this.env.windX, this.env.windY) > 5;
+    const strongWind = hyp(this.env.windX, this.env.windY) > 5;
     const choice = strongWind ? 'lado' : 'bola';
     let plus: boolean;
     if (choice === 'lado') {
@@ -234,7 +245,7 @@ export class Match {
         for (const p of this.players) if (p.status === 'sinbin' && p.sinbinLeft > 0) p.sinbinLeft -= dt;
         const ps = this.owner ? this.owner.side : this.history.length ? this.history[this.history.length - 1].side : null;
         if (ps !== null) this.stats[ps].possession += dt;
-        if (!this.owner) this.pred = predict(this.ball, this.env, 3, 0.1);
+        if (!this.owner) this.updatePrediction();
         AI.liveTick(this);
         break;
       case 'celebration':
@@ -258,13 +269,26 @@ export class Match {
     if (this.tracking && this.tick % 2 === 0) this.recordFrame();
   }
 
+  /**
+   * Trajetória prevista da bola (3 s). A física é determinística, por isso, se ninguém tocou na bola,
+   * a previsão anterior continua válida: avança-se um passo em vez de a recalcular.
+   */
+  updatePrediction() {
+    const b = this.ball, p0 = this.pred[0];
+    if (p0 && p0.x === b.x && p0.y === b.y && p0.z === b.z && p0.vx === b.vx && p0.vy === b.vy && p0.vz === b.vz) {
+      this.pred.shift();
+      const last = this.pred[this.pred.length - 1] ?? b;
+      this.pred.push(...predict(last, this.env, 0.1, 0.1));
+    } else this.pred = predict(b, this.env, 3, 0.1);
+  }
+
   // ───────────── movimento ─────────────
   movePlayers(dt: number) {
     const live = this.phase === 'live';
     for (const p of this.players) {
       if (p.status === 'bench' || (p.status === 'off' && p.vx === 0 && p.vy === 0)) continue;
       const dx = p.tx - p.x, dy = p.ty - p.y;
-      const d = Math.hypot(dx, dy);
+      const d = hyp(dx, dy);
       const fat = (0.8 + 0.2 * p.stamina) * (this.injured.has(p) ? 0.6 : 1);
       const vmax = p.vmax * fat * (p === this.owner ? 0.86 + 0.08 * n(p.def.attrs.drible) : 1) * (this.env.rain > 2 ? 0.97 : 1);
       const want = clamp(p.want, 0, 1) * vmax;
@@ -273,15 +297,15 @@ export class Match {
         const sp = Math.min(want, Math.sqrt(2 * p.acc * d) * 0.95);
         dvx = (dx / d) * sp - p.vx; dvy = (dy / d) * sp - p.vy;
       } else { dvx = -p.vx; dvy = -p.vy; }
-      const speed = Math.hypot(p.vx, p.vy);
+      const speed = hyp(p.vx, p.vy);
       const turnPenalty = 1 - 0.35 * (speed / (p.vmax + 0.01)) * (1 - 0.5 * n(p.def.attrs.agilidade));
       const amax = p.acc * turnPenalty * dt;
-      const dv = Math.hypot(dvx, dvy);
+      const dv = hyp(dvx, dvy);
       if (dv > amax) { dvx *= amax / dv; dvy *= amax / dv; }
       p.vx += dvx; p.vy += dvy;
       p.x += p.vx * dt; p.y += p.vy * dt;
       // Fadiga (só conta esforço; recupera parado).
-      const effort = Math.hypot(p.vx, p.vy) / p.vmax;
+      const effort = hyp(p.vx, p.vy) / p.vmax;
       const res = n(p.def.attrs.resistencia);
       const heat = this.setup.weather.covered ? 1 : 1 + Math.max(0, this.setup.weather.tempC - 26) * 0.04 * (this.setup.weather.humidity / 70);
       if (live || this.phase === 'setup') p.stamina -= dt * (0.00004 + 0.0011 * effort ** 3) * (1.55 - res) * heat;
@@ -295,8 +319,9 @@ export class Match {
       for (let j = i + 1; j < bodies.length; j++) {
         const a = bodies[i], b = bodies[j];
         const dx = b.x - a.x, dy = b.y - a.y;
-        const d = Math.hypot(dx, dy);
-        if (d > 0 && d < 0.7) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 > 0 && d2 < 0.49) {
+          const d = Math.sqrt(d2);
           const push = (0.7 - d) / 2;
           a.x -= (dx / d) * push; a.y -= (dy / d) * push;
           b.x += (dx / d) * push; b.y += (dy / d) * push;
@@ -304,7 +329,7 @@ export class Match {
       }
       const r = this.ref();
       const a = bodies[i];
-      const dx = r.x - a.x, dy = r.y - a.y, d = Math.hypot(dx, dy);
+      const dx = r.x - a.x, dy = r.y - a.y, d = hyp(dx, dy);
       if (d > 0 && d < 0.8) { r.x += (dx / d) * (0.8 - d); r.y += (dy / d) * (0.8 - d); }
     }
   }
@@ -314,7 +339,7 @@ export class Match {
     const b = this.ball;
     if (this.owner) {
       const p = this.owner;
-      const sp = Math.hypot(p.vx, p.vy);
+      const sp = hyp(p.vx, p.vy);
       const fx = sp > 0.3 ? p.vx / sp : (this.attacksPlusX[p.side] ? 1 : -1);
       const fy = sp > 0.3 ? p.vy / sp : 0;
       b.x = p.x + fx * 0.45; b.y = p.y + fy * 0.45; b.z = R; b.vx = p.vx; b.vy = p.vy; b.vz = 0;
@@ -464,7 +489,7 @@ export class Match {
     }
     for (const p of this.players) {
       if (p.status === 'sinbin' && p.sinbinLeft <= 0) {
-        p.status = 'pitch';
+        p.status = 'pitch'; this.rosterChanged();
         p.x = this.L / 2; p.y = -0.5;
         this.event('regresso_azul', { side: p.side, pid: p.def.id });
       }
@@ -664,11 +689,11 @@ export class Match {
     this.event('cartao', { side: p.side, pid: p.def.id, data: { color, reason, second: color === 'vermelho' && severity < 3 } });
     if (color === 'azul') {
       if (this.owner === p) this.owner = null;
-      p.status = 'sinbin';
+      p.status = 'sinbin'; this.rosterChanged();
       p.sinbinLeft = this.laws.blueS;
     } else if (color === 'vermelho') {
       if (this.owner === p) this.owner = null;
-      p.status = 'leaving';
+      p.status = 'leaving'; this.rosterChanged();
       const s = this.benchSpot(p.side, 10);
       p.tx = s.x; p.ty = s.y;
     }

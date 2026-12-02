@@ -1,3 +1,4 @@
+import { hyp, hyp3 } from './math';
 import { TUNING } from './params';
 
 export interface Ball { x: number; y: number; z: number; vx: number; vy: number; vz: number; }
@@ -12,7 +13,7 @@ export function airborne(b: Ball): boolean { return b.z > R + 0.005 || b.vz > 0.
 export function stepBall(b: Ball, env: BallEnv, dt: number): void {
   if (airborne(b)) {
     const rx = b.vx - env.windX, ry = b.vy - env.windY, rz = b.vz;
-    const k = TUNING.dragC * (1 + 0.04 * env.rain) * Math.hypot(rx, ry, rz);
+    const k = TUNING.dragC * (1 + 0.04 * env.rain) * hyp3(rx, ry, rz);
     b.vx -= k * rx * dt;
     b.vy -= k * ry * dt;
     b.vz -= (G + k * rz) * dt;
@@ -27,7 +28,7 @@ export function stepBall(b: Ball, env: BallEnv, dt: number): void {
     }
   } else {
     b.z = R; b.vz = 0;
-    const sp = Math.hypot(b.vx, b.vy);
+    const sp = hyp(b.vx, b.vy);
     if (sp > 0) {
       const dec = TUNING.rollDecel * (1 - 0.06 * env.rain) + TUNING.rollDrag * sp;
       const ns = Math.max(0, sp - dec * dt);
@@ -71,7 +72,7 @@ function flyTo(x0: number, y0: number, z0: number, ux: number, uy: number, D: nu
       const lx = px + (b.x - px) * f - (x0 + ux * D), ly = py + (b.y - py) * f - (y0 + uy * D);
       return { z, lateral: lx * -uy + ly * ux, t: (i + f) * sub, vz: b.vz };
     }
-    if (!airborne(b) && Math.hypot(b.vx, b.vy) < 0.5) return null;
+    if (!airborne(b) && hyp(b.vx, b.vy) < 0.5) return null;
   }
   return null;
 }
@@ -84,7 +85,7 @@ export interface KickSolution { speed: number; elev: number; az: number; t: numb
  */
 export function solveKick(x0: number, y0: number, z0: number, tx: number, ty: number, tz: number, env: BallEnv, maxSpeed: number,
   elevs: number[] = [0.2, 0.28, 0.36, 0.45, 0.55, 0.65]): KickSolution | null {
-  const D = Math.hypot(tx - x0, ty - y0);
+  const D = hyp(tx - x0, ty - y0);
   if (D < 0.5) return null;
   const ux = (tx - x0) / D, uy = (ty - y0) / D;
   let best: KickSolution | null = null;

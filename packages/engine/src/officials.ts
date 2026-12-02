@@ -1,5 +1,5 @@
 import { evaluateGoal, type GoalKind, type GoalTruth } from './laws';
-import { clamp, dist, n, pointSeg } from './math';
+import { clamp, dist, n, pointSeg, hyp, hyp3 } from './math';
 import type { Match } from './match';
 import type { Incident, OffsideSnapshot, OfficialState, PlayerState } from './state';
 import type { Side } from './types';
@@ -8,18 +8,18 @@ import type { Side } from './types';
 
 function moveOfficial(m: Match, o: OfficialState, dt: number, urgency: number) {
   const dx = o.tx - o.x, dy = o.ty - o.y;
-  const d = Math.hypot(dx, dy);
+  const d = hyp(dx, dy);
   const vmax = o.vmax * (0.8 + 0.2 * o.stamina) * clamp(urgency, 0.35, 1);
   let dvx: number, dvy: number;
   if (d > 0.1) {
     const sp = Math.min(vmax, Math.sqrt(2 * o.acc * d) * 0.9);
     dvx = (dx / d) * sp - o.vx; dvy = (dy / d) * sp - o.vy;
   } else { dvx = -o.vx; dvy = -o.vy; }
-  const dv = Math.hypot(dvx, dvy), amax = o.acc * dt;
+  const dv = hyp(dvx, dvy), amax = o.acc * dt;
   if (dv > amax) { dvx *= amax / dv; dvy *= amax / dv; }
   o.vx += dvx; o.vy += dvy;
   o.x += o.vx * dt; o.y += o.vy * dt;
-  const effort = Math.hypot(o.vx, o.vy) / o.vmax;
+  const effort = hyp(o.vx, o.vy) / o.vmax;
   if (m.phase === 'live') o.stamina = clamp(o.stamina - dt * (0.00003 + 0.0008 * effort ** 3), 0.4, 1);
   if (effort < 0.3) o.stamina = clamp(o.stamina + dt * 0.0003, 0.4, 1);
 }
@@ -76,7 +76,7 @@ export function updateOfficials(m: Match, dt: number) {
 export function ballHitsReferee(m: Match) {
   const r = m.ref(), b = m.ball;
   if (m.t < m.refHitUntil || b.z > 1.85) return;
-  const sp = Math.hypot(b.vx, b.vy);
+  const sp = hyp(b.vx, b.vy);
   if (sp < 2 || dist(r.x, r.y, b.x, b.y) > 0.3) return;
   m.refHitUntil = m.t + 0.5;
   // Na maioria das vezes o árbitro desvia-se da bola a tempo.
@@ -232,7 +232,7 @@ export function judgeGoal(m: Match, g: {
       finalValid = rng.chance(0.95) ? g.truthValid : initialValid;
       reviewS = finalValid !== initialValid ? rng.range(20, 60) : 0;
     }
-  } else if (rng.chance(0.006 * (1.4 - n(va.analise)))) {
+  } else if (rng.chance(0.0012 * (1.4 - n(va.analise)))) {
     dec.varReviewed = true;
     finalValid = !initialValid;
     reviewS = rng.range(30, 70);
@@ -264,7 +264,7 @@ export function judgeIncident(m: Match, inc: Incident, victimKeepsBall: boolean)
   let called: boolean;
   if (isFoul) {
     // Na grande área e nas entradas violentas o árbitro está mais atento.
-    const p = clamp((0.45 + 0.45 * n(ra.leitura)) * (0.5 + 0.5 * vis) + 0.35 * inc.obvious + 0.05 * homeBias * pressure +
+    const p = clamp((0.38 + 0.45 * n(ra.leitura)) * (0.5 + 0.5 * vis) + 0.33 * inc.obvious + 0.05 * homeBias * pressure +
       (inc.inBox ? 0.08 : 0) + (inc.severity === 3 ? 0.2 : 0), 0.05, 0.985);
     called = rng.chance(1 - (1 - p) * (1 - arVis * 0.5));
   } else {
@@ -276,8 +276,15 @@ export function judgeIncident(m: Match, inc: Incident, victimKeepsBall: boolean)
   if (called) {
     const base = isFoul ? inc.severity : (rng.chance(0.08 + 0.12 * O.referee.estilo) ? 1 : 0);
     severity = base;
-    const ok = 0.72 + 0.25 * n(ra.criterio);
-    if (!rng.chance(ok)) severity = clamp(base + (rng.chance(0.4 + 0.4 * O.referee.estilo) ? 1 : -1), 0, 3);
+    const ok = 0.6 + 0.25 * n(ra.criterio);
+    if (!rng.chance(ok)) {
+      let up = rng.chance(0.4 + 0.4 * O.referee.estilo);
+      // Transformar um azul em vermelho é um erro grave e raro; o mais comum é errar entre amarelo e azul.
+      if (up && base === 2 && !rng.chance(0.25)) up = false;
+      severity = clamp(base + (up ? 1 : -1), 0, 3);
+    }
+    // Um segundo amarelo num lance duvidoso: o árbitro tende a dar o benefício da dúvida.
+    if (severity === 1 && inc.offender.yellow > 0 && rng.chance(0.6 * (1 - inc.obvious))) severity = 0;
   }
   const truthStr = isFoul ? 'falta' : 'limpo';
   const callStr = called ? 'falta' : 'limpo';
@@ -294,7 +301,7 @@ export function judgeIncident(m: Match, inc: Incident, victimKeepsBall: boolean)
   const va = O.var.attrs;
   let reviewS = 0;
   if (decisivePen && called !== isFoul) {
-    if (rng.chance(clamp(0.5 + 0.6 * inc.obvious, 0, 0.97) * (0.75 + 0.25 * n(va.analise)))) {
+    if (rng.chance(clamp(0.55 + 0.5 * inc.obvious, 0, 0.97) * (0.75 + 0.25 * n(va.analise)))) {
       decFoul.varReviewed = true;
       called = isFoul;
       reviewS = rng.range(25, 70);
@@ -304,7 +311,7 @@ export function judgeIncident(m: Match, inc: Incident, victimKeepsBall: boolean)
     }
   }
   if (decCard && (truthSev === 3) !== (called && severity === 3)) {
-    if (rng.chance(clamp(0.5 + 0.6 * inc.obvious, 0, 0.97) * (0.75 + 0.25 * n(va.analise)))) {
+    if (rng.chance(clamp(0.55 + 0.5 * inc.obvious, 0, 0.97) * (0.75 + 0.25 * n(va.analise)))) {
       decCard.varReviewed = true;
       if (truthSev === 3) { called = true; severity = 3; } else if (severity === 3) severity = truthSev;
       reviewS = Math.max(reviewS, rng.range(30, 60));

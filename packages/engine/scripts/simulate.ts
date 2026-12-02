@@ -1,6 +1,7 @@
 /** Simula N jogos entre equipas geradas e mostra as estatísticas de calibração. */
-import { generateOfficials, generateTeam, randomWeather, Rng, simulateMatch, STYLES, type StyleName } from '../src/index';
+import { generateOfficials, generateTeam, randomWeather, Rng, STYLES, type StyleName } from '../src/index';
 import { loadLaws } from '../src/node';
+import { simulateMany } from './pool';
 
 const N = Number(process.argv[2] ?? 200);
 const seed = process.argv[3] ?? 'calibracao';
@@ -20,14 +21,18 @@ const acc = {
 const goalDist: number[] = [];
 const scoreHist = new Map<number, number>();
 const t0 = Date.now();
-for (let i = 0; i < N; i++) {
+const setups = Array.from({ length: N }, (_, i) => {
   const sa = rng.pick(styles), sb = rng.pick(styles);
   const home = generateTeam(rng, { id: 'H', name: 'Casa', short: 'CAS', style: sa, colors: { primary: '#c0392b', secondary: '#fff' } });
   const away = generateTeam(rng, { id: 'A', name: 'Fora', short: 'FOR', style: sb, colors: { primary: '#2c3e50', secondary: '#fff' } });
-  const r = simulateMatch({
+  return {
     seed: `${seed}-${i}`, home, away, officials: generateOfficials(rng), weather: randomWeather(rng),
     knockout: false, importance: rng.range(0, 1), derby: rng.chance(0.1), recordTracking: false,
-  }, laws);
+  };
+});
+const threads = Number(process.env.THREADS ?? 0) || undefined;
+const results = await simulateMany(setups, laws, threads);
+for (const r of results) {
   const g = r.score[0] + r.score[1];
   acc.goals += g;
   scoreHist.set(g, (scoreHist.get(g) ?? 0) + 1);
@@ -74,7 +79,7 @@ for (let i = 0; i < N; i++) {
 }
 const pg = (v: number) => (v / N).toFixed(2);
 const pct = (a: number, b: number) => (b ? ((100 * a) / b).toFixed(0) + '%' : '-');
-console.log(`\n${N} jogos em ${((Date.now() - t0) / 1000).toFixed(1)} s\n`);
+console.log(`\n${N} jogos em ${((Date.now() - t0) / 1000).toFixed(1)} s (${threads ?? 'todos os'} núcleos)\n`);
 console.log(`Golos por jogo           ${pg(acc.goals)}   (baliza baixa ${pct(acc.low, acc.goals)}, alta ${pct(acc.high, acc.goals)})`);
 console.log(`Empates                  ${pct(acc.draws, N)}`);
 console.log(`Distribuição de golos    ${[...scoreHist.entries()].sort((a, b) => a[0] - b[0]).map(([k, v]) => `${k}:${v}`).join('  ')}`);

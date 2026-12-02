@@ -1,5 +1,5 @@
 import { airborne, kickVelocity, requiredShotSpeed, solveKick, stepBall, type Ball, type BallEnv } from './ball';
-import { clamp, dist, lerp, n, phi, pointSeg, pWithin, sigmoid } from './math';
+import { clamp, dist, lerp, n, phi, pointSeg, pWithin, sigmoid, hyp, hyp3 } from './math';
 import type { Match } from './match';
 import * as OFF from './officials';
 import { TUNING } from './params';
@@ -129,7 +129,7 @@ function boxDefence(m: Match, side: Side, targets: Map<PlayerState, { x: number;
       if (dd < bd) { bd = dd; best = d; }
     }
     if (!best) break;
-    const dx = gx - o.x, dy = goalY(m) - o.y, d = Math.hypot(dx, dy) || 1;
+    const dx = gx - o.x, dy = goalY(m) - o.y, d = hyp(dx, dy) || 1;
     targets.set(best, { x: o.x + (dx / d) * 1.0, y: o.y + (dy / d) * 1.0 });
   }
 }
@@ -167,7 +167,7 @@ export function liveTick(m: Match) {
     for (const q of cands.slice(0, nPress)) {
       press.add(q);
       const gx = m.ownGoalX(def);
-      const dx = gx - own.x, dy = goalY(m) - own.y, d = Math.hypot(dx, dy) || 1;
+      const dx = gx - own.x, dy = goalY(m) - own.y, d = hyp(dx, dy) || 1;
       targets.set(q, { x: own.x + own.vx * 0.35 + (dx / d) * 0.7, y: own.y + own.vy * 0.35 + (dy / d) * 0.7 });
       wants.set(q, 1);
     }
@@ -198,7 +198,7 @@ export function liveTick(m: Match) {
         .sort((a, b) => dist(a.x, a.y, k.x, k.y) - dist(b.x, b.y, k.x, k.y))[0];
       if (!mk) continue;
       const gx = m.ownGoalX(side);
-      const dx = gx - k.x, dy = goalY(m) - k.y, d = Math.hypot(dx, dy) || 1;
+      const dx = gx - k.x, dy = goalY(m) - k.y, d = hyp(dx, dy) || 1;
       targets.set(mk, { x: k.x + (dx / d) * 1.6, y: k.y + (dy / d) * 1.6 });
     }
   }
@@ -211,7 +211,7 @@ export function liveTick(m: Match) {
         .sort((a, b) => dist(a.x, a.y, l.x, l.y) - dist(b.x, b.y, l.x, l.y))[0];
       if (e) {
         const gx = m.ownGoalX(side);
-        const dx = gx - e.x, dy = goalY(m) - e.y, d = Math.hypot(dx, dy) || 1;
+        const dx = gx - e.x, dy = goalY(m) - e.y, d = hyp(dx, dy) || 1;
         targets.set(l, { x: e.x + (dx / d) * 1.8, y: e.y + (dy / d) * 1.8 });
       }
     }
@@ -343,9 +343,9 @@ function dribbleOption(m: Match, p: PlayerState, pr: ReturnType<typeof pressureO
   const side = p.side;
   const gx = m.oppGoalX(side);
   let dx = gx - p.x, dy = goalY(m) - p.y;
-  const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
+  const d = hyp(dx, dy) || 1; dx /= d; dy /= d;
   if (pr.nearest && pr.d < 5) {
-    const ax = p.x - pr.nearest.x, ay = p.y - pr.nearest.y, ad = Math.hypot(ax, ay) || 1;
+    const ax = p.x - pr.nearest.x, ay = p.y - pr.nearest.y, ad = hyp(ax, ay) || 1;
     dx = dx * 0.7 + (ax / ad) * 0.3; dy = dy * 0.7 + (ay / ad) * 0.3;
   }
   const tx = clamp(p.x + dx * 7, 1, m.L - 1), ty = clamp(p.y + dy * 7, 1.5, m.W - 1.5);
@@ -418,7 +418,7 @@ export function doShot(m: Match, p: PlayerState, pressure: number, setPiece: Res
 
 export function doCross(m: Match, p: PlayerState, q: PlayerState, pressure: number, setPiece: RestartType | null) {
   const gx = m.oppGoalX(p.side);
-  const dx = gx - q.x, dy = goalY(m) - q.y, dd = Math.hypot(dx, dy) || 1;
+  const dx = gx - q.x, dy = goalY(m) - q.y, dd = hyp(dx, dy) || 1;
   let tx = q.x + q.vx * 0.8 + (dx / dd) * 1.2, ty = q.y + q.vy * 0.8 + (dy / dd) * 1.2;
   const Dc = dist(m.ball.x, m.ball.y, tx, ty);
   const err = TUNING.crossErr * (1.5 - n(p.def.attrs.cruzamento)) * (1 + 0.8 * pressure) * Math.max(0.6, Dc / 25);
@@ -461,7 +461,7 @@ function act(m: Match, p: PlayerState, part: BodyPart, contested: boolean) {
     const gx = m.oppGoalX(side);
     const dg = dist(b.x, b.y, gx, goalY(m));
     const a = p.def.attrs;
-    const incoming = Math.hypot(b.vx, b.vy, b.vz);
+    const incoming = hyp3(b.vx, b.vy, b.vz);
     if (m.distToGoal(side, b.x) < 17 && Math.abs(b.y - goalY(m)) < 12 && dg < 18) {
       // Aponta para o lado mais longe do guardião que guarda a linha (se houver).
       const guard = m.onPitch((1 - side) as Side).find((o) => m.u(o.side, o.x) < 2.5 && Math.abs(o.y - goalY(m)) < 4);
@@ -546,7 +546,7 @@ export function touchCheck(m: Match): boolean {
 function attempt(m: Match, p: PlayerState, d: number, part: BodyPart): boolean {
   const b = m.ball;
   const a = p.def.attrs;
-  const rel = Math.hypot(b.vx - p.vx, b.vy - p.vy, b.vz);
+  const rel = hyp3(b.vx - p.vx, b.vy - p.vy, b.vz);
   const rain = 1 - 0.02 * Math.min(m.env.rain, 5);
   let pc: number;
   if (part === 'pe') pc = clamp(0.95 - 0.028 * Math.max(0, rel - 7) + 0.1 * (n(a.controlo) - 0.5) - 0.15 * Math.max(0, d - 0.6), 0.08, 0.97);
@@ -555,7 +555,7 @@ function attempt(m: Match, p: PlayerState, d: number, part: BodyPart): boolean {
   if (m.rng.chance(pc * rain)) {
     if (p === goalGuard(m, p.side) && d > 0.8) {
       // Corte em esforço: a bola sai desviada, sem controlo.
-      const sp = Math.hypot(b.vx, b.vy);
+      const sp = hyp(b.vx, b.vy);
       const up = m.attacksPlusX[p.side] ? 0 : Math.PI;
       const ang = up + m.rng.normal(0, 0.9);
       b.vx = Math.cos(ang) * sp * 0.5; b.vy = Math.sin(ang) * sp * 0.5; b.vz = Math.abs(b.vz) * 0.5 + 1;
@@ -573,7 +573,7 @@ function attempt(m: Match, p: PlayerState, d: number, part: BodyPart): boolean {
     if (m.rng.chance(TUNING.handballRate * (1.4 - n(a.disciplina)) * (shotToGoal ? 5 : 1))) return handball(m, p, shotToGoal);
   }
   if (d < 0.5 && m.rng.chance(0.55)) {
-    const sp = Math.hypot(b.vx, b.vy);
+    const sp = hyp(b.vx, b.vy);
     const ang = Math.atan2(b.vy, b.vx) + m.rng.normal(0, 0.9);
     b.vx = Math.cos(ang) * sp * 0.45; b.vy = Math.sin(ang) * sp * 0.45; b.vz = Math.abs(b.vz) * 0.4;
     m.registerTouch(p, part, 'deflect', false);
@@ -585,7 +585,7 @@ function attempt(m: Match, p: PlayerState, d: number, part: BodyPart): boolean {
 
 function handball(m: Match, p: PlayerState, denyingGoal: boolean): boolean {
   const b = m.ball;
-  const sp = Math.hypot(b.vx, b.vy);
+  const sp = hyp(b.vx, b.vy);
   const ang = Math.atan2(b.vy, b.vx) + Math.PI + m.rng.normal(0, 0.8);
   b.vx = Math.cos(ang) * sp * 0.3; b.vy = Math.sin(ang) * sp * 0.3; b.vz = 0.5;
   m.registerTouch(p, 'mao', 'deflect', true);
@@ -634,7 +634,7 @@ function aerialDuel(m: Match, ps: PlayerState[]): boolean {
 
 function concussion(m: Match, victim: PlayerState, foulBy: PlayerState | null) {
   m.event('concussao', { side: victim.side, pid: victim.def.id, pid2: foulBy?.def.id });
-  victim.status = 'leaving';
+  victim.status = 'leaving'; m.rosterChanged();
   if (m.owner === victim) m.owner = null;
   m.injured.add(victim);
   const s = m.benchSpot(victim.side, 10); victim.tx = s.x; victim.ty = s.y;
@@ -685,7 +685,7 @@ export function contests(m: Match, dt: number) {
     const aggr = (0.5 + 0.3 * attitude(m, q.side) + 0.3 * (1 - n(qa.disciplina))) * caution;
     const dg = m.distToGoal(own.side, own.x, own.y);
     const goalSide = m.onPitch(q.side).filter((o) => o !== q && m.u(q.side, o.x) < m.u(q.side, own.x)).length;
-    const promising = dg < 55 && goalSide <= 2 && Math.hypot(own.vx, own.vy) > 4;
+    const promising = dg < 55 && goalSide <= 2 && hyp(own.vx, own.vy) > 4;
     const clearChance = dg < 42 && goalSide === 0;
     // Falta tática: agarrar para travar um ataque prometedor.
     if (promising && m.rng.chance(TUNING.tacticalFoulRate * (1.25 - n(qa.disciplina)) * dt * 2 * (booked ? 0.3 : 1))) {
@@ -770,7 +770,7 @@ export function penaltyY(m: Match, side: Side): number {
 }
 
 function pushOut(t: { x: number; y: number }, cx: number, cy: number, r: number) {
-  const dx = t.x - cx, dy = t.y - cy, d = Math.hypot(dx, dy);
+  const dx = t.x - cx, dy = t.y - cy, d = hyp(dx, dy);
   if (d >= r) return t;
   if (d < 0.01) return { x: cx + r, y: cy };
   return { x: cx + (dx / d) * r, y: cy + (dy / d) * r };
@@ -1054,12 +1054,12 @@ export function coachSubstitutions(m: Match, halftime = false) {
       const bench = m.players.filter((q) => q.side === side && q.status === 'bench');
       const incoming = SUB_FOR[out.pos].map((pos) => bench.find((q) => q.def.pos === pos)).find(Boolean);
       if (!incoming) continue;
-      incoming.status = 'pitch'; incoming.slot = out.slot; incoming.pos = out.pos;
+      incoming.status = 'pitch'; m.rosterChanged(); incoming.slot = out.slot; incoming.pos = out.pos;
       incoming.x = m.L / 2; incoming.y = -0.5;
       m.replaced.add(out);
       out.slot = -1;
       if (out.status === 'pitch') {
-        out.status = 'leaving';
+        out.status = 'leaving'; m.rosterChanged();
         if (m.owner === out) m.owner = null;
       }
       const s = m.benchSpot(side, 10); out.tx = s.x; out.ty = s.y;
@@ -1074,7 +1074,7 @@ export function coachSubstitutions(m: Match, halftime = false) {
 
 export function penaltyShootout(m: Match) {
   const score: [number, number] = [0, 0];
-  const order = ([0, 1] as Side[]).map((side) => m.onPitch(side).sort((a, b) =>
+  const order = ([0, 1] as Side[]).map((side) => [...m.onPitch(side)].sort((a, b) =>
     (n(b.def.attrs.precisao_de_pontape) * 0.6 + n(b.def.attrs.compostura) * 0.4) - (n(a.def.attrs.precisao_de_pontape) * 0.6 + n(a.def.attrs.compostura) * 0.4)));
   const first: Side = m.rng.chance(0.5) ? 0 : 1;
   const kick = (side: Side, i: number) => {

@@ -6,7 +6,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "sim": "tsx packages/engine/scripts/simulate.ts",
-    "replay": "tsx packages/engine/scripts/replay.ts"
+    "replay": "tsx packages/engine/scripts/replay.ts",
+    "arbitros": "tsx packages/engine/scripts/referees.ts"
   },
   "packageManager": "pnpm@10.28.0",
   "devDependencies": {

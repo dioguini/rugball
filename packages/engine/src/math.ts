@@ -1,7 +1,10 @@
 export const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));
-export const dist = (ax: number, ay: number, bx: number, by: number) => Math.hypot(ax - bx, ay - by);
+/** Math.hypot é lento no V8; estas versões são equivalentes para os nossos valores. */
+export const hyp = (x: number, y: number) => Math.sqrt(x * x + y * y);
+export const hyp3 = (x: number, y: number, z: number) => Math.sqrt(x * x + y * y + z * z);
+export const dist = (ax: number, ay: number, bx: number, by: number) => { const dx = ax - bx, dy = ay - by; return Math.sqrt(dx * dx + dy * dy); };
 /** Atributo 0..99 normalizado para 0..1. */
 export const n = (v: number) => clamp(v, 0, 99) / 99;
 
@@ -21,5 +24,5 @@ export function pointSeg(px: number, py: number, ax: number, ay: number, bx: num
   const dx = bx - ax, dy = by - ay;
   const len2 = dx * dx + dy * dy;
   const t = len2 === 0 ? 0 : clamp(((px - ax) * dx + (py - ay) * dy) / len2, 0, 1);
-  return { d: Math.hypot(px - (ax + t * dx), py - (ay + t * dy)), t };
+  return { d: hyp(px - (ax + t * dx), py - (ay + t * dy)), t };
 }

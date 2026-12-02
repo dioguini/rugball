@@ -13,28 +13,33 @@
 7. **Táticas**: os seis estilos com as suas formações, modos defender, procurar o golo e gerir, marcação ao pontapeador adversário, guardião a guardar a linha de golo, substituições por cansaço e lesão.
 8. **Determinismo**: a mesma semente dá sempre o mesmo jogo.
 
-## Calibração atual (100 jogos, 2 × 15 minutos, linha de terço a 40 m, barra a 2,20 m)
+## Velocidade
+
+- Cerca de 0,58 s por jogo num núcleo (era 1,35 s): a trajetória prevista da bola só é recalculada quando alguém lhe toca, as distâncias usam uma raiz quadrada simples em vez de `Math.hypot`, e a lista de jogadores em campo é calculada uma vez por passo.
+- Os jogos correm em paralelo, um por núcleo (`scripts/pool.ts`). Com 4 núcleos, 1000 jogos levam cerca de 2 minutos.
+- A história desde 1990 (cerca de 580 mil jogos) dá cerca de 93 horas-núcleo: menos de 6 horas numa máquina de 16 núcleos. É feita uma vez só.
+- As otimizações não mudam os jogos: com a mesma semente, o resultado é igual ao de antes (exceto pela troca de `Math.hypot`, que altera as últimas casas decimais e, por isso, os jogos concretos, mas não as estatísticas).
+
+## Calibração atual (1000 jogos, 2 × 15 minutos, linha de terço a 40 m, barra a 2,20 m)
 
 | Medida | Valor |
 |---|---|
-| Golos por jogo | 5,5 a 5,7 (cerca de 2 golos de cabeça na baliza baixa por cada golo de pé na alta); cerca de 1 golo a cada 6 minutos de tempo útil |
-| Evolução | 9,6 (2 × 15 min) → 7,5 (defesas melhores) → 5,45 (linha a 40 m e barra a 2,20 m) |
-| Remates de pé à baliza alta | 8 por jogo, 19% de conversão, golo médio a 43 m |
-| Cruzamentos | 43 por jogo |
-| Penáltis (agora a 40 m) | 0,5 por jogo, 51% convertidos |
-| Faltas | 22 por jogo |
-| Cartões | 3,1 amarelos, 0,7 azuis, cerca de 0,2 vermelhos por jogo (eram 1,2: ver abaixo) |
-| Festejos | do golo ao pontapé de saída: mediana 43 s; 2% dos golos com amarelo pelo limite de 1 minuto |
-| Erro decisivo do árbitro | 1 em cada 5 jogos antes do VAR (alvo 4); 1 em cada 25 depois (alvo 20) |
-| Duração real | cerca de 41 minutos (31 de tempo útil), mais o intervalo |
+| Golos por jogo | 5,2 (67% de cabeça na baliza baixa, 33% de pé na alta); cerca de 1 golo a cada 6 minutos de tempo útil; 20% de empates |
+| Evolução | 9,6 (2 × 15 min) → 7,5 (defesas melhores) → 5,2 (linha a 40 m e barra a 2,20 m) |
+| Remates de pé à baliza alta | 8,3 por jogo, 18% de conversão, golo médio a 43 m |
+| Cruzamentos | 38 por jogo |
+| Penáltis (a 40 m) | 0,46 por jogo, 53% convertidos |
+| Faltas | 19,5 por jogo |
+| Cartões | 3,8 amarelos, 0,7 azuis, 0,26 vermelhos por jogo |
+| Festejos | do golo ao pontapé de saída: mediana 42 s; 2% dos golos com amarelo pelo limite de 1 minuto |
+| Erro decisivo do árbitro | 1 em cada 4,5 a 6,7 jogos antes do VAR (alvo 4); 1 em cada 19 a 23 depois (alvo 20) |
+| Duração real | cerca de 41 minutos (32 de tempo útil), mais o intervalo |
 
-Para repetir: `pnpm sim 100`. Para comparar outro limite de festejo: `FESTEJO=180 pnpm sim 100`. Para gravar um jogo para o visualizador: `pnpm replay <semente>`.
+Comandos: `pnpm sim 1000` (calibração), `pnpm arbitros 1000` (erros dos árbitros por categoria), `FESTEJO=180 pnpm sim 1000` (outro limite de festejo), `pnpm replay <semente>` (gravar um jogo para o visualizador). `THREADS=2` limita os núcleos usados.
 
 ## Por afinar
 
-- [ ] **Erro decisivo depois do VAR**: oscila entre 1 em cada 11 e 1 em cada 25 jogos conforme a amostra; o alvo é 1 em cada 20.
 - [ ] **Passes**: cerca de 60% dos passes rasteiros chegam ao colega (no futebol, cerca de 80%).
-- [ ] **Velocidade**: cerca de 1 segundo por jogo. A história desde 1990 (cerca de 500 mil jogos) precisa de um modo rápido.
 
 ## Porque havia tantos vermelhos
 
@@ -47,7 +52,7 @@ Em 100 jogos, havia 1,2 vermelhos por jogo:
 | Segundo amarelo num lance limpo (erro do árbitro) | 0,15 |
 | Outros (festejos, faltas táticas) | 0,04 |
 
-Três razões: os jogadores com amarelo continuavam a defender como se não tivessem nenhum; havia faltas a mais e uma parte grande delas era para amarelo; e as entradas violentas eram demasiado frequentes. Agora quem tem cartão defende com muito mais cuidado, os treinadores substituem na segunda parte os amarelados com pouca disciplina, as faltas para amarelo e vermelho são mais raras, e o árbitro mostra menos amarelos em lances limpos. Resultado: cerca de 0,2 vermelhos por jogo (0,15 a 0,23 conforme a amostra), dois terços por segundo amarelo e um terço diretos.
+Três razões: os jogadores com amarelo continuavam a defender como se não tivessem nenhum; havia faltas a mais e uma parte grande delas era para amarelo; e as entradas violentas eram demasiado frequentes. Agora quem tem cartão defende com muito mais cuidado, os treinadores substituem na segunda parte os amarelados com pouca disciplina, as faltas para amarelo e vermelho são mais raras, e o árbitro mostra menos amarelos em lances limpos. Por fim, o árbitro dá o benefício da dúvida antes de um segundo amarelo num lance duvidoso, e raramente transforma um azul em vermelho. Resultado: cerca de 0,25 vermelhos por jogo em 1000 jogos.
 
 ## Decisões em aberto
 
