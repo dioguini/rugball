@@ -20,7 +20,7 @@ export const revenuePotential = (c: Club, year: number) => TIER_BASE[c.tier] * S
  * Receita esperada: base para orçamentos e para o limite salarial. Metade vem do modelo do escalão (calibrado com as
  * contas simuladas) e metade do que o clube faturou na última época no mesmo escalão, sem vendas de jogadores.
  */
-const REV_CALIB: Record<Tier, number> = { platinum: 1.0, silver: 1.25, bronze: 1.05 };
+const REV_CALIB: Record<Tier, number> = { platinum: 0.95, silver: 1.0, bronze: 1.3 };
 export const expectedRevenue = (c: Club, year: number) => {
   const model = revenuePotential(c, year) * REV_CALIB[c.tier];
   const last = c.lastRevenue;
