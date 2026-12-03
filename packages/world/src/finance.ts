@@ -120,7 +120,8 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
         const pensions = (c.pensions ?? []).filter((x) => x.until >= year).reduce((s, x) => s + x.amountEUR, 0);
         const expenses = {
           wages, staff: wages * 0.18, transfers: L.transfersOut,
-          academyMedical: (c.academy + c.staff.diagnostico + c.staff.recuperacao) * 6e3 * economy(country) ** 0.9 * priceIndex(year),
+          // Academia e departamento médico: cerca de 7% a 10% das receitas esperadas, conforme o investimento do clube.
+          academyMedical: ((c.academy + c.staff.diagnostico + c.staff.recuperacao) / 150) * 0.075 * expectedRevenue(c, year),
           stadium: c.stadium.capacity * 5 * priceIndex(year), pensions, fines: L.fines,
         };
         const totalRevenue = sum(revenue), totalExpenses = sum(expenses);
