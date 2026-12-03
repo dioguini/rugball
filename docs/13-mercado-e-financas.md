@@ -38,13 +38,14 @@
 3. **Falência**: dívida acima de uma época de receitas dá descida administrativa à Bronze; os lugares vagos são ocupados por quem ficou logo atrás dos lugares de subida.
 4. **Cláusulas nos contratos**: quem desce de divisão passa a ganhar 40% menos; quem sobe, 15% mais.
 5. **Orçamento**: a receita esperada de cada clube é metade do modelo do escalão e metade do que faturou na última época (sem vendas de jogadores), se estava no mesmo escalão. Assim, um clube do fundo da tabela, que ganha menos em bilhetes e patrocínios, não gasta como se fosse um clube do topo.
-6. **Ajuste salarial no defeso**: um clube acima do limite rescinde com até 3 jogadores (os mais caros para a qualidade que têm) e, se não chegar, negoceia uma redução salarial com todo o plantel.
+6. **Margem de segurança**: as receitas variam cerca de 15% de uma época para a outra (posição na tabela, bilhetes, patrocínios). Por isso os clubes planeiam os salários para cerca de 60% da receita esperada, e não para os 70% do limite.
+7. **Ajuste salarial no defeso**: um clube acima do limite rescinde com até 3 jogadores (os mais caros para a qualidade que têm) e, se não chegar, negoceia uma redução salarial com todo o plantel.
 
 ## Jogadores: valor e salário
 
 - **Valor de mercado**: cresce exponencialmente com a qualidade; sobe com o potencial dos jovens; desce depois dos 29 anos; pontapeadores e cabeceadores valem mais; é maior nos países com mais peso económico.
 - **Salário pedido**: paga a qualidade atual (não o potencial), ajustado à dimensão do clube, com um mínimo por divisão.
-- **Salário oferecido**: o clube oferece a fatia que lhe cabe numa massa salarial de 60% da receita esperada, repartida pela qualidade do plantel. O jogador aceita renovar a partir de 65% do que pede, e mudar de clube a partir de 80%.
+- **Salário oferecido**: o clube oferece a fatia que lhe cabe numa massa salarial de 56% da receita esperada, repartida pela qualidade do plantel. O jogador aceita renovar a partir de 65% do que pede, e mudar de clube a partir de 80%.
 - **Contratos de formação**: quem entra pelo draft ou pela academia ganha o mínimo da divisão.
 
 ## Mercado

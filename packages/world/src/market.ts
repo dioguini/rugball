@@ -37,7 +37,7 @@ export function renewContracts(w: World, year: number, rng: Rng, countries: Set<
     const offer = Math.max(rookieWage(c, year + 1), wageOffer(c, p, year + 1, squads.get(c.id) ?? []));
     const newWage = Math.min(asks, offer);
     const accepts = offer >= asks * 0.65;
-    const fits = wageBill.get(c.id)! - p.salaryEUR + newWage <= 0.66 * expectedRevenue(c, year + 1);
+    const fits = wageBill.get(c.id)! - p.salaryEUR + newWage <= 0.61 * expectedRevenue(c, year + 1);
     if (wanted && accepts && fits && rng.chance(0.9)) {
       wageBill.set(c.id, wageBill.get(c.id)! - p.salaryEUR + newWage);
       p.salaryEUR = newWage;
@@ -97,7 +97,7 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
       const spot = weakestSpot(w, c, squad);
       if (!spot || (window === 'inverno' && TIER_TARGET[c.tier] - spot.ov < 6)) break;
       const wages = squad.reduce((s, p) => s + p.salaryEUR, 0);
-      const wageRoom = 0.66 * R - wages;
+      const wageRoom = 0.61 * R - wages;
       const foreign = squad.filter((p) => p.nationality !== c.country).length;
       let best: { p: WorldPlayer; fee: number; wage: number; score: number } | null = null;
       for (const p of w.players) {
@@ -119,7 +119,7 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
         if (seller) {
           const rel = TIER_RANK[seller.tier] - TIER_RANK[c.tier];
           const sellerWages = (byClub.get(seller.id) ?? []).reduce((s2, q) => s2 + q.salaryEUR, 0);
-          const mustSell = sellerWages > 0.68 * expectedRevenue(seller, effYear);
+          const mustSell = sellerWages > 0.64 * expectedRevenue(seller, effYear);
           fee = marketValue(p, effYear) * (rel < 0 ? 1.6 : rel === 0 ? 1.3 : 1.0) * (mustSell ? 0.75 : 1);
           // Um titular custa mais.
           const sellerSquad = byClub.get(seller.id) ?? [];

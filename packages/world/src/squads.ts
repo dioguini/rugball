@@ -76,7 +76,7 @@ export class Squads {
     while ((pos = this.needPos(clubId))) {
       const minOv = 40 + TIER_LEVEL[tier];
       const squad = this.of(clubId);
-      const room = 0.62 * expectedRevenue(club, this.next) - squad.reduce((s, p) => s + p.salaryEUR, 0);
+      const room = 0.58 * expectedRevenue(club, this.next) - squad.reduce((s, p) => s + p.salaryEUR, 0);
       // Salário máximo por vaga: o que falta até ao limite, dividido pelas vagas (nunca abaixo de um mínimo simbólico).
       const allowance = Math.max(room / Math.max(1, 25 - squad.length), 5000);
       // Os livres do país podem ser estrangeiros: no máximo 7 estrangeiros (30% de 25).

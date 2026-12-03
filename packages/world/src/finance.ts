@@ -55,7 +55,7 @@ const TOP5 = [0.36, 0.24, 0.17, 0.13, 0.1];
 export function wageOffer(c: Club, p: WorldPlayer, year: number, squad: WorldPlayer[]): number {
   const weight = (q: WorldPlayer) => Math.exp((overall(q) - 60) / 9);
   const total = squad.reduce((s, q) => s + weight(q), 0) + (squad.includes(p) ? 0 : weight(p));
-  return Math.round((0.6 * expectedRevenue(c, year) * weight(p)) / Math.max(1e-9, total) / 100) * 100;
+  return Math.round((0.56 * expectedRevenue(c, year) * weight(p)) / Math.max(1e-9, total) / 100) * 100;
 }
 
 /** Salário anual que um jogador pede a um clube, em euros. */

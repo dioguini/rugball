@@ -189,7 +189,7 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
   // (primeiro os suplentes) e substitui-os por jogadores livres mais baratos.
   const sqm = new Squads(w, rng, season, 'r');
   for (const c of w.clubs.filter((x) => played.has(x.country))) {
-    const cap = 0.65 * expectedRevenue(c, next);
+    const cap = 0.6 * expectedRevenue(c, next);
     let squad = sqm.of(c.id);
     let bill = squad.reduce((s2, p) => s2 + p.salaryEUR, 0);
     let guard = 0;
