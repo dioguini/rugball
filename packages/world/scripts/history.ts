@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadLaws, repoRoot } from '../../engine/src/node';
-import { endOfSeason, generateWorld, holdElections, overall, playSeason, playTournament, tournamentsIn, validateWorld, type World } from '../src/index';
+import { endOfSeason, generateWorld, holdElections, nationalTeamPrizes, overall, playSeason, playTournament, seasonAwards, tournamentsIn, validateWorld, type World } from '../src/index';
 import { Rng } from '../../engine/src/index';
 import { COUNTRIES } from '../src/data/countries';
 
@@ -65,6 +65,14 @@ while (w.season <= until) {
   if (off.wageCuts.length) console.log(`  Reduções salariais negociadas: ${off.wageCuts.length} clubes (média ${Math.round(off.wageCuts.reduce((a, b) => a + b.cut, 0) / off.wageCuts.length)}%)`);
   const sanc = off.accounts.filter((a) => a.sanctions.length);
   if (sanc.length) console.log(`  Castigos financeiros: ${sanc.map((a) => `${name(a.club)}: ${a.sanctions.join(', ')}`).slice(0, 6).join(' · ')}${sanc.length > 6 ? ` (+${sanc.length - 6})` : ''}`);
+  if (off.stadiums.length) console.log(`  Obras nos estádios (subida à Platinum): ${off.stadiums.map((s2) => `${name(s2.club)} ${s2.from} → ${s2.to} lugares (${fmt(s2.costEUR)})`).slice(0, 4).join(' · ')}${off.stadiums.length > 4 ? ` (+${off.stadiums.length - 4})` : ''}`);
+  const fedRes = off.federations.reduce((s2, f) => s2 + f.result, 0) / Math.max(1, off.federations.length);
+  if (off.federations.length) console.log(`  Federações: resultado médio ${fmt(fedRes)}; prémios de título pagos ${fmt(off.federations.reduce((s2, f) => s2 + f.expenses.titlePrizes, 0))}`);
+  // Prémios anuais (júri de jornalistas e federações).
+  const awards = seasonAwards(w, res, off.accounts);
+  for (const a of awards) (w.awards ??= []).push({ year: res.season, scope: a.scope, award: a.award, winner: a.winner.id, name: a.winner.name, club: a.winner.club });
+  const glob = awards.filter((a) => a.scope === 'global');
+  if (glob.length) console.log(`  Prémios Rugball: ${glob.map((a) => `${a.name}: ${a.winner.name} (${name(a.winner.club)})`).join(' · ')}`);
   const best = off.draft.sort((a, b) => b.potencial - a.potencial)[0];
   if (best) console.log(`  Melhor promessa do draft: ${best.name} (${best.country}, potencial ${best.potencial}), escolha n.º ${best.pick} de ${name(best.club)}`);
   // Junho: torneios de seleções e eleições.
@@ -74,7 +82,7 @@ while (w.season <= until) {
   for (const code of tournamentsIn(year)) {
     const t = await playTournament(w, code, year, laws, played);
     if (!t) continue;
-    international.push(t);
+    international.push({ ...t, prizes: nationalTeamPrizes(w, t) });
     const cname = (c: string) => w.countries.find((x) => x.code === c)?.name ?? c;
     console.log(`  ${t.name} ${year} (anfitrião ${cname(t.host)}): vencedor ${t.winner ? cname(t.winner) : '-'}${t.runnerUp ? `, final contra ${cname(t.runnerUp)}` : ''}`);
     (w.honours ??= []).push({ year, competition: t.code, winner: t.winner ?? '', runnerUp: t.runnerUp ?? undefined });
@@ -90,7 +98,7 @@ while (w.season <= until) {
   if (elections.length) console.log(`  Eleições ${year}: ${ent.map((e) => `${e.officeName.replace('Federação de Rugball de ', 'Fed. ')}: ${e.winnerName}${e.note ? ' (exceção dos fundadores)' : ''}`).slice(0, 4).join(' · ')}${ent.length > 4 ? ` (+${ent.length - 4})` : ''} · clubes: ${clubEl.length} eleições, ${changed} novos presidentes`);
   const errs = validateWorld(w);
   console.log(errs.length ? `  PROBLEMAS nas regras (${errs.length}): ${errs.slice(0, 5).join('; ')}` : '  Regras conferidas: sem problemas.');
-  writeFileSync(resolve(dir, 'epocas', `${res.season}.json`), JSON.stringify({ ...res, offseason: off, international, elections }));
+  writeFileSync(resolve(dir, 'epocas', `${res.season}.json`), JSON.stringify({ ...res, offseason: off, international, elections, awards }));
   writeFileSync(statePath, JSON.stringify(w));
   void overall;
 }

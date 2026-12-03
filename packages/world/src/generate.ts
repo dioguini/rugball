@@ -31,7 +31,11 @@ export interface Club {
   id: string; country: string; name: string; short: string; city: string; lat: number; lon: number; founded: number;
   colors: { primary: string; secondary: string; names: [string, string] }; symbol: string;
   size: ClubSize; members: number; fans: number;
-  stadium: { name: string; capacity: number; covered: boolean };
+  stadium: {
+    name: string; capacity: number; covered: boolean;
+    /** Empréstimo das obras (prestação anual até ao ano indicado) e histórico das obras. */
+    loan?: { annualEUR: number; until: number }; works?: { year: number; from: number; to: number; costEUR: number }[];
+  };
   tier: Tier; budgetEUR: number; budgetLocal: number; currency: string; academy: number; staff: ClubStaff;
   presidentId: string; coachId: string; rivals: string[];
   /** Reservas de tesouraria em euros (negativas = dívida). */
@@ -56,7 +60,7 @@ export interface President {
   /** Mandatos seguidos, início do mandato, ano em que saiu do cargo e de onde veio. */
   terms?: number; since?: number; leftOffice?: number; background?: string;
 }
-export interface Federation { country: string; name: string; presidentId: string; refereeAssociation: { name: string; presidentId: string }; }
+export interface Federation { country: string; name: string; presidentId: string; refereeAssociation: { name: string; presidentId: string }; cash?: number; }
 export interface Entity { code: string; name: string; presidentId: string; }
 export interface RetiredPlayer { id: string; name: string; nationality: string; birthDate: string; pos: string; lastClub: string; season: number; reason: string; }
 export interface World {
@@ -66,6 +70,12 @@ export interface World {
   nationalCoaches?: Record<string, string>;
   /** Palmarés: campeões, vencedores das competições continentais e dos torneios de seleções. */
   honours?: { year: number; competition: string; winner: string; runnerUp?: string }[];
+  /** Prémios das seleções por receber pelas federações (entram nas contas da época seguinte). */
+  pendingFed?: Record<string, number>;
+  /** Júri dos prémios anuais. */
+  journalists?: import('./awards').Journalist[];
+  /** Prémios anuais: vencedores por ano. */
+  awards?: { year: number; scope: string; award: string; winner: string; name: string; club: string }[];
   /** Classificação final da época anterior por país (qualificação para as competições continentais). */
   lastStandings?: Record<string, { platinum: string[]; silver: string[] }>;
   /** Transferências do defeso que entram nas contas da época seguinte. */
@@ -244,6 +254,8 @@ export function generateWorld(seed = 'rugball-1990', season = 1990): World {
       c.members = Math.round((c.size === 'grande' ? rng.range(30e3, 120e3) : c.size === 'medio' ? rng.range(8e3, 30e3) : rng.range(1e3, 8e3)) * Math.sqrt(country.economy));
       c.fans = Math.round(c.members * rng.range(6, 14));
       c.stadium.capacity = Math.round((c.size === 'grande' ? rng.range(28e3, 60e3) : c.size === 'medio' ? rng.range(10e3, 28e3) : rng.range(2.5e3, 10e3)) / 100) * 100;
+      // Na Platinum, pelo menos 20 000 lugares sentados.
+      if (c.tier === 'platinum' && c.stadium.capacity < 20000) c.stadium.capacity = Math.round(rng.range(20e3, 24e3) / 100) * 100;
       const inv = () => Math.round(clamp(rng.normal(c.tier === 'platinum' ? 68 : c.tier === 'silver' ? 58 : 48, 9) + (c.size === 'grande' ? 5 : 0), 20, 95));
       c.academy = inv();
       c.staff = { adjunto: inv(), preparadorFisico: inv(), diagnostico: inv(), recuperacao: inv() };

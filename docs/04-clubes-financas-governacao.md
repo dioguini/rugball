@@ -105,7 +105,7 @@ Cada clube é uma organização completa: tem presidente eleito, sócios, estád
 | Elemento | O que inclui |
 |---|---|
 | Identidade | Nome, cidade, país, ano de fundação, cores, símbolo, alcunha |
-| Estádio | Nome, capacidade, coberto ou ao ar livre (com a meteorologia real da cidade, ver [Meteorologia](07-meteorologia.md)) |
+| Estádio | Nome, lugares sentados, coberto ou ao ar livre (com a meteorologia real da cidade, ver [Meteorologia](07-meteorologia.md)). Na Platinum, pelo menos 20 000 lugares (ver [Mercado e finanças](13-mercado-e-financas.md)) |
 | Direção | Presidente, vice-presidentes, diretor desportivo |
 | Equipa técnica | Treinador principal, adjuntos, preparador físico |
 | Departamento médico | Avalia as lesões (incluindo as da cabeça); a qualidade depende do investimento |

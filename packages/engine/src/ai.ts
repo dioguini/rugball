@@ -572,7 +572,10 @@ function attempt(m: Match, p: PlayerState, d: number, part: BodyPart): boolean {
   if (part === 'pe') pc = clamp(0.95 - 0.028 * Math.max(0, rel - 7) + 0.1 * (n(a.controlo) - 0.5) - 0.15 * Math.max(0, d - 0.6), 0.08, 0.97);
   else if (part === 'cabeca') pc = clamp(0.88 - 0.02 * Math.max(0, rel - 12) + 0.1 * (n(a.cabeceamento) - 0.5), 0.2, 0.95);
   else pc = clamp(0.8 - 0.03 * Math.max(0, rel - 8) + 0.15 * (n(a.controlo) - 0.5), 0.1, 0.9);
+  const gb = m.goalbound(p.side);
+  const inSpeed = gb ? hyp3(b.vx, b.vy, b.vz) : 0;
   if (m.rng.chance(pc * rain)) {
+    if (gb) m.lineSave(p, gb.shooter, part, inSpeed);
     if (isLineGuard(m, p) && d > 0.8) {
       // Corte em esforço: a bola sai desviada, sem controlo.
       const sp = hyp(b.vx, b.vy);
@@ -593,6 +596,7 @@ function attempt(m: Match, p: PlayerState, d: number, part: BodyPart): boolean {
     if (m.rng.chance(TUNING.handballRate * (1.4 - n(a.disciplina)) * (shotToGoal ? 5 : 1))) return handball(m, p, shotToGoal);
   }
   if (d < 0.5 && m.rng.chance(0.55)) {
+    if (gb) m.lineSave(p, gb.shooter, part, inSpeed);
     const sp = hyp(b.vx, b.vy);
     const ang = Math.atan2(b.vy, b.vx) + m.rng.normal(0, 0.9);
     b.vx = Math.cos(ang) * sp * 0.45; b.vy = Math.sin(ang) * sp * 0.45; b.vz = Math.abs(b.vz) * 0.4;

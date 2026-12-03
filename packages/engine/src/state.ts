@@ -4,7 +4,7 @@ import type { BodyPart, PlayerDef, Pos, RestartType, Side } from './types';
 
 export type Status = 'pitch' | 'bench' | 'sinbin' | 'off' | 'leaving';
 
-export interface PlayerStats { goals: number; shots: number; headers: number; passes: number; passesOk: number; tackles: number; fouls: number; touches: number; }
+export interface PlayerStats { goals: number; shots: number; headers: number; passes: number; passesOk: number; tackles: number; fouls: number; touches: number; lineSaves: number; assists: number; seconds: number; }
 
 export interface PlayerState {
   def: PlayerDef;
@@ -77,7 +77,16 @@ export interface Decision {
 export interface GoalRecord {
   side: Side; pid: string; kind: 'baixa' | 'alta'; part: BodyPart; ownGoal: boolean;
   clock: number; period: number; t: number; reason: string; distance: number; directFrom: RestartType | null;
+  /** Velocidade da bola no remate (m/s), altura e afastamento ao centro da baliza ao entrar (m). */
+  speed?: number; goalZ?: number; goalY?: number;
+  /** Quem deu o golo e como (passe ou cruzamento). */
+  assist?: { pid: string; kind: string };
+  /** Toques seguidos do marcador antes do remate (jogada individual). */
+  solo?: number;
 }
+
+export interface LineSaveRecord { side: Side; pid: string; shooter: string; clock: number; period: number; speed: number; part: BodyPart; }
+export interface PlayerMatchLine { pid: string; side: Side; pos: Pos; stats: PlayerStats; }
 
 export interface OffsideSnapshot { side: Side; t: number; margins: Map<PlayerState, number>; lineX: number; }
 
@@ -109,6 +118,9 @@ export interface MatchResult {
   score: [number, number];
   shootout: [number, number] | null;
   goals: GoalRecord[];
+  lineSaves: LineSaveRecord[];
+  /** Estatísticas de quem jogou. */
+  players: PlayerMatchLine[];
   events: MatchEvent[];
   decisions: Decision[];
   stats: [TeamStats, TeamStats];

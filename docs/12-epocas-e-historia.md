@@ -31,9 +31,11 @@
 
 ## Depois de cada época
 
-1. Em junho, os torneios de seleções do ano (ver [Clubes, Finanças e Governação](04-clubes-financas-governacao.md)).
-2. Depois, as eleições do ano: entidades, federações, associações de árbitros e um quarto dos clubes.
-3. Tudo fica guardado no ficheiro da época (`data/<semente>/epocas/<ano>.json`) e no palmarés do mundo.
+1. Contas dos clubes e das federações, obras nos estádios de quem sobe e evolução dos sócios.
+2. Prémios anuais (ver [Prémios anuais](14-premios.md)).
+3. Em junho, os torneios de seleções do ano (ver [Clubes, Finanças e Governação](04-clubes-financas-governacao.md)); os prémios das seleções vão para as federações.
+4. Depois, as eleições do ano: entidades, federações, associações de árbitros e um quarto dos clubes.
+5. Tudo fica guardado no ficheiro da época (`data/<semente>/epocas/<ano>.json`) e no palmarés do mundo.
 
 ## O que ainda falta
 

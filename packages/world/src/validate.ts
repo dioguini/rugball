@@ -25,6 +25,7 @@ export function validateWorld(w: World): string[] {
     for (const city of cityNames) if (city.length > 3 && new RegExp(`\\b${city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(c.name)) errs.push(`${c.id}: o nome usa uma cidade (${c.name})`);
     const squad = w.players.filter((p) => p.clubId === c.id);
     if (squad.length !== 25) errs.push(`${c.id}: plantel de ${squad.length}`);
+    if (c.tier === 'platinum' && c.stadium.capacity < 20000) errs.push(`${c.id}: estádio de ${c.stadium.capacity} lugares na Platinum (mínimo 20 000)`);
     if (squad.filter((p) => p.pos === 'P').length < 2 || squad.filter((p) => p.pos === 'C').length < 2) errs.push(`${c.id}: faltam pontapeadores ou cabeceadores`);
     const foreign = squad.filter((p) => p.nationality !== c.country).length;
     if (foreign > Math.floor(squad.length * 0.3)) errs.push(`${c.id}: ${foreign} estrangeiros (máximo 30%)`);

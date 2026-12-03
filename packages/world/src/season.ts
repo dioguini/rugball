@@ -7,6 +7,8 @@ import type { Club, Tier, World, WorldPlayer } from './generate';
 import { emptyLedger, gate, type Ledger } from './finance';
 import { transferWindow, type TransferRec } from './market';
 import { ContinentalSeason, type CompResult } from './continental';
+import { emptySeason, matchRating, type PlayerSeason } from './awards';
+import { overall } from './generate';
 
 export interface Fixture {
   id: string; season: number; comp: 'liga' | 'playoff_descida' | 'continental'; country: string; tier: Tier | null;
@@ -16,7 +18,12 @@ export interface Fixture {
 }
 export interface MatchRecord {
   fixture: Fixture; score: [number, number]; shootout: [number, number] | null;
-  goals: { pid: string; club: string; kind: string; part: string; ownGoal: boolean; clock: number; period: number }[];
+  goals: {
+    pid: string; club: string; kind: string; part: string; ownGoal: boolean; clock: number; period: number;
+    distance?: number; speed?: number; goalY?: number; goalZ?: number; assist?: string; assistKind?: string; solo?: number; directFrom?: string | null;
+  }[];
+  /** Defesas em cima da linha de golo. */
+  saves?: { pid: string; club: string; clock: number; period: number; speed: number }[];
   cards: { pid: string; club: string; color: string }[];
   injuries: { pid: string; club: string; kind: 'lesao' | 'concussao'; out: number; level?: number }[];
   referee: string; weather: Weather; stats: [TeamStats, TeamStats]; realSeconds: number;
@@ -33,6 +40,11 @@ export interface SeasonResult {
   ledgers: Record<string, Ledger>;
   transfers: TransferRec[];
   continental: Record<string, CompResult>;
+  /** Números de cada jogador na liga (para os prémios). */
+  players?: Record<string, PlayerSeason>;
+  /** Força de cada plantel no início da época e treinador no fim (para o prémio de treinador). */
+  strength?: Record<string, number>;
+  coaches?: Record<string, string>;
 }
 
 /** Estado de cada jogador durante a época (castigos, lesões, cartões acumulados). */
@@ -103,7 +115,12 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
   for (const p of w.players) if (p.carryOut) avail.get(p.id).out = p.carryOut;
 
   const pool = createPool(laws, opts.threads);
-  const result: SeasonResult = { season, tables: {}, matches: [], champions: {}, movements: [], topScorers: {}, ledgers: {}, transfers: [], continental: {} };
+  const result: SeasonResult = { season, tables: {}, matches: [], champions: {}, movements: [], topScorers: {}, ledgers: {}, transfers: [], continental: {}, players: {}, strength: {}, coaches: {} };
+  for (const [id, squad] of playersByClub) {
+    if (!clubs.has(id)) continue;
+    const ovs = squad.map(overall).sort((a, b) => b - a).slice(0, 18);
+    result.strength![id] = Math.round((10 * ovs.reduce((s2, x) => s2 + x, 0)) / Math.max(1, ovs.length)) / 10;
+  }
   const fixtures: Fixture[] = [];
   for (const country of countries) {
     for (const tier of ['platinum', 'silver', 'bronze'] as Tier[]) {
@@ -146,7 +163,11 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
     const pidClub = (pid: string) => (s.home.players.some((p) => p.id === pid) ? f.home : f.away);
     const rec: MatchRecord = {
       fixture: f, score: r.score, shootout: r.shootout,
-      goals: r.goals.map((g) => ({ pid: g.pid, club: g.side === 0 ? f.home : f.away, kind: g.kind, part: g.part, ownGoal: g.ownGoal, clock: Math.round(g.clock), period: g.period })),
+      goals: r.goals.map((g) => ({
+        pid: g.pid, club: g.side === 0 ? f.home : f.away, kind: g.kind, part: g.part, ownGoal: g.ownGoal, clock: Math.round(g.clock), period: g.period,
+        distance: g.distance, speed: g.speed, goalY: g.goalY, goalZ: g.goalZ, assist: g.assist?.pid, assistKind: g.assist?.kind, solo: g.solo, directFrom: g.directFrom,
+      })),
+      saves: r.lineSaves.map((x) => ({ pid: x.pid, club: x.side === 0 ? f.home : f.away, clock: x.clock, period: x.period, speed: x.speed })),
       cards: [], injuries: [], referee: s.officials.referee.id, weather: s.weather, stats: r.stats, realSeconds: r.realSeconds,
     };
     for (const e of r.events) {
@@ -168,6 +189,28 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
       }
     }
     result.matches.push(rec);
+    // Números dos jogadores na liga, com a nota de cada jogo.
+    if (f.comp === 'liga' && f.tier) {
+      const league = keyOf(f.country, f.tier);
+      const cardsOf = (pid: string) => ({
+        yellow: rec.cards.filter((c) => c.pid === pid && c.color === 'amarelo').length,
+        blue: rec.cards.filter((c) => c.pid === pid && c.color === 'azul').length,
+        red: rec.cards.filter((c) => c.pid === pid && c.color === 'vermelho').length,
+      });
+      for (const line of r.players) {
+        const club = line.side === 0 ? f.home : f.away;
+        const ps = (result.players![line.pid] ??= emptySeason(club, league, line.pos));
+        ps.club = club; ps.league = league;
+        const st = line.stats, cd = cardsOf(line.pid);
+        ps.apps++; ps.seconds += st.seconds; ps.goals += st.goals; ps.assists += st.assists; ps.lineSaves += st.lineSaves; ps.tackles += st.tackles;
+        ps.passes += st.passes; ps.passesOk += st.passesOk; ps.fouls += st.fouls; ps.yellow += cd.yellow; ps.blue += cd.blue; ps.red += cd.red;
+        ps.footGoals += r.goals.filter((g) => g.pid === line.pid && !g.ownGoal && g.part === 'pe').length;
+        if (st.seconds >= 600) {
+          ps.ratingSum += matchRating(st, line.pos, cd, r.score[line.side], r.score[1 - line.side]);
+          ps.rated++;
+        }
+      }
+    }
     // Bilheteira do clube da casa.
     const homeClub = clubs.get(f.home)!;
     const row = f.tier ? result.tables[keyOf(f.country, f.tier)].find((x) => x.club === f.home) : null;
@@ -260,6 +303,7 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
     }
     result.topScorers[country] = [...goals.values()].sort((a, b) => b.goals - a.goals).slice(0, 10);
   }
+  for (const c of w.clubs) if (countries.includes(c.country)) result.coaches![c.id] = c.coachId;
   // Lesões que continuam na época seguinte.
   for (const p of w.players) { const a = avail.get(p.id); p.carryOut = a.out >= 99 ? (a.out >= 999 ? 999 : 8) : 0; }
   return result;

@@ -4,6 +4,7 @@ import { officialsFor } from './bridge';
 import { climateWeather } from './climate';
 import { COUNTRIES } from './data/countries';
 import { overall, personName, type World, type WorldCoach, type WorldPlayer } from './generate';
+import { priceIndex } from './finance';
 
 /** Competições de seleções (documento de Clubes, Finanças e Governação). */
 export type TournamentCode = 'mundial' | 'europeu' | 'americas';
@@ -190,4 +191,28 @@ export async function playTournament(w: World, code: TournamentCode, year: numbe
     await pool.close();
     void day;
   }
+}
+
+/** Prémios das seleções (milhões de euros de 1990, para a federação): participação, vitórias, empates e ronda alcançada. */
+const NT_SCALE: Record<TournamentCode, number> = { mundial: 1, europeu: 0.6, americas: 0.4 };
+const NT_STAGE: Record<string, number> = { quartos: 0.5, meias: 1.0, final: 1.5 };
+
+export function nationalTeamPrizes(w: World, t: TournamentResult): Record<string, number> {
+  const k = NT_SCALE[t.code] * priceIndex(t.year) * 1e6;
+  const out: Record<string, number> = {};
+  for (const team of Object.keys(t.squads)) {
+    let v = 1.0;
+    for (const m of t.matches) {
+      if (m.home !== team && m.away !== team) continue;
+      const [a, b] = m.home === team ? m.score : [m.score[1], m.score[0]];
+      v += a > b ? 0.25 : a === b ? 0.1 : 0;
+    }
+    // Ronda mais alta alcançada (nas Américas, a final).
+    const reached = t.matches.filter((m) => (m.home === team || m.away === team) && NT_STAGE[m.stage]).map((m) => NT_STAGE[m.stage]);
+    if (reached.length) v += Math.max(...reached);
+    if (t.winner === team) v += 3;
+    out[team] = Math.round(v * k);
+    (w.pendingFed ??= {})[team] = (w.pendingFed[team] ?? 0) + out[team];
+  }
+  return out;
 }

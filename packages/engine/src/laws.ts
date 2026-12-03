@@ -10,6 +10,8 @@ export interface TouchRec {
   /** O toque dá a entender intenção (falso só nos desvios involuntários). */
   deliberate: boolean;
   x: number; y: number; z: number;
+  /** Velocidade da bola logo a seguir ao toque (m/s). */
+  v?: number;
   t: number;
   /** Distância da bola à linha de golo adversária no momento do toque. */
   distToGoal: number;

@@ -6,6 +6,7 @@ export { playSeason, sortTable, type SeasonResult, type MatchRecord, type TableR
 export { endOfSeason, evolvePlayer, physicalIndex, type OffSeasonReport, type PlayerConfig } from './offseason';
 export { currencyFor } from './data/currencies';
 export { leagueDates, festiveDays, doubleRoundRobin } from './calendar';
-export { playTournament, tournamentsIn, type TournamentResult } from './international';
+export { playTournament, tournamentsIn, nationalTeamPrizes, type TournamentResult } from './international';
 export { holdElections, type ElectionRec } from './elections';
 export { COMPETITIONS } from './continental';
+export { seasonAwards, ensureJournalists, matchRating, contribution, beauty, AWARD_NAMES, type AwardRec, type AwardCode, type Journalist, type PlayerSeason } from './awards';

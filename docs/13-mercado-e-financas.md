@@ -14,9 +14,10 @@
 |---|---|
 | Direitos de transmissão | Vendidos em conjunto pela federação: 75% para a Platinum (metade em partes iguais, metade pela classificação), 17% para a Silver e 8% para a Bronze |
 | Bilheteira | Em cada jogo em casa: assistência (adeptos, divisão, forma da equipa, derby, limitada pela lotação) × preço do bilhete |
-| Quotas de sócios | Sócios × quota anual |
+| Quotas de sócios | Sócios × quota anual. A quota depende da economia do país, da divisão e da inflação (cerca de 55 € por ano em Portugal na Platinum em 1990). Os sócios aumentam com títulos (+6%), lugares de pódio (+3%), subidas (+8%) e vitórias continentais (+5%); diminuem com descidas (-8%) e épocas no fundo da tabela (-2%) |
 | Patrocínios | Pela dimensão do clube e pela classificação |
 | Merchandising | Pelo número de adeptos |
+| Prémio da federação | Para o campeão de cada divisão: 2,5% dos direitos de TV na Platinum, 0,6% na Silver e 0,3% na Bronze |
 | Prémios da liga | Só para os 5 primeiros de cada divisão (36%, 24%, 17%, 13% e 10% do prémio total): ser campeão dá vantagem. O prémio total é 12% dos direitos de TV na Platinum, 3% na Silver e 1% na Bronze |
 | Prémios continentais | Participação, cada vitória e empate nos grupos, 1.º e 2.º lugar do grupo, cada ronda alcançada e o título (ver abaixo) |
 | Vendas de jogadores | Transferências |
@@ -27,9 +28,45 @@
 | Equipa técnica e estrutura | 18% dos salários dos jogadores |
 | Compras de jogadores | Transferências |
 | Academia e departamento médico | 7% a 10% da receita esperada, conforme o investimento do clube |
-| Estádio | Pela lotação |
+| Estádio | Manutenção, pela lotação |
+| Obras no estádio | Prestação do empréstimo das obras para chegar aos 20 000 lugares (ver abaixo) |
 | Pensões por exclusão | 50% do último salário durante 8 anos (lesão na cabeça de nível 5) |
 | Multas | Castigos financeiros |
+
+## Estádios
+
+1. **Requisito da Platinum**: um clube da Platinum tem de ter pelo menos 20 000 lugares sentados. Em 1990, todos os clubes da Platinum já cumprem.
+2. **Quem sobe constrói**: um clube que sobe à Platinum sem 20 000 lugares faz as obras no defeso. Constrói para a procura que espera (até 32 000 lugares), com o mínimo de 20 000.
+3. **Custo**: cerca de 1000 € por lugar em 1990 (mais nos países mais ricos, e sobe com a inflação). A câmara municipal paga metade; o clube paga a outra metade com um empréstimo a 25 anos, a 4%.
+4. **Só uma vez**: se o clube descer, o estádio fica. Se voltar a subir, já não precisa de obras. A prestação continua até ao fim do empréstimo.
+5. **Mais lugares, mais bilheteira**: a assistência de cada jogo é limitada pela lotação, por isso um estádio maior também dá mais receita, se houver procura.
+
+## Federações nacionais
+
+Cada federação tem contas próprias, fechadas no fim de cada época.
+
+| Receitas | Como se calculam |
+|---|---|
+| Direitos de transmissão | 5% do valor dos direitos das ligas do país |
+| Solidariedade continental | A ERU e a ARC pagam à federação 10% dos prémios que os clubes do país ganham nas provas continentais |
+| Prémios da seleção | Mundial, Europeu e Campeonato das Américas: participação, vitórias, empates, ronda alcançada e título (entram nas contas da época seguinte) |
+| Patrocínios da seleção | 2% do valor dos direitos das ligas |
+
+| Despesas | Como se calculam |
+|---|---|
+| Prémios de título | O prémio da federação para o campeão de cada divisão |
+| Arbitragem | Apoio à associação de árbitros (1,5% dos direitos) |
+| Seleção | Selecionador, estágios e viagens (1,2% dos direitos) |
+| Estrutura | 1% dos direitos |
+
+**Prémios das seleções** (em milhões de euros de 1990, a crescer com a inflação; o Europeu paga 60% e o Campeonato das Américas 40% do Mundial):
+
+| Mundial | Valor |
+|---|---|
+| Participação | 1,0 |
+| Cada vitória / empate | 0,25 / 0,1 |
+| Quartos de final / meias-finais / final | 0,5 / 1,0 / 1,5 |
+| Título | mais 3,0 |
 
 ## Regras e castigos
 

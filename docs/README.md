@@ -14,11 +14,21 @@
 | 10 | [Motor de jogo e calibração](10-motor-e-calibracao.md) | O que o motor faz, números atuais, o que falta afinar |
 | 11 | [Geração do mundo](11-geracao-do-mundo.md) | Países, cidades, clubes, plantéis, treinadores e árbitros de 1990 |
 | 12 | [Épocas e história](12-epocas-e-historia.md) | Calendário, ligas, playoff, disciplina, lesões, evolução, draft, defeso |
-| 13 | [Mercado e finanças](13-mercado-e-financas.md) | Receitas, despesas, limite salarial, castigos, valores, salários, transferências |
+| 13 | [Mercado e finanças](13-mercado-e-financas.md) | Receitas, despesas, limite salarial, castigos, estádios, federações, valores, salários, transferências |
+| 14 | [Prémios anuais](14-premios.md) | Prémios globais (Platinum) e nacionais, nota dos jogos, júri |
 
 Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
+
+### 2026-12-03 (4.ª ronda)
+
+- Prémios anuais globais (só as ligas Platinum, em conjunto) e nacionais (cada liga): melhor jogador, melhor defesa na linha de golo, golo mais bonito, golo ou defesa mais importante, melhor treinador, melhor gestão financeira e futuro talento. Votam jornalistas (50%) e federações (50%).
+- Sócios pagam quotas anuais; o número de sócios cresce com os títulos e as subidas e cai com as descidas.
+- Platinum exige 20 000 lugares sentados: quem sobe sem eles faz as obras (metade paga pela câmara, o resto com um empréstimo a 25 anos); se descer, o estádio fica.
+- Prémio da federação para o campeão de cada divisão, além dos prémios da liga e das provas continentais.
+- Federações com contas próprias: direitos de TV, solidariedade continental pelos clubes nas provas europeias e americanas, prémios e patrocínios da seleção.
+- A história completa recomeça de 1990 com estas regras.
 
 ### 2026-12-03 (3.ª ronda)
 

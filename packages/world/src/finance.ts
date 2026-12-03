@@ -79,10 +79,28 @@ export function gate(c: Club, year: number, opts: { derby: boolean; form: number
   return { attendance, revenue: attendance * price };
 }
 
+/** Quota anual de um sócio, em euros: depende da economia do país, da divisão e da inflação. */
+export const memberFee = (c: Club, year: number) => Math.round(55 * economy(c.country) ** 0.5 * TIER_ATT[c.tier] * priceIndex(year));
+
+/** Lugares sentados mínimos para jogar na Platinum (requisito para subir). */
+export const PLATINUM_MIN_SEATS = 20000;
+/**
+ * Custo de construir um lugar sentado (euros). A câmara municipal paga metade (é a regra habitual em obras deste tipo);
+ * o clube paga a outra metade com um empréstimo a 25 anos a 4%.
+ */
+export const seatCost = (country: string, year: number) => 1000 * economy(country) ** 0.5 * priceIndex(year);
+export const PUBLIC_SHARE = 0.5;
+const LOAN_YEARS = 25, LOAN_RATE = 0.04;
+const annuity = (amount: number) => (amount * LOAN_RATE) / (1 - (1 + LOAN_RATE) ** -LOAN_YEARS);
+
+/** Prémio da federação para o campeão de cada divisão (parte dos direitos de TV). */
+const FED_TITLE_PRIZE: Record<Tier, number> = { platinum: 0.025, silver: 0.006, bronze: 0.003 };
+
 export interface Accounts {
   club: string; season: number; currency: string; perEUR: number;
-  revenue: { tv: number; tickets: number; members: number; sponsors: number; merchandising: number; prizes: number; transfers: number };
-  expenses: { wages: number; staff: number; transfers: number; academyMedical: number; stadium: number; pensions: number; fines: number };
+  revenue: { tv: number; tickets: number; quotas: number; sponsors: number; merchandising: number; leaguePrize: number; federationPrize: number; continentalPrizes: number; transfers: number };
+  expenses: { wages: number; staff: number; transfers: number; academyMedical: number; stadium: number; stadiumLoan: number; pensions: number; fines: number };
+  members: number; memberFee: number;
   totalRevenue: number; totalExpenses: number; result: number; cashEnd: number; wageRatio: number;
   sanctions: string[];
 }
@@ -94,16 +112,26 @@ const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a +
  * acima do limite salarial (70% das receitas) ou com dívida grave, primeiro multa, depois proibição de inscrever,
  * depois perda de pontos; dívida acima de uma época de receitas dá falência e descida administrativa à Bronze.
  */
-export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, Ledger>): { accounts: Accounts[]; bankrupt: string[] } {
+export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, Ledger>): { accounts: Accounts[]; bankrupt: string[]; federations: FederationAccounts[] } {
   const year = res.season;
   const played = new Set(Object.keys(res.champions));
   const accounts: Accounts[] = [];
+  const federations: FederationAccounts[] = [];
   const bankrupt: string[] = [];
   for (const country of played) {
     const clubs = w.clubs.filter((c) => c.country === country);
     // Direitos de transmissão vendidos em conjunto pela federação: 75% para a Platinum (metade igual, metade por mérito), 17% Silver, 8% Bronze.
     const pool = clubs.reduce((s, c) => s + revenuePotential(c, year), 0) * 0.33;
     const fx = currencyFor(country, year);
+    // Federação: parte dos direitos de TV, solidariedade continental pelos clubes nas provas europeias/americanas,
+    // prémios e patrocínios da seleção; paga o prémio do título, a arbitragem, a seleção e a estrutura.
+    const fed: FederationAccounts = {
+      country, season: year,
+      revenue: { tv: pool * 0.05, continentalSolidarity: 0, nationalTeamPrizes: w.pendingFed?.[country] ?? 0, nationalTeamSponsors: pool * 0.02 },
+      expenses: { titlePrizes: 0, referees: pool * 0.015, nationalTeam: pool * 0.012, operations: pool * 0.01 },
+      result: 0, cashEnd: 0,
+    };
+    if (w.pendingFed) delete w.pendingFed[country];
     for (const tier of ['platinum', 'silver', 'bronze'] as Tier[]) {
       const table = res.tables[`${country}:${tier}`] ?? [];
       table.forEach((row, i) => {
@@ -114,15 +142,22 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
         const tv = tier === 'platinum' ? pool * 0.75 * (0.5 / n + 0.5 * merit) : tier === 'silver' ? (pool * 0.17) / n : (pool * 0.08) / n;
         const L = ledgers.get(c.id) ?? emptyLedger();
         const form = 1 - i / n;
+        const fee = memberFee(c, year);
         const revenue = {
           tv, tickets: L.tickets,
-          members: c.members * 55 * economy(country) ** 0.5 * TIER_ATT[tier] * priceIndex(year),
+          // Quotas anuais dos sócios.
+          quotas: c.members * fee,
           sponsors: R * 0.16 * (0.8 + 0.4 * form),
           merchandising: c.fans * 1.2 * economy(country) ** 0.5 * TIER_ATT[tier] * priceIndex(year),
-          // Prémios da liga para os 5 primeiros (o campeão leva a maior parte) e prémios das competições continentais.
-          prizes: (i < 5 ? pool * LEAGUE_PRIZE_SHARE[tier] * TOP5[i] : 0) + (L.prizes ?? 0),
+          // Prémios da liga para os 5 primeiros (o campeão leva a maior parte), prémio da federação para o campeão
+          // e prémios das competições continentais.
+          leaguePrize: i < 5 ? pool * LEAGUE_PRIZE_SHARE[tier] * TOP5[i] : 0,
+          federationPrize: i === 0 ? pool * FED_TITLE_PRIZE[tier] : 0,
+          continentalPrizes: L.prizes ?? 0,
           transfers: L.transfersIn,
         };
+        fed.expenses.titlePrizes += revenue.federationPrize;
+        fed.revenue.continentalSolidarity += 0.1 * revenue.continentalPrizes;
         const players = w.players.filter((p) => p.clubId === c.id);
         const wages = players.reduce((s, p) => s + p.salaryEUR, 0);
         const pensions = (c.pensions ?? []).filter((x) => x.until >= year).reduce((s, x) => s + x.amountEUR, 0);
@@ -130,7 +165,10 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
           wages, staff: wages * 0.18, transfers: L.transfersOut,
           // Academia e departamento médico: cerca de 7% a 10% das receitas esperadas, conforme o investimento do clube.
           academyMedical: ((c.academy + c.staff.diagnostico + c.staff.recuperacao) / 150) * 0.075 * expectedRevenue(c, year),
-          stadium: c.stadium.capacity * 5 * priceIndex(year), pensions, fines: L.fines,
+          stadium: c.stadium.capacity * 5 * priceIndex(year),
+          // Prestação do empréstimo das obras no estádio (enquanto durar, mesmo que o clube desça).
+          stadiumLoan: c.stadium.loan && c.stadium.loan.until >= year ? c.stadium.loan.annualEUR : 0,
+          pensions, fines: L.fines,
         };
         const totalRevenue = sum(revenue), totalExpenses = sum(expenses);
         const result = totalRevenue - totalExpenses;
@@ -148,12 +186,45 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
         if (c.cash < -1.0 * totalRevenue) { bankrupt.push(c.id); sanctions.push('falência: descida administrativa à Bronze'); }
         accounts.push({
           club: c.id, season: year, currency: fx.code, perEUR: fx.perEUR, revenue, expenses, totalRevenue, totalExpenses, result,
-          cashEnd: c.cash, wageRatio, sanctions,
+          cashEnd: c.cash, wageRatio, sanctions, members: c.members, memberFee: fee,
         });
       });
     }
+    fed.result = sum(fed.revenue) - sum(fed.expenses);
+    const f = w.federations.find((x) => x.country === country);
+    if (f) { f.cash = (f.cash ?? 0) + fed.result; fed.cashEnd = f.cash; }
+    federations.push(fed);
   }
-  return { accounts, bankrupt };
+  return { accounts, bankrupt, federations };
+}
+
+export interface FederationAccounts {
+  country: string; season: number;
+  revenue: { tv: number; continentalSolidarity: number; nationalTeamPrizes: number; nationalTeamSponsors: number };
+  expenses: { titlePrizes: number; referees: number; nationalTeam: number; operations: number };
+  result: number; cashEnd: number;
+}
+
+/**
+ * Obras no estádio: um clube que sobe à Platinum sem 20 000 lugares sentados tem de os construir no defeso.
+ * Faz-se uma vez: se descer, o estádio fica. A câmara paga metade; o clube paga a sua parte com um empréstimo a 25 anos.
+ */
+export function stadiumWorks(w: World, res: SeasonResult, year: number): { club: string; from: number; to: number; costEUR: number }[] {
+  const out: { club: string; from: number; to: number; costEUR: number }[] = [];
+  for (const mv of res.movements) {
+    if (mv.to !== 'platinum') continue;
+    const c = w.clubs.find((x) => x.id === mv.club)!;
+    if (c.stadium.capacity >= PLATINUM_MIN_SEATS) continue;
+    // Constrói para a procura que espera ter, com o mínimo da Platinum.
+    const to = Math.max(PLATINUM_MIN_SEATS, Math.min(32000, Math.round((c.fans * 0.11) / 500) * 500));
+    const cost = (to - c.stadium.capacity) * seatCost(c.country, year) * (1 - PUBLIC_SHARE);
+    const prev = c.stadium.loan && c.stadium.loan.until >= year ? c.stadium.loan : null;
+    c.stadium.loan = { annualEUR: Math.round(annuity(cost) + (prev?.annualEUR ?? 0)), until: year + LOAN_YEARS };
+    (c.stadium.works ??= []).push({ year, from: c.stadium.capacity, to, costEUR: Math.round(cost) });
+    out.push({ club: c.id, from: c.stadium.capacity, to, costEUR: Math.round(cost) });
+    c.stadium.capacity = to;
+  }
+  return out;
 }
 
 /** Falência: o clube desce à Bronze, as dívidas são reestruturadas e os lugares vagos são ocupados pelos seguintes. */

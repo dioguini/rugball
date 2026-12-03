@@ -4,7 +4,7 @@ import { clamp, dist, n, hyp, hyp3 } from './math';
 import { TUNING, type LawParams } from './params';
 import { Rng } from './rng';
 import type {
-  Decision, DecisionCategory, GoalRecord, Incident, MatchEvent, MatchResult, OffsideSnapshot, OfficialState,
+  Decision, DecisionCategory, GoalRecord, Incident, LineSaveRecord, MatchEvent, MatchResult, OffsideSnapshot, OfficialState,
   Phase, PlayerState, Restart, TeamStats, Tracking,
 } from './state';
 import { formationSlots, STYLES } from './tactics';
@@ -54,6 +54,9 @@ export class Match {
   events: MatchEvent[] = [];
   decisions: Decision[] = [];
   goals: GoalRecord[] = [];
+  lineSaves: (LineSaveRecord & { t: number })[] = [];
+  /** Onde a bola entrou na baliza no último golo (para o golo mais bonito). */
+  goalPlane: { y: number; z: number } | null = null;
   stats: [TeamStats, TeamStats] = [emptyStats(), emptyStats()];
   shootout: [number, number] | null = null;
   tracking: Tracking | null = null;
@@ -95,7 +98,7 @@ export class Match {
           standReach: h - 0.08 + 0.12,
           contact: h - 0.08 + (40 + 0.4 * a.impulsao) / 100,
           tx: 0, ty: 0, want: 0, nextDecision: 0, celebrateUntil: 0, lockUntil: 0, dribbleTo: null,
-          stats: { goals: 0, shots: 0, headers: 0, passes: 0, passesOk: 0, tackles: 0, fouls: 0, touches: 0 },
+          stats: { goals: 0, shots: 0, headers: 0, passes: 0, passesOk: 0, tackles: 0, fouls: 0, touches: 0, lineSaves: 0, assists: 0, seconds: 0 },
         });
         if (starter) {
           const s = slots[i];
@@ -131,6 +134,23 @@ export class Match {
   get W() { return this.laws.W; }
   oppGoalX(side: Side) { return this.attacksPlusX[side] ? this.L : 0; }
   ownGoalX(side: Side) { return this.attacksPlusX[side] ? 0 : this.L; }
+
+  /** A bola vai a caminho da baliza de quem defende (remate ou cabeceamento do adversário), a menos de 4 m da linha. */
+  goalbound(defending: Side): { shooter: string } | null {
+    const last = this.lastTouch();
+    if (!last || last.side === defending || (last.kind !== 'shot' && last.kind !== 'header')) return null;
+    const gx = this.ownGoalX(defending), b = this.ball;
+    if (Math.abs(b.x - gx) > 4 || (gx - b.x) * b.vx <= 0) return null;
+    const yAt = b.y + (b.vy * (gx - b.x)) / b.vx;
+    return Math.abs(yAt - this.W / 2) <= this.laws.goalW / 2 + 0.3 ? { shooter: last.pid } : null;
+  }
+
+  /** Defesa em cima da linha de golo. */
+  lineSave(p: PlayerState, shooter: string, part: BodyPart, speed: number) {
+    p.stats.lineSaves++;
+    this.lineSaves.push({ side: p.side, pid: p.def.id, shooter, clock: Math.round(this.clock), period: this.period, speed: Math.round(speed * 10) / 10, part, t: this.t });
+    this.event('defesa_na_linha', { side: p.side, pid: p.def.id, pid2: shooter });
+  }
   /** Distância à própria linha de golo. */
   u(side: Side, x: number) { return this.attacksPlusX[side] ? x : this.L - x; }
   xOf(side: Side, u: number) { return this.attacksPlusX[side] ? u : this.L - u; }
@@ -244,6 +264,7 @@ export class Match {
         if (this.clock < this.periodLength() && this.clock + dt >= this.periodLength()) this.event('buzina', { data: { period: this.period } });
         this.clock += dt;
         this.usefulTotal += dt;
+        for (const p of this.onPitch()) p.stats.seconds += dt;
         for (const p of this.players) if (p.status === 'sinbin' && p.sinbinLeft > 0) p.sinbinLeft -= dt;
         const ps = this.owner ? this.owner.side : this.history.length ? this.history[this.history.length - 1].side : null;
         if (ps !== null) this.stats[ps].possession += dt;
@@ -427,7 +448,7 @@ export class Match {
   registerTouch(p: PlayerState, part: BodyPart, kind: TouchKind, deliberate: boolean, setPiece: RestartType | null = null) {
     const rec: TouchRec = {
       pid: p.def.id, side: p.side, part, kind, deliberate,
-      x: this.ball.x, y: this.ball.y, z: this.ball.z, t: this.t,
+      x: this.ball.x, y: this.ball.y, z: this.ball.z, v: Math.round(hyp3(this.ball.vx, this.ball.vy, this.ball.vz) * 10) / 10, t: this.t,
       distToGoal: this.distToGoal(p.side, this.ball.x), setPiece,
     };
     this.history.push(rec);
@@ -574,6 +595,7 @@ export class Match {
   goalScored(goalX: number, kind: GoalKind, y: number, z: number) {
     const defending: Side = this.ownGoalX(0) === goalX ? 0 : 1;
     const attacking = (1 - defending) as Side;
+    this.goalPlane = { y: Math.round(Math.abs(y - this.W / 2) * 100) / 100, z: Math.round(z * 100) / 100 };
     const truth = evaluateGoal(this.history, defending, kind, this.laws.headZone);
     const offside = this.attack && this.attack.side === attacking ? this.attack.offside : null;
     // Prolongamento imaginário dos postes: acima dos 7 m é uma decisão de julgamento.
@@ -608,6 +630,32 @@ export class Match {
       side, pid: scorer?.def.id ?? '', kind, part, ownGoal, clock: this.clock, period: this.period, t: this.t, reason,
       distance: Math.round(distance * 10) / 10, directFrom,
     };
+    // Detalhes para os prémios: velocidade do remate, onde entrou, assistência e jogada individual.
+    if (scorer && !ownGoal) {
+      const h = this.history;
+      let i = h.length - 1;
+      while (i >= 0 && h[i].pid !== scorer.def.id) i--;
+      if (i >= 0) {
+        rec.speed = h[i].v;
+        let j = i, solo = 0;
+        while (j >= 0 && h[j].pid === scorer.def.id) { solo++; j--; }
+        rec.solo = solo;
+        const prev = j >= 0 ? h[j] : null;
+        if (prev && prev.side === side && (prev.kind === 'pass' || prev.kind === 'cross' || prev.kind === 'header')) {
+          rec.assist = { pid: prev.pid, kind: prev.kind };
+          const ap = this.players.find((q) => q.def.id === prev.pid);
+          if (ap) ap.stats.assists++;
+        }
+      }
+      if (this.goalPlane) { rec.goalY = this.goalPlane.y; rec.goalZ = this.goalPlane.z; }
+    }
+    // Um corte na linha que não evitou o golo não conta como defesa.
+    const lastSave = this.lineSaves[this.lineSaves.length - 1];
+    if (lastSave && lastSave.side !== side && this.t - lastSave.t < 2.5) {
+      this.lineSaves.pop();
+      const sp = this.players.find((q) => q.def.id === lastSave.pid);
+      if (sp) sp.stats.lineSaves--;
+    }
     this.goals.push(rec);
     if (scorer && !ownGoal) scorer.stats.goals++;
     this.event('golo', { side, pid: scorer?.def.id, data: { kind, part, ownGoal, reason, distance: rec.distance, score: [...this.score] } });
@@ -748,6 +796,8 @@ export class Match {
       seed: String(this.setup.seed), home: this.setup.home.name, away: this.setup.away.name,
       score: [...this.score] as [number, number], shootout: this.shootout,
       goals: this.goals, events: this.events, decisions: this.decisions, stats: this.stats, cards,
+      lineSaves: this.lineSaves.map(({ t: _t, ...s }) => s),
+      players: this.players.filter((p) => p.stats.seconds > 0).map((p) => ({ pid: p.def.id, side: p.side, pos: p.def.pos, stats: { ...p.stats, seconds: Math.round(p.stats.seconds) } })),
       realSeconds: Math.round(this.t), usefulSeconds: Math.round(this.usefulTotal),
       tracking: this.tracking ?? undefined,
     };
