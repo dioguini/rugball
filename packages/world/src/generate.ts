@@ -4,6 +4,7 @@ import { COUNTRIES, type CityDef, type CountryDef, type Culture } from './data/c
 import { CLUB_VOCAB, COLORS, FORBIDDEN_CLUB_WORDS, SYMBOLS } from './data/clubs';
 import { FORBIDDEN_NAMES, NAMES } from './data/names';
 import { currencyFor } from './data/currencies';
+import { expectedRevenue } from './finance';
 
 export type Tier = 'platinum' | 'silver' | 'bronze';
 export type ClubSize = 'grande' | 'medio' | 'pequeno';
@@ -289,11 +290,12 @@ export function generateWorld(seed = 'rugball-1990', season = 1990): World {
         };
         world.players.push(wp);
       });
-      // Massa salarial: cerca de 55% do orçamento, repartida pela qualidade.
+      // Massa salarial: cerca de 55% da receita esperada (o orçamento gerado tem ruído), repartida pela qualidade.
       const squad = world.players.filter((p) => p.clubId === c.id);
       const weights = squad.map((p) => Math.exp((overall(p) - 60) / 9));
       const wsum = weights.reduce((a, b) => a + b, 0);
-      squad.forEach((p, i) => { p.salaryEUR = Math.round((c.budgetEUR * 0.55 * weights[i]) / wsum / 100) * 100; });
+      const bill = 0.55 * Math.min(c.budgetEUR, expectedRevenue(c, season));
+      squad.forEach((p, i) => { p.salaryEUR = Math.round((bill * weights[i]) / wsum / 100) * 100; });
     }
 
     // Árbitros da associação nacional: 40 árbitros, 80 assistentes, 20 videoárbitros.
