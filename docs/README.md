@@ -25,6 +25,8 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 - Calibração com clubes do mundo gerado: 4,9 golos por jogo na Platinum, 3,8 na Silver, 3,0 na Bronze.
 - Seleções: Europeu e Campeonato das Américas desde 1992, Mundial desde 1994. Selecionador é o treinador do país com mais reputação sem clube.
 - Eleições desde 1994, com mandatos escalonados, regra dos 10 anos e exceção dos fundadores enquanto não houver candidatos elegíveis. Nos clubes, cerca de 1 em cada 3 eleições muda de presidente.
+- Finanças afinadas com uma história de teste (4 países, 1990-1994): academia e departamento médico custam 7% a 10% das receitas; o orçamento usa metade do que o clube faturou na época anterior; os clubes planeiam salários para cerca de 60% das receitas. Resultado: nenhuma falência e cerca de 8% dos clubes castigados por época.
+- Limite de 7 estrangeiros também quando se completa o plantel com jogadores livres.
 
 ### 2026-12-03 (2.ª ronda)
 
