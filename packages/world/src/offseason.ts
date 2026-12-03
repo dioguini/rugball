@@ -230,6 +230,7 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
       const base = generateCoach(rng, sq.newId('co'), styles[rng.weighted(styles.map((s) => (s === 'equilibrio' ? 2.2 : 1)))]);
       const nc = { ...base, name: personName(rng, country.culture), nationality: club.country, birthDate: `${next - rng.int(32, 50)}-06-01`, clubId: club.id, reputation: Math.round(clamp(rng.normal(35, 10), 5, 80)), traits: [rng.pick(['calmo', 'explosivo', 'irónico', 'paternal', 'polémico'])] };
       coach.clubId = null;
+      coach.leftClub = season;
       w.coaches.push(nc);
       club.coachId = nc.id;
       report.coaches.push({ club: club.id, out: coach.id, in: nc.id, reason: retires ? 'reforma' : 'despedimento' });

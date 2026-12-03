@@ -29,10 +29,14 @@
 - Com 4 núcleos, uma época leva cerca de 40 minutos; a história de 1990 a 2026 (36 épocas) leva cerca de 24 horas.
 - Numa máquina de 16 núcleos fica em cerca de 6 horas. O comando retoma onde parou, por isso pode correr por partes.
 
+## Depois de cada época
+
+1. Em junho, os torneios de seleções do ano (ver [Clubes, Finanças e Governação](04-clubes-financas-governacao.md)).
+2. Depois, as eleições do ano: entidades, federações, associações de árbitros e um quarto dos clubes.
+3. Tudo fica guardado no ficheiro da época (`data/<semente>/epocas/<ano>.json`) e no palmarés do mundo.
+
 ## O que ainda falta
 
-- Competições continentais, Intercontinental e seleções (Mundial, Europeu, Américas).
-- Eleições (presidentes de clubes, federações e entidades).
 - Meteorologia real histórica (por agora o tempo é plausível para a latitude e o mês).
 
 ## Golos e melhores marcadores

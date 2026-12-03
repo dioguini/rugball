@@ -88,6 +88,16 @@ Todas as entidades e todos os clubes elegem o seu presidente por voto, em mandat
 4. **Campanha**: cada candidato tem um programa (por exemplo, mais dinheiro para as ligas Bronze, mais publicidade, regras mais apertadas nas finanças), apoios e polémicas. As eleições são tema forte nos jornais e nos debates.
 5. **Presidentes de clube**: qualquer sócio pode ser candidato. A personalidade do presidente (ambicioso, prudente, populista) decide quanto gasta, quanto aguenta um treinador em maus resultados e como fala com a imprensa.
 
+#### Como as eleições funcionam no motor
+
+1. **Fundadores**: os presidentes de 1990 cumprem um primeiro mandato até 1994. As primeiras eleições são em 1994.
+2. **Calendário**: cada cargo vota de 4 em 4 anos, em anos diferentes. WRF e Rugball Arbitration Court em 1994, 1998...; Rugball Laws Board em 1995...; European Rugball Union em 1996...; American Rugball Confederation e International Rugball Referees Federation em 1997... As federações, as associações de árbitros e os clubes de cada país repartem-se pelos 4 anos do ciclo, por isso há eleições todos os anos.
+3. **Candidatos às entidades**: ex-jogadores reformados, ex-dirigentes de clubes e ex-treinadores sem clube, todos há mais de 10 anos fora. O presidente em funções recandidata-se se ainda só tiver 1 mandato.
+4. **Exceção dos fundadores**: enquanto não houver 2 candidatos elegíveis (nos primeiros anos ninguém tem 10 anos fora), concorrem pessoas vindas de outros desportos. Fica registado em cada eleição.
+5. **Votos nas entidades e federações**: cada eleitor vota no candidato com mais apelo para si. Contam o facto de ser o presidente em funções, o percurso (os ex-dirigentes têm um pouco mais de apelo) e o programa: os clubes da Bronze preferem quem promete mais dinheiro para a Bronze, os da Platinum quem promete mais receitas, os árbitros quem promete mais transparência na arbitragem. A campanha (debates, apoios, polémicas) mexe com todos os eleitores ao mesmo tempo.
+6. **Votos nos clubes**: o presidente em funções tem vantagem, maior quando a última época correu bem e nula ou negativa quando correu mal. Votam entre 25% e 60% dos sócios. Cerca de 1 em cada 3 eleições muda de presidente.
+7. **Registo**: cada eleição guarda os candidatos, o percurso, o programa e os votos de cada um, para os jornais e o site.
+
 ## Clubes
 
 Cada clube é uma organização completa: tem presidente eleito, sócios, estádio, equipa técnica, departamento médico, academia e um orçamento público.
@@ -168,6 +178,11 @@ Em cada país há três ligas, com subidas e descidas todas as épocas. Por cima
 3. **Campeonato das Américas**: nos mesmos anos do Europeu, com as 6 seleções americanas. Liga a uma volta (5 jornadas) e final entre o 1.º e o 2.º.
 4. **Anfitriões**: o país anfitrião roda entre os membros de cada competição.
 5. **Convocatórias**: só jogadores com a nacionalidade do país, escolhidos pelo selecionador.
+6. **Calendário**: em junho, no fim da época. O primeiro Europeu e o primeiro Campeonato das Américas são em 1992; o primeiro Mundial em 1994.
+7. **Selecionador**: o treinador do país com mais reputação que esteja sem clube. Fica no cargo enquanto não tiver clube.
+8. **Convocados**: 20 jogadores: os 11 melhores de cada posição para a formação do selecionador e 9 suplentes (2 guardiões, 2 médios, 2 cabeceadores e um de cada uma das outras posições). Os lesionados graves ficam de fora.
+9. **Grupos**: o anfitrião é cabeça de série; as outras seleções são distribuídas por potes de força e sorteadas.
+10. **Eliminatórias**: jogo único; em caso de empate, desempate por penáltis. Os árbitros nunca são do país de nenhuma das duas seleções. O tempo é o de junho na cidade principal do anfitrião.
 
 ### Calendário da época
 

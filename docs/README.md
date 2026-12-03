@@ -20,6 +20,12 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-12-03 (3.ª ronda)
+
+- Calibração com clubes do mundo gerado: 4,9 golos por jogo na Platinum, 3,8 na Silver, 3,0 na Bronze.
+- Seleções: Europeu e Campeonato das Américas desde 1992, Mundial desde 1994. Selecionador é o treinador do país com mais reputação sem clube.
+- Eleições desde 1994, com mandatos escalonados, regra dos 10 anos e exceção dos fundadores enquanto não houver candidatos elegíveis. Nos clubes, cerca de 1 em cada 3 eleições muda de presidente.
+
 ### 2026-12-03 (2.ª ronda)
 
 - Buzina aos 15:00 de cada parte; a parte acaba na primeira bola parada a seguir (a regra do rugby, que o Rugball já tinha).

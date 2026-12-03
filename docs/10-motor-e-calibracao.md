@@ -35,6 +35,18 @@
 | Erro decisivo do árbitro | 1 em cada 4,5 a 6,7 jogos antes do VAR (alvo 4); 1 em cada 19 a 23 depois (alvo 20) |
 | Duração real | cerca de 41 minutos (32 de tempo útil), mais o intervalo |
 
+### Com equipas do próprio mundo
+
+Os jogos de calibração usam equipas de teste. Com clubes do mundo gerado (jogos entre clubes da mesma liga), o remate e o cabeceamento foram afinados para os jogadores reais do mundo:
+
+| Liga | Golos por jogo |
+|---|---|
+| Platinum | 4,9 |
+| Silver | 3,8 |
+| Bronze | 3,0 |
+
+As ligas melhores têm mais golos, porque os pontapeadores e cabeceadores são melhores. Comando: `npx tsx packages/world/scripts/calibrate-world.ts`.
+
 Comandos: `pnpm sim 1000` (calibração), `pnpm arbitros 1000` (erros dos árbitros por categoria), `FESTEJO=180 pnpm sim 1000` (outro limite de festejo), `pnpm replay <semente>` (gravar um jogo para o visualizador). `THREADS=2` limita os núcleos usados.
 
 ## Por afinar

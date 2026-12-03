@@ -6,12 +6,16 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadLaws, repoRoot } from '../../engine/src/node';
-import { endOfSeason, generateWorld, overall, playSeason, validateWorld, type World } from '../src/index';
+import { endOfSeason, generateWorld, holdElections, overall, playSeason, playTournament, tournamentsIn, validateWorld, type World } from '../src/index';
+import { Rng } from '../../engine/src/index';
+import { COUNTRIES } from '../src/data/countries';
 
 const arg = (k: string, d?: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const seed = arg('--semente', 'rugball-1990')!;
 const until = Number(arg('--ate', '1990'));
 const countries = arg('--paises')?.split(',');
+const unknown = countries?.filter((c) => !COUNTRIES.some((x) => x.code === c));
+if (unknown?.length) { console.error(`Países desconhecidos: ${unknown.join(', ')}. Códigos válidos: ${COUNTRIES.map((c) => c.code).join(', ')}`); process.exit(1); }
 const dir = resolve(repoRoot, 'data', seed);
 mkdirSync(resolve(dir, 'epocas'), { recursive: true });
 const laws = loadLaws();
@@ -63,9 +67,30 @@ while (w.season <= until) {
   if (sanc.length) console.log(`  Castigos financeiros: ${sanc.map((a) => `${name(a.club)}: ${a.sanctions.join(', ')}`).slice(0, 6).join(' · ')}${sanc.length > 6 ? ` (+${sanc.length - 6})` : ''}`);
   const best = off.draft.sort((a, b) => b.potencial - a.potencial)[0];
   if (best) console.log(`  Melhor promessa do draft: ${best.name} (${best.country}, potencial ${best.potencial}), escolha n.º ${best.pick} de ${name(best.club)}`);
+  // Junho: torneios de seleções e eleições.
+  const year = res.season + 1;
+  const played = countries ?? w.countries.map((c) => c.code);
+  const international = [];
+  for (const code of tournamentsIn(year)) {
+    const t = await playTournament(w, code, year, laws, played);
+    if (!t) continue;
+    international.push(t);
+    const cname = (c: string) => w.countries.find((x) => x.code === c)?.name ?? c;
+    console.log(`  ${t.name} ${year} (anfitrião ${cname(t.host)}): vencedor ${t.winner ? cname(t.winner) : '-'}${t.runnerUp ? `, final contra ${cname(t.runnerUp)}` : ''}`);
+    (w.honours ??= []).push({ year, competition: t.code, winner: t.winner ?? '', runnerUp: t.runnerUp ?? undefined });
+  }
+  for (const [c, club] of Object.entries(res.champions)) (w.honours ??= []).push({ year: res.season, competition: `liga:${c}`, winner: club });
+  for (const c of Object.values(res.continental ?? {})) if (c.winner) (w.honours ??= []).push({ year: res.season, competition: c.code, winner: c.winner, runnerUp: c.runnerUp ?? undefined });
+  const rank = new Map<string, number>();
+  for (const t of Object.values(res.tables)) t.forEach((r, i) => rank.set(r.club, i / Math.max(1, t.length - 1)));
+  const elections = holdElections(w, year, new Rng(`${seed}:eleicoes:${year}`), new Set(played), rank);
+  const ent = elections.filter((e) => !e.office.startsWith('clube:'));
+  const clubEl = elections.filter((e) => e.office.startsWith('clube:'));
+  const changed = clubEl.filter((e) => !e.candidates.find((c) => c.personId === e.winner)?.incumbent).length;
+  if (elections.length) console.log(`  Eleições ${year}: ${ent.map((e) => `${e.officeName.replace('Federação de Rugball de ', 'Fed. ')}: ${e.winnerName}${e.note ? ' (exceção dos fundadores)' : ''}`).slice(0, 4).join(' · ')}${ent.length > 4 ? ` (+${ent.length - 4})` : ''} · clubes: ${clubEl.length} eleições, ${changed} novos presidentes`);
   const errs = validateWorld(w);
   console.log(errs.length ? `  PROBLEMAS nas regras (${errs.length}): ${errs.slice(0, 5).join('; ')}` : '  Regras conferidas: sem problemas.');
-  writeFileSync(resolve(dir, 'epocas', `${res.season}.json`), JSON.stringify({ ...res, offseason: off }));
+  writeFileSync(resolve(dir, 'epocas', `${res.season}.json`), JSON.stringify({ ...res, offseason: off, international, elections }));
   writeFileSync(statePath, JSON.stringify(w));
   void overall;
 }

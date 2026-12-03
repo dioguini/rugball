@@ -24,7 +24,7 @@ export interface WorldPlayer extends PlayerDef {
   loanFrom?: string;
   draftSeason?: number;
 }
-export interface WorldCoach extends CoachDef { nationality: string; birthDate: string; clubId: string | null; reputation: number; traits: string[]; }
+export interface WorldCoach extends CoachDef { nationality: string; birthDate: string; clubId: string | null; reputation: number; traits: string[]; /** Ano em que deixou o último clube. */ leftClub?: number; }
 export interface ClubStaff { adjunto: number; preparadorFisico: number; diagnostico: number; recuperacao: number; }
 export interface Club {
   id: string; country: string; name: string; short: string; city: string; lat: number; lon: number; founded: number;
@@ -48,13 +48,21 @@ export interface Referee {
   attrs: Record<string, number>;
   hidden: { integridade: number };
 }
-export interface President { id: string; name: string; nationality: string; birthDate: string; personality: 'ambicioso' | 'prudente' | 'populista'; office: string; hidden: { propensao: number }; }
+export interface President {
+  id: string; name: string; nationality: string; birthDate: string; personality: 'ambicioso' | 'prudente' | 'populista'; office: string; hidden: { propensao: number };
+  /** Mandatos seguidos, início do mandato, ano em que saiu do cargo e de onde veio. */
+  terms?: number; since?: number; leftOffice?: number; background?: string;
+}
 export interface Federation { country: string; name: string; presidentId: string; refereeAssociation: { name: string; presidentId: string }; }
 export interface Entity { code: string; name: string; presidentId: string; }
 export interface RetiredPlayer { id: string; name: string; nationality: string; birthDate: string; pos: string; lastClub: string; season: number; reason: string; }
 export interface World {
   seed: string; season: number;
   retired?: RetiredPlayer[];
+  /** Selecionador de cada país. */
+  nationalCoaches?: Record<string, string>;
+  /** Palmarés: campeões, vencedores das competições continentais e dos torneios de seleções. */
+  honours?: { year: number; competition: string; winner: string; runnerUp?: string }[];
   /** Classificação final da época anterior por país (qualificação para as competições continentais). */
   lastStandings?: Record<string, { platinum: string[]; silver: string[] }>;
   /** Transferências do defeso que entram nas contas da época seguinte. */
