@@ -6,10 +6,13 @@ import { climateWeather } from './climate';
 import type { Club, Tier, World, WorldPlayer } from './generate';
 import { emptyLedger, gate, type Ledger } from './finance';
 import { transferWindow, type TransferRec } from './market';
+import { ContinentalSeason, type CompResult } from './continental';
 
 export interface Fixture {
-  id: string; season: number; comp: 'liga' | 'playoff_descida'; country: string; tier: Tier | null;
+  id: string; season: number; comp: 'liga' | 'playoff_descida' | 'continental'; country: string; tier: Tier | null;
   round: number; date: string; home: string; away: string; leg?: 1 | 2; aggregate?: [number, number];
+  /** Competições continentais: código, fase (grupo A, r16, final…), campo neutro e primeira mão. */
+  competition?: string; stage?: string; neutral?: boolean; firstLegOf?: string;
 }
 export interface MatchRecord {
   fixture: Fixture; score: [number, number]; shootout: [number, number] | null;
@@ -29,6 +32,7 @@ export interface SeasonResult {
   /** Movimentos de dinheiro da época por clube (bilheteira, transferências). */
   ledgers: Record<string, Ledger>;
   transfers: TransferRec[];
+  continental: Record<string, CompResult>;
 }
 
 /** Estado de cada jogador durante a época (castigos, lesões, cartões acumulados). */
@@ -99,7 +103,7 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
   for (const p of w.players) if (p.carryOut) avail.get(p.id).out = p.carryOut;
 
   const pool = createPool(laws, opts.threads);
-  const result: SeasonResult = { season, tables: {}, matches: [], champions: {}, movements: [], topScorers: {}, ledgers: {}, transfers: [] };
+  const result: SeasonResult = { season, tables: {}, matches: [], champions: {}, movements: [], topScorers: {}, ledgers: {}, transfers: [], continental: {} };
   const fixtures: Fixture[] = [];
   for (const country of countries) {
     for (const tier of ['platinum', 'silver', 'bronze'] as Tier[]) {
@@ -122,7 +126,11 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
       const frng = new Rng(`${f.id}:tempo`);
       const weather = climateWeather(frng, home.lat, Number(f.date.slice(5, 7)), home.stadium.covered);
       const totalRounds = f.tier === 'bronze' ? 38 : 30;
-      const importance = f.comp === 'liga' ? 0.25 + 0.5 * (f.round / totalRounds) : 0.9;
+      const importance = f.comp === 'liga' ? 0.25 + 0.5 * (f.round / totalRounds) : f.stage === 'final' ? 1 : 0.9;
+      if (f.firstLegOf) {
+        const m1 = result.matches.find((m) => m.fixture.id === f.firstLegOf);
+        if (m1) f.aggregate = [m1.fixture.home === f.home ? m1.score[0] : m1.score[1], m1.fixture.home === f.home ? m1.score[1] : m1.score[0]];
+      }
       const s = matchSetup(w, home, away, f.id, weather, { importance, knockout: f.leg === 2, aggregate: f.aggregate });
       // Jogadores indisponíveis (castigados ou lesionados) ficam de fora da convocatória.
       if (out.size) { s.home = teamFromClub(w, home, out); s.away = teamFromClub(w, away, out); }
@@ -163,8 +171,10 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
     // Bilheteira do clube da casa.
     const homeClub = clubs.get(f.home)!;
     const row = f.tier ? result.tables[keyOf(f.country, f.tier)].find((x) => x.club === f.home) : null;
-    const g = gate(homeClub, season, { derby: s.derby, form: row && row.p ? Math.max(0, row.pts) / (3 * row.p) : 0.5, rngNext: () => rng.next() });
-    const L = ledger(f.home); L.tickets += g.revenue; L.homeGames++; L.attendance += g.attendance;
+    if (!f.neutral) {
+      const g = gate(homeClub, season, { derby: s.derby, form: f.comp === 'continental' ? 1 : row && row.p ? Math.max(0, row.pts) / (3 * row.p) : 0.5, rngNext: () => rng.next() });
+      const L = ledger(f.home); L.tickets += g.revenue; L.homeGames++; L.attendance += g.attendance;
+    }
     if (f.comp !== 'liga' || !f.tier) return;
     const table = result.tables[keyOf(f.country, f.tier)];
     const h = table.find((x) => x.club === f.home)!, a = table.find((x) => x.club === f.away)!;
@@ -174,31 +184,44 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
     for (const c of rec.cards) (c.club === f.home ? h : a).fair += CARD_POINTS[c.color] ?? 1;
   };
 
-  // Jornadas por data (todas as ligas e países em paralelo).
+  // Competições continentais (qualificação pela época anterior).
+  const cont = new ContinentalSeason(w, season, rng.fork('continental'), w.lastStandings, new Set(countries), (club, eur) => { const L = ledger(club); L.prizes = (L.prizes ?? 0) + eur; });
+  fixtures.push(...cont.initialFixtures());
+
+  // Jornadas por data (todas as ligas, países e competições em paralelo); as eliminatórias vão sendo marcadas.
   const byDate = new Map<string, Fixture[]>();
-  for (const f of fixtures) byDate.set(f.date, [...(byDate.get(f.date) ?? []), f]);
-  const dates = [...byDate.keys()].sort();
+  const addFixtures = (fs: Fixture[]) => { for (const f of fs) byDate.set(f.date, [...(byDate.get(f.date) ?? []), f]); };
+  addFixtures(fixtures);
+  const dates: string[] = [];
   let done = 0;
   let winterDone = false;
   const presidents = new Map(w.presidents.map((p) => [p.id, p.personality]));
-  for (const d of dates) {
+  const total = () => [...byDate.values()].reduce((s2, x) => s2 + x.length, 0);
+  while (byDate.size) {
+    const d = [...byDate.keys()].sort()[0];
+    dates.push(d);
     // Janela de inverno: em janeiro, antes da primeira jornada do ano.
     if (!winterDone && d.slice(5, 7) === '01') {
       winterDone = true;
       result.transfers.push(...transferWindow(w, season, 'inverno', rng.fork('inverno'), new Set(countries), ledgers, presidents));
       rebuildSquads();
     }
-    await play(byDate.get(d)!);
-    done += byDate.get(d)!.length;
-    opts.onDate?.(d, done, fixtures.length);
+    const batch = byDate.get(d)!;
+    byDate.delete(d);
+    const before = result.matches.length;
+    await play(batch);
+    addFixtures(cont.afterDate(result.matches.slice(before)));
+    done += batch.length;
+    opts.onDate?.(d, done, done + total());
   }
+  result.continental = cont.results;
 
   // Classificações finais.
   const trng = rng.fork('desempate');
   for (const k of Object.keys(result.tables)) result.tables[k] = sortTable(result.tables[k], result.matches.filter((m) => m.fixture.tier && keyOf(m.fixture.country, m.fixture.tier) === k), trng);
 
   // Playoff de descida: 14.º da Platinum contra 3.º da Silver, a duas mãos, a segunda em casa do clube da Platinum.
-  const lastDate = dates[dates.length - 1];
+  const lastDate = fixtures.filter((f) => f.comp === 'liga').map((f) => f.date).sort().at(-1)!;
   const pDate = (n: number) => new Date(Date.parse(lastDate) + n * 86400000).toISOString().slice(0, 10);
   const playoffs: { country: string; plat: string; silv: string }[] = countries.map((country) => ({
     country, plat: result.tables[keyOf(country, 'platinum')][13].club, silv: result.tables[keyOf(country, 'silver')][2].club,

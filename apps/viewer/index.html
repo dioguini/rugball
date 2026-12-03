@@ -166,6 +166,7 @@ function describe(e) {
     case 'inicio_periodo': return `Início da ${esc(PER[d.period] || 'parte')}`;
     case 'intervalo': return 'Intervalo · bloco publicitário de 1 minuto';
     case 'fim_do_jogo': return `Fim do jogo · ${esc(d.score.join('–'))}`;
+    case 'buzina': return '<b>Buzina</b>: o tempo acabou, a parte termina quando a bola sair de jogo';
     case 'bola_no_arbitro': return 'A bola bate no árbitro e segue em jogo';
     case 'poste': return 'Bola no poste';
     case 'barra': return 'Bola na barra';

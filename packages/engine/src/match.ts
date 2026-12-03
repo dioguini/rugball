@@ -240,6 +240,8 @@ export class Match {
         else this.placeBallForRestart();
         break;
       case 'live':
+        // Buzina: o tempo da parte acabou; o jogo continua até a bola sair de jogo (Lei 7.4).
+        if (this.clock < this.periodLength() && this.clock + dt >= this.periodLength()) this.event('buzina', { data: { period: this.period } });
         this.clock += dt;
         this.usefulTotal += dt;
         for (const p of this.players) if (p.status === 'sinbin' && p.sinbinLeft > 0) p.sinbinLeft -= dt;

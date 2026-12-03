@@ -1,6 +1,6 @@
 import { formationSlots, type Pos, type Rng } from '../../engine/src/index';
 import { overall, type Club, type Tier, type World, type WorldPlayer } from './generate';
-import { expectedRevenue, marketValue, rookieWage, wageFor, type Ledger, emptyLedger } from './finance';
+import { expectedRevenue, marketValue, rookieWage, wageFor, wageOffer, type Ledger, emptyLedger } from './finance';
 import { ageAt, countryOfClub, freeIdOf, isFree, Squads } from './squads';
 import { COUNTRIES } from './data/countries';
 
@@ -24,16 +24,21 @@ export function renewContracts(w: World, year: number, rng: Rng, countries: Set<
     median.set(c.id, ovs[Math.floor(ovs.length / 2)] ?? 50);
   }
   const wageBill = new Map<string, number>();
-  for (const p of w.players) wageBill.set(p.clubId, (wageBill.get(p.clubId) ?? 0) + p.salaryEUR);
+  const squads = new Map<string, WorldPlayer[]>();
+  for (const p of w.players) { wageBill.set(p.clubId, (wageBill.get(p.clubId) ?? 0) + p.salaryEUR); squads.set(p.clubId, [...(squads.get(p.clubId) ?? []), p]); }
   for (const p of w.players) {
     const c = clubs.get(p.clubId);
     if (!c || !countries.has(c.country) || p.loanFrom || p.contractUntil > year) continue;
     const age = ageAt(p, year + 1);
     // Renova-se com quem conta para o onze, com os jovens e com quem dá profundidade a baixo custo.
-    const wanted = age <= 33 && (overall(p) >= median.get(c.id)! - 3 || age < 24 || p.salaryEUR <= rookieWage(c, year + 1) * 1.6);
-    const newWage = wageFor(p, c, year + 1);
+    const wanted = age <= 33 && (overall(p) >= median.get(c.id)! - 8 || age < 24 || p.salaryEUR <= rookieWage(c, year + 1) * 1.6);
+    // O clube oferece a fatia que pode pagar; o jogador aceita se chegar a 65% do que pede.
+    const asks = wageFor(p, c, year + 1);
+    const offer = Math.max(rookieWage(c, year + 1), wageOffer(c, p, year + 1, squads.get(c.id) ?? []));
+    const newWage = Math.min(asks, offer);
+    const accepts = offer >= asks * 0.65;
     const fits = wageBill.get(c.id)! - p.salaryEUR + newWage <= 0.66 * expectedRevenue(c, year + 1);
-    if (wanted && fits && rng.chance(0.85)) {
+    if (wanted && accepts && fits && rng.chance(0.9)) {
       wageBill.set(c.id, wageBill.get(c.id)! - p.salaryEUR + newWage);
       p.salaryEUR = newWage;
       p.contractUntil = year + 1 + (age < 26 ? rng.int(2, 4) : rng.int(1, 3));
@@ -120,10 +125,13 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
           const sellerSquad = byClub.get(seller.id) ?? [];
           if (sellerSquad.filter((q) => q.pos === p.pos && overall(q) > ov).length < 2) fee *= 1.25;
           // O jogador só quer ir para um clube do mesmo nível ou melhor (ou com um aumento grande).
-          const wage = wageFor(p, c, effYear);
-          if (rel < 0 && !mustSell && wage < p.salaryEUR * 1.4) continue;
+          const offered = Math.min(wageFor(p, c, effYear), wageOffer(c, p, effYear, squad));
+          if (rel < 0 && !mustSell && offered < p.salaryEUR * 1.4) continue;
         }
-        const wage = wageFor(p, c, effYear);
+        // O comprador oferece o que pode pagar; o jogador aceita se chegar a 80% do que pede.
+        const asks = wageFor(p, c, effYear);
+        const wage = Math.min(asks, Math.max(rookieWage(c, effYear), wageOffer(c, p, effYear, squad)));
+        if (wage < asks * 0.8) continue;
         if (fee > budget || wage > wageRoom + (squad.find((q) => q.pos === p.pos && overall(q) === spot.ov)?.salaryEUR ?? 0)) continue;
         const score = (ov - spot.ov) + (age < 24 ? (p.hidden.potencial - ov) * 0.3 : 0) - fee / (R * 0.06) + rng.next();
         if (!best || score > best.score) best = { p, fee, wage, score };

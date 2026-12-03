@@ -36,6 +36,20 @@ export function marketValue(p: WorldPlayer, year: number): number {
 /** Salário mínimo de uma divisão (contratos de formação de quem entra pelo draft ou pela academia). */
 export const rookieWage = (club: Club, year: number) => Math.round({ platinum: 60e3, silver: 25e3, bronze: 10e3 }[club.tier] * economy(club.country) ** 0.9 * priceIndex(year) / 100) * 100;
 
+/** Prémios da liga: parte do valor dos direitos de TV do país, repartida pelos 5 primeiros de cada divisão. */
+const LEAGUE_PRIZE_SHARE: Record<Tier, number> = { platinum: 0.12, silver: 0.03, bronze: 0.01 };
+const TOP5 = [0.36, 0.24, 0.17, 0.13, 0.1];
+
+/**
+ * Salário que o clube pode oferecer a um jogador: a fatia que lhe cabe numa massa salarial de 60% da receita esperada,
+ * repartida pela qualidade dos jogadores do plantel.
+ */
+export function wageOffer(c: Club, p: WorldPlayer, year: number, squad: WorldPlayer[]): number {
+  const weight = (q: WorldPlayer) => Math.exp((overall(q) - 60) / 9);
+  const total = squad.reduce((s, q) => s + weight(q), 0) + (squad.includes(p) ? 0 : weight(p));
+  return Math.round((0.6 * expectedRevenue(c, year) * weight(p)) / Math.max(1e-9, total) / 100) * 100;
+}
+
 /** Salário anual que um jogador pede a um clube, em euros. */
 export function wageFor(p: WorldPlayer, club: Club, year: number): number {
   // O salário paga a qualidade atual (o potencial só conta para o valor de transferência).
@@ -46,8 +60,8 @@ export function wageFor(p: WorldPlayer, club: Club, year: number): number {
   return Math.round(Math.max(base, floor) / 100) * 100;
 }
 
-export interface Ledger { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number; }
-export const emptyLedger = (): Ledger => ({ tickets: 0, transfersIn: 0, transfersOut: 0, fines: 0, homeGames: 0, attendance: 0 });
+export interface Ledger { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number; prizes?: number; }
+export const emptyLedger = (): Ledger => ({ tickets: 0, transfersIn: 0, transfersOut: 0, fines: 0, homeGames: 0, attendance: 0, prizes: 0 });
 
 /** Assistência e receita de bilheteira de um jogo em casa. */
 export function gate(c: Club, year: number, opts: { derby: boolean; form: number; rngNext: () => number }): { attendance: number; revenue: number } {
@@ -97,7 +111,8 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
           members: c.members * 55 * economy(country) ** 0.5 * TIER_ATT[tier] * priceIndex(year),
           sponsors: R * 0.16 * (0.8 + 0.4 * form),
           merchandising: c.fans * 1.2 * economy(country) ** 0.5 * TIER_ATT[tier] * priceIndex(year),
-          prizes: (tier === 'platinum' ? R * 0.12 * form : 0) + (res.champions[country] === c.id ? R * 0.1 : 0),
+          // Prémios da liga para os 5 primeiros (o campeão leva a maior parte) e prémios das competições continentais.
+          prizes: (i < 5 ? pool * LEAGUE_PRIZE_SHARE[tier] * TOP5[i] : 0) + (L.prizes ?? 0),
           transfers: L.transfersIn,
         };
         const players = w.players.filter((p) => p.clubId === c.id);

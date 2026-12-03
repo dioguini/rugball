@@ -32,6 +32,7 @@ while (w.season <= until) {
   });
   const off = endOfSeason(w, res, cfg);
   const name = (id: string) => w.clubs.find((c) => c.id === id)?.name ?? id;
+  const fmt0 = (v: number) => `${(v / 1e6).toFixed(1)} M€`;
   const pname = (id: string) => w.players.find((p) => p.id === id)?.name ?? w.retired?.find((p) => p.id === id)?.name ?? id;
   const goals = res.matches.reduce((s, m) => s + m.score[0] + m.score[1], 0);
   console.log(`\nÉpoca ${res.season}/${res.season + 1}: ${res.matches.length} jogos em ${((Date.now() - t0) / 60000).toFixed(1)} min · ${(goals / res.matches.length).toFixed(2)} golos por jogo`);
@@ -40,6 +41,10 @@ while (w.season <= until) {
     const ups = res.movements.filter((m) => m.country === country && m.to === 'platinum').map((m) => name(m.club));
     const downs = res.movements.filter((m) => m.country === country && m.from === 'platinum').map((m) => name(m.club));
     console.log(`  ${country}: campeão ${name(club)} · melhor marcador ${ts ? `${pname(ts.pid)} (${ts.goals})` : '-'} · sobem ${ups.join(', ')} · descem ${downs.join(', ')}`);
+  }
+  for (const c of Object.values(res.continental ?? {})) {
+    const top = Object.entries(c.earnings).sort((a, b) => b[1] - a[1])[0];
+    console.log(`  ${c.name}: vencedor ${c.winner ? name(c.winner) : '-'}${c.runnerUp ? ` (final contra ${name(c.runnerUp)})` : ''}${top ? ` · mais prémios: ${name(top[0])} ${fmt0(top[1])}` : ''}`);
   }
   console.log(`  Defeso: ${off.retired.length} reformas, ${off.draft.length} escolhas no draft, ${off.academy.length} formados nas academias, ${off.signings.length} contratações, ${off.coaches.length} trocas de treinador`);
   // Finanças e mercado.

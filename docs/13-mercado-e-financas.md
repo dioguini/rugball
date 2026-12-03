@@ -17,7 +17,8 @@
 | Quotas de sócios | Sócios × quota anual |
 | Patrocínios | Pela dimensão do clube e pela classificação |
 | Merchandising | Pelo número de adeptos |
-| Prémios | Pela classificação na Platinum; prémio extra ao campeão |
+| Prémios da liga | Só para os 5 primeiros de cada divisão (36%, 24%, 17%, 13% e 10% do prémio total): ser campeão dá vantagem. O prémio total é 12% dos direitos de TV na Platinum, 3% na Silver e 1% na Bronze |
+| Prémios continentais | Participação, cada vitória e empate nos grupos, 1.º e 2.º lugar do grupo, cada ronda alcançada e o título (ver abaixo) |
 | Vendas de jogadores | Transferências |
 
 | Despesas | Como se calculam |
@@ -41,7 +42,8 @@
 ## Jogadores: valor e salário
 
 - **Valor de mercado**: cresce exponencialmente com a qualidade; sobe com o potencial dos jovens; desce depois dos 29 anos; pontapeadores e cabeceadores valem mais; é maior nos países com mais peso económico.
-- **Salário**: paga a qualidade atual (não o potencial), ajustado à dimensão do clube, com um mínimo por divisão.
+- **Salário pedido**: paga a qualidade atual (não o potencial), ajustado à dimensão do clube, com um mínimo por divisão.
+- **Salário oferecido**: o clube oferece a fatia que lhe cabe numa massa salarial de 60% da receita esperada, repartida pela qualidade do plantel. O jogador aceita renovar a partir de 65% do que pede, e mudar de clube a partir de 80%.
 - **Contratos de formação**: quem entra pelo draft ou pela academia ganha o mínimo da divisão.
 
 ## Mercado
@@ -52,6 +54,20 @@
 4. **Preços**: um clube de divisão superior cobra mais (×1,6); da mesma divisão, ×1,3; um titular custa 25% mais; um clube acima do limite salarial vende 25% mais barato.
 5. **Vontade do jogador**: só desce de divisão com um grande aumento ou se o clube dele tiver de vender.
 6. Os clubes da Platinum vão primeiro ao mercado.
+
+## Prémios das competições continentais
+
+Em euros a preços de 1990 (crescem com o índice de preços). As competições americanas pagam 80% das europeias.
+
+| | Champions Cup | European Trophy |
+|---|---|---|
+| Participação | 1,5 M | 0,5 M |
+| Vitória / empate nos grupos | 0,3 M / 0,1 M | 0,1 M / 0,04 M |
+| 1.º / 2.º do grupo | 0,8 M / 0,4 M | 0,25 M / 0,12 M |
+| Chegar aos 16-avos / oitavos / quartos / meias / final | — / 1,2 M / 2 M / 3 M / 4 M | 0,3 M / 0,5 M / 0,8 M / 1,2 M / 1,6 M |
+| Ganhar a competição | 6 M | 2,5 M |
+
+Intercontinental: 3 M ao vencedor e 1 M ao vencido. Um vencedor da Champions Cup chega a cerca de 18 M€ de prémios, quase uma época inteira de receitas de um clube médio da Platinum: ganhar uma competição continental é o auge de um clube.
 
 ## Números (5 épocas em Portugal, 1990-1995)
 
@@ -66,5 +82,5 @@
 
 ## Por afinar
 
-- [ ] Os salários sobem um pouco mais depressa do que as receitas: o número de clubes com redução salarial negociada cresce de 9 para cerca de 25 ao fim de 5 épocas.
+- [ ] Cerca de 300 saídas a custo zero por época (um quarto dos jogadores), quase todas recontratadas por outros clubes.
 - [ ] Empréstimos de jogadores (além dos formados) e empréstimos com opção de compra.

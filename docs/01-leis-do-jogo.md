@@ -101,7 +101,7 @@ O jogo tem duas partes de 15 minutos de tempo útil, com um intervalo de 1 minut
    - O pontapé de saída é dado logo que todos estejam nas suas posições, sem esperar pelo fim do minuto.
    - O cronómetro continua parado até a bola voltar a estar em jogo.
    - No motor, a duração do festejo depende do marcador e do momento (personalidade, importância do golo, derby, golo nos minutos finais). Um jogador muito exaltado pode, raramente, ultrapassar o limite.
-4. **Fim de cada parte**: quando o cronómetro chega aos 15:00, a parte termina na primeira vez em que a bola deixar de estar em jogo, como no rugby. Um penálti assinalado antes desse momento é sempre marcado.
+4. **Fim de cada parte**: quando o cronómetro chega aos 15:00, toca uma buzina no estádio e na transmissão, e a parte termina na primeira vez em que a bola deixar de estar em jogo, como no rugby. Todos sabem exatamente quanto falta e quando acaba. Um penálti assinalado antes desse momento é sempre marcado.
 5. **Sem descontos**: como o cronómetro só conta tempo útil, não há tempo de compensação.
 6. **Prolongamento** (só nas eliminatórias): após 1 minuto de pausa, duas partes de 3 minutos de tempo útil, com troca de campo e sem intervalo.
 7. **Momento publicitário**: há um único bloco de publicidade, de 1 minuto, no intervalo. As pausas de 1 minuto antes do prolongamento e antes da série de penáltis não têm publicidade.

@@ -157,6 +157,10 @@ Em cada país há três ligas, com subidas e descidas todas as épocas. Por cima
 
 **Formato**: grupos a duas voltas (6 jornadas); eliminatórias a duas mãos; final em jogo único, em campo neutro. Os melhores terceiros comparam-se por pontos, diferença de golos, golos marcados, fair-play e sorteio.
 
+**Qualificação e calendário**: pela classificação final da época anterior (a primeira edição é em 1991/92). Sorteio por potes, pela força dos clubes, evitando clubes do mesmo país no mesmo grupo. Grupos às quartas-feiras entre setembro e novembro; eliminatórias de fevereiro a abril; finais em maio; Intercontinental no fim da época.
+
+**Prémios**: participação, vitórias e empates nos grupos, posição no grupo, cada ronda alcançada e o título (ver [Mercado e finanças](13-mercado-e-financas.md)).
+
 ### Seleções nacionais
 
 1. **Mundial de Rugball**: de 4 em 4 anos, organizado pela World Rugball Federation, com as 18 seleções. Três grupos de 6 (uma volta); os 2 primeiros de cada grupo e os 2 melhores terceiros passam aos quartos de final.

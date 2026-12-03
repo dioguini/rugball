@@ -16,7 +16,7 @@ const r = simulateMatch({ seed, home, away, officials, weather, knockout: false,
 
 const KEEP = new Set(['golo', 'golo_anulado', 'golo_nao_valido', 'golo_anulado_var', 'golo_validado_var', 'cartao', 'var_revisao', 'penalti', 'fora_de_jogo',
   'substituicao', 'concussao', 'lesao', 'inicio_periodo', 'fim_periodo', 'intervalo', 'fim_do_jogo', 'remate', 'cabecada', 'festejo_excedido',
-  'regresso_azul', 'bola_no_arbitro', 'poste', 'barra', 'sorteio', 'lancamento_irregular', 'corte_na_linha', 'mao']);
+  'regresso_azul', 'buzina', 'bola_no_arbitro', 'poste', 'barra', 'sorteio', 'lancamento_irregular', 'corte_na_linha', 'mao']);
 const team = (t: typeof home) => ({
   name: t.name, short: t.short, colors: t.colors, style: STYLES[t.coach.style].label, formation: formationLabel(t.coach.style), coach: t.coach.name,
   players: t.players.map((p) => ({ id: p.id, name: p.name, number: p.number, pos: p.pos, heightCm: p.heightCm })),

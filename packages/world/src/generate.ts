@@ -55,6 +55,8 @@ export interface RetiredPlayer { id: string; name: string; nationality: string; 
 export interface World {
   seed: string; season: number;
   retired?: RetiredPlayer[];
+  /** Classificação final da época anterior por país (qualificação para as competições continentais). */
+  lastStandings?: Record<string, { platinum: string[]; silver: string[] }>;
   /** Transferências do defeso que entram nas contas da época seguinte. */
   pendingLedgers?: Record<string, { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number }>;
   countries: Omit<CountryDef, 'cities'>[];

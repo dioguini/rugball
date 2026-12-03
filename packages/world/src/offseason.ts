@@ -81,6 +81,9 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
   const ledgers = new Map<string, Ledger>(Object.entries(res.ledgers ?? {}));
   const acc = closeAccounts(w, res, ledgers);
   report.accounts = acc.accounts; report.bankrupt = acc.bankrupt;
+  // Classificação final (antes das falências) para a qualificação continental da época seguinte.
+  w.lastStandings = { ...(w.lastStandings ?? {}) };
+  for (const country of played) w.lastStandings[country] = { platinum: res.tables[`${country}:platinum`].map((r) => r.club), silver: res.tables[`${country}:silver`].map((r) => r.club) };
   applyBankruptcies(w, res, acc.bankrupt);
   // Cláusulas de descida e prémios de subida nos contratos: quem desce ganha 40% menos, quem sobe 15% mais.
   const rank: Record<Tier, number> = { platinum: 0, silver: 1, bronze: 2 };

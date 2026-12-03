@@ -20,6 +20,13 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-12-03 (2.ª ronda)
+
+- Buzina aos 15:00 de cada parte; a parte acaba na primeira bola parada a seguir (a regra do rugby, que o Rugball já tinha).
+- Prémios da liga só para os 5 primeiros de cada divisão; o campeão leva a maior parte.
+- Competições continentais com prémios por participação, vitórias, empates, posição no grupo, rondas e título; Intercontinental.
+- Salários oferecidos pela capacidade do clube (o jogador aceita a partir de 65% do que pede ao renovar e 80% ao mudar).
+
 ### 2026-12-03
 
 - Mercado de transferências (verão e inverno), renovações, jogadores livres.
