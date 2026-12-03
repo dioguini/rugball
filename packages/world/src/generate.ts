@@ -33,6 +33,14 @@ export interface Club {
   stadium: { name: string; capacity: number; covered: boolean };
   tier: Tier; budgetEUR: number; budgetLocal: number; currency: string; academy: number; staff: ClubStaff;
   presidentId: string; coachId: string; rivals: string[];
+  /** Reservas de tesouraria em euros (negativas = dívida). */
+  cash?: number;
+  /** Épocas seguidas acima do limite salarial ou com dívidas em atraso. */
+  strikes?: number;
+  /** Castigos financeiros em vigor: proibição de inscrever até à época indicada, pontos a descontar na época seguinte. */
+  sanctions?: { banUntil?: number; points?: number };
+  /** Pensões por exclusão (lesão na cabeça de nível 5): 50% do último salário durante 8 anos. */
+  pensions?: { pid: string; amountEUR: number; until: number }[];
 }
 export interface Referee {
   id: string; name: string; nationality: string; birthDate: string;
@@ -47,6 +55,8 @@ export interface RetiredPlayer { id: string; name: string; nationality: string; 
 export interface World {
   seed: string; season: number;
   retired?: RetiredPlayer[];
+  /** Transferências do defeso que entram nas contas da época seguinte. */
+  pendingLedgers?: Record<string, { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number }>;
   countries: Omit<CountryDef, 'cities'>[];
   entities: Entity[]; federations: Federation[];
   clubs: Club[]; players: WorldPlayer[]; coaches: WorldCoach[]; referees: Referee[]; presidents: President[];
@@ -217,6 +227,7 @@ export function generateWorld(seed = 'rugball-1990', season = 1990): World {
       const fx = currencyFor(country.code, season);
       c.budgetLocal = Math.round(c.budgetEUR * fx.perEUR);
       c.currency = fx.code;
+      c.cash = Math.round(c.budgetEUR * 0.2);
       c.members = Math.round((c.size === 'grande' ? rng.range(30e3, 120e3) : c.size === 'medio' ? rng.range(8e3, 30e3) : rng.range(1e3, 8e3)) * Math.sqrt(country.economy));
       c.fans = Math.round(c.members * rng.range(6, 14));
       c.stadium.capacity = Math.round((c.size === 'grande' ? rng.range(28e3, 60e3) : c.size === 'medio' ? rng.range(10e3, 28e3) : rng.range(2.5e3, 10e3)) / 100) * 100;

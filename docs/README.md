@@ -14,10 +14,17 @@
 | 10 | [Motor de jogo e calibração](10-motor-e-calibracao.md) | O que o motor faz, números atuais, o que falta afinar |
 | 11 | [Geração do mundo](11-geracao-do-mundo.md) | Países, cidades, clubes, plantéis, treinadores e árbitros de 1990 |
 | 12 | [Épocas e história](12-epocas-e-historia.md) | Calendário, ligas, playoff, disciplina, lesões, evolução, draft, defeso |
+| 13 | [Mercado e finanças](13-mercado-e-financas.md) | Receitas, despesas, limite salarial, castigos, valores, salários, transferências |
 
 Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
+
+### 2026-12-03
+
+- Mercado de transferências (verão e inverno), renovações, jogadores livres.
+- Finanças públicas por clube e por época, limite salarial de 70%, multa, proibição de inscrever, perda de pontos e falência.
+- Cláusulas de descida (-40%) e de subida (+15%) nos salários; contratos de formação com o salário mínimo.
 
 ### 2026-12-02 (4.ª ronda)
 

@@ -42,6 +42,20 @@ while (w.season <= until) {
     console.log(`  ${country}: campeão ${name(club)} · melhor marcador ${ts ? `${pname(ts.pid)} (${ts.goals})` : '-'} · sobem ${ups.join(', ')} · descem ${downs.join(', ')}`);
   }
   console.log(`  Defeso: ${off.retired.length} reformas, ${off.draft.length} escolhas no draft, ${off.academy.length} formados nas academias, ${off.signings.length} contratações, ${off.coaches.length} trocas de treinador`);
+  // Finanças e mercado.
+  const fmt = (v: number) => `${(v / 1e6).toFixed(1)} M€`;
+  for (const tier of ['platinum', 'silver', 'bronze']) {
+    const acc = off.accounts.filter((a) => Object.entries(res.tables).some(([k, t]) => k.endsWith(`:${tier}`) && t.some((r) => r.club === a.club)));
+    if (!acc.length) continue;
+    const avg = (f: (a: typeof acc[number]) => number) => acc.reduce((s2, a) => s2 + f(a), 0) / acc.length;
+    console.log(`  Finanças ${tier}: receita média ${fmt(avg((a) => a.totalRevenue))}, salários ${Math.round(100 * avg((a) => a.wageRatio))}% das receitas, resultado médio ${fmt(avg((a) => a.result))}`);
+  }
+  const allT = [...res.transfers, ...off.transfers];
+  const record = allT.sort((a, b) => b.feeEUR - a.feeEUR)[0];
+  console.log(`  Mercado: ${allT.length} transferências (${res.transfers.length} no inverno), ${off.contracts.renewed} renovações, ${off.contracts.released} saídas a custo zero${record ? `; maior: ${record.name} por ${fmt(record.feeEUR)} (${name(record.from)} → ${name(record.to)})` : ''}`);
+  if (off.wageCuts.length) console.log(`  Reduções salariais negociadas: ${off.wageCuts.length} clubes (média ${Math.round(off.wageCuts.reduce((a, b) => a + b.cut, 0) / off.wageCuts.length)}%)`);
+  const sanc = off.accounts.filter((a) => a.sanctions.length);
+  if (sanc.length) console.log(`  Castigos financeiros: ${sanc.map((a) => `${name(a.club)}: ${a.sanctions.join(', ')}`).slice(0, 6).join(' · ')}${sanc.length > 6 ? ` (+${sanc.length - 6})` : ''}`);
   const best = off.draft.sort((a, b) => b.potencial - a.potencial)[0];
   if (best) console.log(`  Melhor promessa do draft: ${best.name} (${best.country}, potencial ${best.potencial}), escolha n.º ${best.pick} de ${name(best.club)}`);
   const errs = validateWorld(w);

@@ -20,7 +20,8 @@
 4. **Draft nacional**: 40 atletas universitários por país; escolhem os clubes da Bronze, pela ordem inversa da classificação, em até 6 rondas.
 5. **Plantéis**: ficam sempre com 25 jogadores e pelo menos 2 pontapeadores e 2 cabeceadores. Quem sobra fica livre no seu país; quem falta é contratado entre os livres (ou é gerado um jogador livre).
 6. **Treinadores**: a reputação sobe e desce com os resultados; os clubes que descem despedem metade das vezes, os quatro últimos de cada liga um quarto das vezes; os treinadores com mais de 60 anos reformam-se aos poucos.
-7. **Orçamentos**: aproximam-se do valor da nova divisão, e são convertidos para a moeda e o câmbio do ano seguinte (escudos, pesetas, marcos, cruzeiros e australes nos anos 90).
+7. **Mercado e finanças**: contas da época, castigos, renovações, janela de verão e ajuste salarial (ver [Mercado e finanças](13-mercado-e-financas.md)).
+8. **Orçamentos**: a receita esperada na nova divisão, na moeda e no câmbio do ano seguinte (escudos, pesetas, marcos, cruzeiros e australes nos anos 90).
 
 ## Duração da história completa
 
@@ -30,7 +31,6 @@
 
 ## O que ainda falta
 
-- Mercado de transferências e finanças das épocas (receitas, salários, limite de 70%, castigos).
 - Competições continentais, Intercontinental e seleções (Mundial, Europeu, Américas).
 - Eleições (presidentes de clubes, federações e entidades).
 - Meteorologia real histórica (por agora o tempo é plausível para a latitude e o mês).

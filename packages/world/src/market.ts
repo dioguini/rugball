@@ -1,0 +1,144 @@
+import { formationSlots, type Pos, type Rng } from '../../engine/src/index';
+import { overall, type Club, type Tier, type World, type WorldPlayer } from './generate';
+import { expectedRevenue, marketValue, rookieWage, wageFor, type Ledger, emptyLedger } from './finance';
+import { ageAt, countryOfClub, freeIdOf, isFree, Squads } from './squads';
+import { COUNTRIES } from './data/countries';
+
+export interface TransferRec {
+  season: number; window: 'verao' | 'inverno'; pid: string; name: string; pos: string; age: number; overall: number;
+  from: string; to: string; feeEUR: number; salaryEUR: number; type: 'definitiva' | 'livre';
+}
+
+const TIER_RANK: Record<Tier, number> = { platinum: 0, silver: 1, bronze: 2 };
+const TIER_TARGET: Record<Tier, number> = { platinum: 74, silver: 66, bronze: 58 };
+const SPEND: Record<string, number> = { ambicioso: 0.25, populista: 0.2, prudente: 0.1 };
+
+/** Contratos que acabam: o clube renova com quem conta; os outros ficam livres (sem custo de transferência). */
+export function renewContracts(w: World, year: number, rng: Rng, countries: Set<string>): { renewed: number; released: number } {
+  let renewed = 0, released = 0;
+  const clubs = new Map(w.clubs.map((c) => [c.id, c]));
+  const median = new Map<string, number>();
+  for (const c of w.clubs) {
+    if (!countries.has(c.country)) continue;
+    const ovs = w.players.filter((p) => p.clubId === c.id).map(overall).sort((a, b) => a - b);
+    median.set(c.id, ovs[Math.floor(ovs.length / 2)] ?? 50);
+  }
+  const wageBill = new Map<string, number>();
+  for (const p of w.players) wageBill.set(p.clubId, (wageBill.get(p.clubId) ?? 0) + p.salaryEUR);
+  for (const p of w.players) {
+    const c = clubs.get(p.clubId);
+    if (!c || !countries.has(c.country) || p.loanFrom || p.contractUntil > year) continue;
+    const age = ageAt(p, year + 1);
+    // Renova-se com quem conta para o onze, com os jovens e com quem dá profundidade a baixo custo.
+    const wanted = age <= 33 && (overall(p) >= median.get(c.id)! - 3 || age < 24 || p.salaryEUR <= rookieWage(c, year + 1) * 1.6);
+    const newWage = wageFor(p, c, year + 1);
+    const fits = wageBill.get(c.id)! - p.salaryEUR + newWage <= 0.66 * expectedRevenue(c, year + 1);
+    if (wanted && fits && rng.chance(0.85)) {
+      wageBill.set(c.id, wageBill.get(c.id)! - p.salaryEUR + newWage);
+      p.salaryEUR = newWage;
+      p.contractUntil = year + 1 + (age < 26 ? rng.int(2, 4) : rng.int(1, 3));
+      renewed++;
+    } else {
+      wageBill.set(c.id, wageBill.get(c.id)! - p.salaryEUR);
+      p.clubId = freeIdOf(c.country);
+      p.salaryEUR = 0;
+      released++;
+    }
+  }
+  return { renewed, released };
+}
+
+/** Pior titular por posição na formação do treinador do clube (para saber onde reforçar). */
+function weakestSpot(w: World, c: Club, squad: WorldPlayer[]): { pos: Pos; ov: number } | null {
+  const coach = w.coaches.find((k) => k.id === c.coachId);
+  if (!coach) return null;
+  const need = new Map<Pos, number>();
+  for (const s of formationSlots(coach.style)) need.set(s.pos, (need.get(s.pos) ?? 0) + 1);
+  let worst: { pos: Pos; ov: number; deficit: number } | null = null;
+  for (const [pos, k] of need) {
+    const ovs = squad.filter((p) => p.pos === pos).map(overall).sort((a, b) => b - a);
+    const ov = ovs[k - 1] ?? 30;
+    const deficit = TIER_TARGET[c.tier] - ov;
+    if (!worst || deficit > worst.deficit) worst = { pos, ov, deficit };
+  }
+  return worst && worst.deficit > -4 ? worst : null;
+}
+
+/**
+ * Janela de transferências: cada clube procura reforçar a posição mais fraca do onze, dentro do orçamento e do
+ * limite salarial (70% das receitas). Compra no país, no estrangeiro (até 30% do plantel) ou entre os livres.
+ */
+export function transferWindow(w: World, year: number, window: 'verao' | 'inverno', rng: Rng, countries: Set<string>,
+  ledgers: Map<string, Ledger>, presidents: Map<string, string>): TransferRec[] {
+  const recs: TransferRec[] = [];
+  const sq = new Squads(w, rng, year, window === 'verao' ? 'v' : 'i');
+  const clubs = new Map(w.clubs.map((c) => [c.id, c]));
+  const effYear = window === 'verao' ? year + 1 : year;
+  const ledger = (id: string) => { let l = ledgers.get(id); if (!l) { l = emptyLedger(); ledgers.set(id, l); } return l; };
+  const order = w.clubs.filter((c) => countries.has(c.country) && !(c.sanctions?.banUntil && c.sanctions.banUntil >= effYear));
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng.next() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  // Os clubes da Platinum vão primeiro ao mercado.
+  order.sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier]);
+  const byClub = new Map<string, WorldPlayer[]>();
+  const rebuild = () => { byClub.clear(); for (const p of w.players) byClub.set(p.clubId, [...(byClub.get(p.clubId) ?? []), p]); };
+  rebuild();
+
+  for (const c of order) {
+    const R = expectedRevenue(c, effYear);
+    let budget = Math.max(0, (c.cash ?? 0) * 0.5) + R * (SPEND[presidents.get(c.presidentId) ?? 'prudente'] ?? 0.15);
+    const maxDeals = window === 'verao' ? 3 : 1;
+    for (let k = 0; k < maxDeals; k++) {
+      const squad = byClub.get(c.id) ?? [];
+      const spot = weakestSpot(w, c, squad);
+      if (!spot || (window === 'inverno' && TIER_TARGET[c.tier] - spot.ov < 6)) break;
+      const wages = squad.reduce((s, p) => s + p.salaryEUR, 0);
+      const wageRoom = 0.66 * R - wages;
+      const foreign = squad.filter((p) => p.nationality !== c.country).length;
+      let best: { p: WorldPlayer; fee: number; wage: number; score: number } | null = null;
+      for (const p of w.players) {
+        if (p.pos !== spot.pos || p.clubId === c.id || p.loanFrom) continue;
+        const ov = overall(p);
+        if (ov < spot.ov + 3) continue;
+        const age = ageAt(p, effYear);
+        if (age > 31) continue;
+        if (p.nationality !== c.country && foreign >= 7) continue;
+        const free = isFree(p);
+        const fromCountry = countryOfClub(p.clubId);
+        if (!countries.has(fromCountry)) continue;
+        const seller = free ? null : clubs.get(p.clubId);
+        if (!free && !seller) continue;
+        // Fora do continente só por exceção; fora do país só se o mercado for desse país ou de um clube com mais nível.
+        const sameContinent = COUNTRIES.find((x) => x.code === fromCountry)?.continental === COUNTRIES.find((x) => x.code === c.country)?.continental;
+        if (!sameContinent && rng.next() > 0.15) continue;
+        let fee = 0;
+        if (seller) {
+          const rel = TIER_RANK[seller.tier] - TIER_RANK[c.tier];
+          const sellerWages = (byClub.get(seller.id) ?? []).reduce((s2, q) => s2 + q.salaryEUR, 0);
+          const mustSell = sellerWages > 0.68 * expectedRevenue(seller, effYear);
+          fee = marketValue(p, effYear) * (rel < 0 ? 1.6 : rel === 0 ? 1.3 : 1.0) * (mustSell ? 0.75 : 1);
+          // Um titular custa mais.
+          const sellerSquad = byClub.get(seller.id) ?? [];
+          if (sellerSquad.filter((q) => q.pos === p.pos && overall(q) > ov).length < 2) fee *= 1.25;
+          // O jogador só quer ir para um clube do mesmo nível ou melhor (ou com um aumento grande).
+          const wage = wageFor(p, c, effYear);
+          if (rel < 0 && !mustSell && wage < p.salaryEUR * 1.4) continue;
+        }
+        const wage = wageFor(p, c, effYear);
+        if (fee > budget || wage > wageRoom + (squad.find((q) => q.pos === p.pos && overall(q) === spot.ov)?.salaryEUR ?? 0)) continue;
+        const score = (ov - spot.ov) + (age < 24 ? (p.hidden.potencial - ov) * 0.3 : 0) - fee / (R * 0.06) + rng.next();
+        if (!best || score > best.score) best = { p, fee, wage, score };
+      }
+      if (!best) break;
+      const { p, fee, wage } = best;
+      const from = p.clubId;
+      if (fee > 0) { ledger(c.id).transfersOut += fee; ledger(from).transfersIn += fee; budget -= fee; }
+      recs.push({ season: year, window, pid: p.id, name: p.name, pos: p.pos, age: ageAt(p, effYear), overall: overall(p), from, to: c.id, feeEUR: Math.round(fee), salaryEUR: wage, type: fee > 0 ? 'definitiva' : 'livre' });
+      p.clubId = c.id; p.salaryEUR = wage; p.contractUntil = effYear + rng.int(2, 5); p.number = sq.number(c.id);
+      rebuild();
+    }
+  }
+  // Plantéis acertados: quem compra dispensa excedentes, quem vende vai buscar jogadores livres.
+  for (const c of w.clubs.filter((x) => countries.has(x.country))) sq.trim(c.id);
+  for (const c of w.clubs.filter((x) => countries.has(x.country))) sq.fill(c.id, c.tier, (p) => wageFor(p, c, effYear));
+  return recs;
+}
