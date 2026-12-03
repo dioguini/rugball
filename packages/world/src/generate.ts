@@ -35,6 +35,8 @@ export interface Club {
   presidentId: string; coachId: string; rivals: string[];
   /** Reservas de tesouraria em euros (negativas = dívida). */
   cash?: number;
+  /** Receita da última época (sem vendas de jogadores), para os orçamentos seguintes. */
+  lastRevenue?: { year: number; tier: Tier; eur: number };
   /** Épocas seguidas acima do limite salarial ou com dívidas em atraso. */
   strikes?: number;
   /** Castigos financeiros em vigor: proibição de inscrever até à época indicada, pontos a descontar na época seguinte. */

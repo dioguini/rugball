@@ -16,9 +16,17 @@ const TIER_ATT: Record<Tier, number> = { platinum: 1, silver: 0.7, bronze: 0.45 
 /** Receita potencial de um clube numa época (referência para orçamentos e salários). */
 export const revenuePotential = (c: Club, year: number) => TIER_BASE[c.tier] * SIZE[c.size] * economy(c.country) ** 0.9 * priceIndex(year);
 
-/** Receita esperada (calibrada com as contas simuladas): base para orçamentos e para o limite salarial. */
+/**
+ * Receita esperada: base para orçamentos e para o limite salarial. Metade vem do modelo do escalão (calibrado com as
+ * contas simuladas) e metade do que o clube faturou na última época no mesmo escalão, sem vendas de jogadores.
+ */
 const REV_CALIB: Record<Tier, number> = { platinum: 1.0, silver: 1.25, bronze: 1.05 };
-export const expectedRevenue = (c: Club, year: number) => revenuePotential(c, year) * REV_CALIB[c.tier];
+export const expectedRevenue = (c: Club, year: number) => {
+  const model = revenuePotential(c, year) * REV_CALIB[c.tier];
+  const last = c.lastRevenue;
+  if (!last || last.tier !== c.tier || year - last.year > 2) return model;
+  return 0.5 * model + 0.5 * last.eur * (priceIndex(year) / priceIndex(last.year));
+};
 
 /** Valor de mercado de um jogador, em euros. */
 export function marketValue(p: WorldPlayer, year: number): number {
@@ -127,6 +135,7 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
         const totalRevenue = sum(revenue), totalExpenses = sum(expenses);
         const result = totalRevenue - totalExpenses;
         c.cash = (c.cash ?? 0) + result;
+        c.lastRevenue = { year, tier, eur: totalRevenue - revenue.transfers };
         const wageRatio = wages / Math.max(1, totalRevenue);
         const sanctions: string[] = [];
         const overCap = wageRatio > 0.7 || c.cash < -0.3 * totalRevenue;

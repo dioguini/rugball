@@ -26,7 +26,7 @@
 | Salários dos jogadores | Soma dos contratos |
 | Equipa técnica e estrutura | 18% dos salários dos jogadores |
 | Compras de jogadores | Transferências |
-| Academia e departamento médico | Pelo investimento (qualidade) |
+| Academia e departamento médico | 7% a 10% da receita esperada, conforme o investimento do clube |
 | Estádio | Pela lotação |
 | Pensões por exclusão | 50% do último salário durante 8 anos (lesão na cabeça de nível 5) |
 | Multas | Castigos financeiros |
@@ -37,7 +37,8 @@
 2. **Castigos**: quem passa o limite (ou tem dívida acima de 30% das receitas) leva uma multa de 2% das receitas na primeira época; na segunda seguida, proibição de inscrever jogadores; na terceira, perda de 6 pontos na época seguinte.
 3. **Falência**: dívida acima de uma época de receitas dá descida administrativa à Bronze; os lugares vagos são ocupados por quem ficou logo atrás dos lugares de subida.
 4. **Cláusulas nos contratos**: quem desce de divisão passa a ganhar 40% menos; quem sobe, 15% mais.
-5. **Ajuste salarial no defeso**: um clube acima do limite rescinde com até 3 jogadores (os mais caros para a qualidade que têm) e, se não chegar, negoceia uma redução salarial com todo o plantel.
+5. **Orçamento**: a receita esperada de cada clube é metade do modelo do escalão e metade do que faturou na última época (sem vendas de jogadores), se estava no mesmo escalão. Assim, um clube do fundo da tabela, que ganha menos em bilhetes e patrocínios, não gasta como se fosse um clube do topo.
+6. **Ajuste salarial no defeso**: um clube acima do limite rescinde com até 3 jogadores (os mais caros para a qualidade que têm) e, se não chegar, negoceia uma redução salarial com todo o plantel.
 
 ## Jogadores: valor e salário
 
