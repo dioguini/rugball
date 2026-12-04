@@ -2,7 +2,7 @@ import { generateCoach, Rng, STYLES, type Attributes, type Pos, type StyleName }
 import { clamp } from '../../engine/src/math';
 import { COUNTRIES } from './data/countries';
 import { currencyFor } from './data/currencies';
-import { overall, personName, SQUAD, type Club, type Tier, type World, type WorldPlayer } from './generate';
+import { overall, personName, SQUAD, type Club, type Tier, type World, type WorldCoach, type WorldPlayer } from './generate';
 import { ageAt, Squads, TIER_LEVEL } from './squads';
 import { applyBankruptcies, closeAccounts, emptyLedger, expectedRevenue, rookieWage, stadiumWorks, wageFor, type Accounts, type FederationAccounts, type Ledger } from './finance';
 import { renewContracts, transferWindow, type TransferRec } from './market';
@@ -206,6 +206,78 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
     for (const c of byTier) sq.fill(c.id, c.tier, (p) => wageFor(p, c, next), pool, (p) => report.signings.push({ pid: p.id, club: c.id, overall: overall(p) }));
   }
 
+  // 7. Treinadores (antes do mercado de verão, para o plantel ser montado para quem o vai treinar).
+  // Reputação pelos resultados; despedimentos face ao que a receita do clube fazia esperar; reformas; mercado de treinadores.
+  const styleNames = Object.keys(STYLES) as StyleName[];
+  const styleRel = new Map<StyleName, { sum: number; n: number }>(styleNames.map((s) => [s, { sum: 0, n: 0 }]));
+  const vacancies: Club[] = [];
+  for (const [key, table] of Object.entries(res.tables)) {
+    const tier = key.split(':')[1] as Tier;
+    const n = table.length;
+    const meanPpg = table.reduce((s2, r) => s2 + r.pts / Math.max(1, r.p), 0) / Math.max(1, n);
+    const byRevenue = [...table].sort((a, b) => expectedRevenue(clubs.get(b.club)!, season) - expectedRevenue(clubs.get(a.club)!, season)).map((r) => r.club);
+    table.forEach((row, i) => {
+      const club = clubs.get(row.club)!;
+      const coach = w.coaches.find((k) => k.id === club.coachId);
+      if (!coach) return;
+      const st = styleRel.get(coach.style)!; st.sum += row.pts / Math.max(1, row.p) - meanPpg; st.n++;
+      coach.reputation = Math.round(clamp(coach.reputation + (i === 0 ? 6 : 0) + (tier === 'platinum' ? 1 : 0) + (n / 2 - i) * 0.4, 1, 99));
+      const relegated = res.movements.some((m) => m.club === club.id && m.to !== m.from && (m.reason === 'descida' || m.reason === 'playoff') && ['platinum', 'silver', 'bronze'].indexOf(m.to) > ['platinum', 'silver', 'bronze'].indexOf(m.from));
+      const bad = i >= n - 4;
+      // Abaixo do esperado: um clube rico a meio da tabela despede com mais facilidade do que um pequeno no mesmo lugar.
+      const below = (i - byRevenue.indexOf(row.club)) / n;
+      const age = ageAt(coach, next);
+      const retires = age >= 60 && rng.chance((age - 58) / 12);
+      const fired = !retires && rng.chance(relegated ? 0.5 : below >= 0.4 ? 0.45 : bad ? 0.25 : below >= 0.25 ? 0.2 : 0.05);
+      if (!retires && !fired) return;
+      coach.clubId = null;
+      coach.leftClub = season;
+      if (retires) coach.retired = true;
+      club.coachId = null as unknown as string;
+      vacancies.push(club);
+      report.coaches.push({ club: club.id, out: coach.id, in: '', reason: retires ? 'reforma' : 'despedimento' });
+    });
+  }
+  // Os estilos que deram resultado na época são os mais copiados pelos treinadores que começam a carreira.
+  const styleWeight = styleNames.map((s) => {
+    const r = styleRel.get(s)!;
+    return (s === 'equilibrio' ? 2.2 : 1) * Math.exp(4 * clamp(r.n ? r.sum / r.n : 0, -0.4, 0.4));
+  });
+  // Mercado de treinadores: os clubes mais ricos escolhem primeiro; podem ir buscar o treinador de um clube mais pequeno.
+  const wealth = (c: Club) => expectedRevenue(c, next);
+  const tierRank = (c: Club) => ['platinum', 'silver', 'bronze'].indexOf(c.tier);
+  const queue = [...vacancies].sort((a, b) => tierRank(a) - tierRank(b) || wealth(b) - wealth(a));
+  const moved = new Set<string>();
+  const free = w.coaches.filter((k) => !k.clubId && !k.retired && ageAt(k, next) < 63 && (k.leftClub ?? 0) >= season - 4);
+  for (let qi = 0; qi < queue.length; qi++) {
+    const club = queue[qi];
+    const country = COUNTRIES.find((c) => c.code === club.country)!;
+    const R = wealth(club);
+    const fresh = Array.from({ length: 3 }, () => {
+      const base = generateCoach(rng, sq.newId('co'), styleNames[rng.weighted(styleWeight)]);
+      return { ...base, name: personName(rng, country.culture), nationality: club.country, birthDate: `${next - rng.int(32, 50)}-06-01`, clubId: null, reputation: Math.round(clamp(rng.normal(35, 10), 5, 80)), traits: [rng.pick(['calmo', 'explosivo', 'irónico', 'paternal', 'polémico'])] } as WorldCoach;
+    });
+    // Treinadores com sucesso em clubes com menos de dois terços da receita aceitam a subida (só Platinum e Silver).
+    const poachable = club.tier === 'bronze' ? [] : w.coaches.filter((k) => {
+      if (!k.clubId || moved.has(k.id) || k.reputation < 55) return false;
+      const from = clubs.get(k.clubId);
+      return !!from && played.has(from.country) && wealth(from) < (2 / 3) * R;
+    });
+    const score = (k: WorldCoach) => k.reputation + rng.normal(0, 5) - (k.nationality === club.country ? 0 : 4);
+    const cands: WorldCoach[] = [...free, ...poachable, ...fresh];
+    let best = cands[0]; let bestScore = -Infinity;
+    for (const k of cands) { const sc = score(k); if (sc > bestScore) { best = k; bestScore = sc; } }
+    const fromClub = best.clubId ? clubs.get(best.clubId) : undefined;
+    if (fresh.includes(best)) w.coaches.push(best);
+    else if (!fromClub) free.splice(free.indexOf(best), 1);
+    if (fromClub) { fromClub.coachId = null as unknown as string; queue.push(fromClub); report.coaches.push({ club: fromClub.id, out: best.id, in: '', reason: `saída para ${club.id}` }); }
+    best.clubId = club.id;
+    moved.add(best.id);
+    club.coachId = best.id;
+    const rec = report.coaches.find((r) => r.club === club.id && r.in === '');
+    if (rec) rec.in = best.id;
+  }
+
   // Mercado de verão: renovações, transferências e plantéis acertados.
   const nextLedgers = new Map<string, Ledger>();
   report.contracts = renewContracts(w, season, rng, played);
@@ -238,33 +310,6 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
     if (bill > cap) { const f = cap / bill; for (const p of squad) p.salaryEUR = Math.round(p.salaryEUR * f); report.wageCuts.push({ club: c.id, cut: Math.round((1 - f) * 100) }); }
   }
   void emptyLedger;
-
-  // 7. Treinadores: reputação pelos resultados; despedimentos e reformas.
-  for (const [key, table] of Object.entries(res.tables)) {
-    const tier = key.split(':')[1] as Tier;
-    table.forEach((row, i) => {
-      const club = clubs.get(row.club)!;
-      const coach = w.coaches.find((k) => k.id === club.coachId);
-      if (!coach) return;
-      const n = table.length;
-      coach.reputation = Math.round(clamp(coach.reputation + (i === 0 ? 6 : 0) + (tier === 'platinum' ? 1 : 0) + (n / 2 - i) * 0.4, 1, 99));
-      const relegated = res.movements.some((m) => m.club === club.id && m.to !== m.from && (m.reason === 'descida' || m.reason === 'playoff') && ['platinum', 'silver', 'bronze'].indexOf(m.to) > ['platinum', 'silver', 'bronze'].indexOf(m.from));
-      const bad = i >= n - 4;
-      const age = ageAt(coach, next);
-      const retires = age >= 60 && rng.chance((age - 58) / 12);
-      const fired = !retires && rng.chance(relegated ? 0.5 : bad ? 0.25 : 0.05);
-      if (!retires && !fired) return;
-      const styles = Object.keys(STYLES) as StyleName[];
-      const country = COUNTRIES.find((c) => c.code === club.country)!;
-      const base = generateCoach(rng, sq.newId('co'), styles[rng.weighted(styles.map((s) => (s === 'equilibrio' ? 2.2 : 1)))]);
-      const nc = { ...base, name: personName(rng, country.culture), nationality: club.country, birthDate: `${next - rng.int(32, 50)}-06-01`, clubId: club.id, reputation: Math.round(clamp(rng.normal(35, 10), 5, 80)), traits: [rng.pick(['calmo', 'explosivo', 'irónico', 'paternal', 'polémico'])] };
-      coach.clubId = null;
-      coach.leftClub = season;
-      w.coaches.push(nc);
-      club.coachId = nc.id;
-      report.coaches.push({ club: club.id, out: coach.id, in: nc.id, reason: retires ? 'reforma' : 'despedimento' });
-    });
-  }
 
   // 8. Orçamentos da nova época: receita potencial da nova divisão, na moeda e no câmbio do ano seguinte.
   for (const c of w.clubs) {

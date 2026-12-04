@@ -17,6 +17,16 @@ No fim de cada época há prémios a dois níveis:
 | Melhor gestão financeira | Clubes sem castigos financeiros | Margem (resultado sobre receitas), salários controlados e resultados desportivos acima do que o clube gasta em salários |
 | Futuro talento | Jogadores até 21 anos com pelo menos 25% dos minutos | Nota média (comparada com a posição), idade e minutos jogados |
 
+## Prémios globais: o nível da liga e as provas continentais
+
+Um prémio nacional compara jogadores da mesma liga. Um prémio global compara jogadores de ligas com níveis diferentes: brilhar numa liga mais fraca vale menos do que brilhar numa liga mais forte. Por isso, nos prémios globais (só nesses), contam também:
+
+1. **Nível da liga**: a força média dos planteis de cada liga Platinum, comparada com a das outras. Um jogador de uma das ligas mais fortes leva um bónus; um de uma das mais fracas, uma penalização.
+2. **Provas continentais**: chegar longe na Champions Cup do continente pesa (oitavos, quartos, meias-finais, final e, sobretudo, ganhá-la). A segunda prova continental vale metade. Ganhar a Taça Intercontinental dá um pequeno extra.
+3. **Peso por prémio**: o nível da liga e as provas continentais pesam mais no melhor jogador e no melhor treinador, menos no melhor defensor na linha e no futuro talento.
+
+Assim, o melhor jogador de Portugal pode ser o melhor nacional sem ser o melhor do mundo: um jogador com números parecidos numa liga mais forte, ou que levou o clube à final da Champions Cup, fica à frente.
+
 ## A nota de cada jogo
 
 Cada jogador recebe uma nota de 3 a 10 em cada jogo da liga (6,5 é um jogo normal). A nota vem da contribuição no jogo (golos, assistências, defesas na linha, disputas ganhas, passes, faltas, cartões e resultado), comparada com a média da sua posição. Assim, um guardião, um lateral e um cabeceador podem ter a mesma nota. Quem joga pouco fica com uma nota mais perto da média.

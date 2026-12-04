@@ -25,7 +25,7 @@ export interface WorldPlayer extends PlayerDef {
   loanFrom?: string;
   draftSeason?: number;
 }
-export interface WorldCoach extends CoachDef { nationality: string; birthDate: string; clubId: string | null; reputation: number; traits: string[]; /** Ano em que deixou o último clube. */ leftClub?: number; }
+export interface WorldCoach extends CoachDef { nationality: string; birthDate: string; clubId: string | null; reputation: number; traits: string[]; /** Ano em que deixou o último clube. */ leftClub?: number; /** Reformado: já não volta a treinar. */ retired?: boolean; }
 export interface ClubStaff { adjunto: number; preparadorFisico: number; diagnostico: number; recuperacao: number; }
 export interface Club {
   id: string; country: string; name: string; short: string; city: string; lat: number; lon: number; founded: number;
