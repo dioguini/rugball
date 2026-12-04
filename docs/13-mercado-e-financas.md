@@ -95,7 +95,7 @@ Cada federação tem contas próprias, fechadas no fim de cada época.
 6. **Ambição e dinheiro** (desde a janela de inverno de 2002): um clube mais rico do que a mediana da sua divisão quer um onze melhor (mais 6 pontos de nível por cada vez que duplica a receita da mediana, até 12) e, se tiver folga no limite salarial, pode pagar a um reforço o salário que ele pede (até 15% da receita). Assim, os melhores jogadores vão para os clubes e as ligas mais ricas. Até ao verão de 2001, o mercado não tinha esta regra e o nível das ligas era quase igual em todos os países: a era amadora do Rugball.
 7. Os clubes da Platinum vão primeiro ao mercado.
 
-## Investidores, crises e gerações de ouro (desde o verão de 2020)
+## Investidores, crises e gerações de ouro (desde o verão de 2021)
 
 Para o mundo ter emoção dentro do expectável: os clubes ricos continuam a ganhar mais vezes, mas há histórias que mudam o rumo de um clube durante vários anos. São raras, têm uma causa, e o resto segue as regras de sempre (mercado, limite salarial, castigos).
 
