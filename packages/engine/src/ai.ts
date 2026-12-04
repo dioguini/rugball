@@ -4,7 +4,7 @@ import type { Match } from './match';
 import * as OFF from './officials';
 import { TUNING } from './params';
 import type { Incident, PlayerState } from './state';
-import { formationSlots, type Slot } from './tactics';
+import { formationSlots, STYLES, type Slot } from './tactics';
 import type { BodyPart, RestartType, Side } from './types';
 
 const R = TUNING.ballRadius;
@@ -105,8 +105,7 @@ export function goalGuard(m: Match, side: Side): PlayerState | null { return lin
 export const isLineGuard = (m: Match, p: PlayerState) => lineGuards(m, p.side).includes(p);
 /** Quantos guardiões de linha: estratégia do estilo (Muralha 3, Cofre 2, os outros 1), mais 1 a defender o resultado. */
 export function lineGuardCount(m: Match, side: Side): number {
-  const base: Record<string, number> = { muralha: 3, cofre: 2, equilibrio: 1, carrossel: 1, canhao: 1, bombardeiro: 1 };
-  return Math.min(3, (base[m.styles[side]] ?? 1) + (modeOf(m, side) === 'defend' ? 1 : 0));
+  return Math.min(3, (STYLES[m.styles[side]]?.lineGuards ?? 1) + (modeOf(m, side) === 'defend' ? 1 : 0));
 }
 function designateGuards(m: Match) {
   const g: [PlayerState[], PlayerState[]] = [[], []];
