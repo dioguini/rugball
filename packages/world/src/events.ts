@@ -46,6 +46,8 @@ export function seasonEvents(w: World, rng: Rng, played: Set<string>, season: nu
   presidentType: (id: string) => string | undefined): WorldEvent[] {
   const out: WorldEvent[] = [];
   const next = season + 1;
+  // Candidatos a crise de todo o mundo: no máximo uma por verão, para continuar a ser um acontecimento raro.
+  const crisisCands: { c: Club; populist: boolean }[] = [];
   for (const country of played) {
     const clubs = w.clubs.filter((c) => c.country === country);
     const name = COUNTRIES.find((c) => c.code === country)!;
@@ -87,20 +89,23 @@ export function seasonEvents(w: World, rng: Rng, played: Set<string>, season: nu
     for (const c of byRevenue.slice(0, 3)) {
       if (c.tier !== 'platinum' || (c.crisis && c.crisis.until >= season - 6)) continue;
       const populist = presidentType(c.presidentId) === 'populista';
-      if (!rng.chance(EVENT_RATES.crisis * (populist ? 2 : 1))) continue;
-      const R = revenue(c);
-      // As reservas eram fictícias (ou foram gastas): ficam no máximo 10% de uma época de receita.
-      const lost = Math.max(0, (c.cash ?? 0) - 0.1 * R);
-      c.cash = (c.cash ?? 0) - lost;
-      const debt = rng.range(0.6, 1.0) * R;
-      c.crisis = { kind: populist ? 'populista' : 'gestao', from: next, until: next + 2, sponsorCut: rng.range(0.25, 0.4), debtEUR: debt };
-      // Proibição de inscrever jogadores no verão seguinte, até haver plano de pagamento.
-      c.sanctions = { ...c.sanctions, banUntil: Math.max(c.sanctions?.banUntil ?? 0, next) };
-      const m = (v: number) => `${(v / 1e6).toFixed(0)} M€`;
-      out.push({ kind: 'crise', club: c.id, season, text: (populist
-        ? `${c.name}: o presidente gastou acima das posses`
-        : `${c.name}: auditoria revela contas falsificadas`) + `; ${lost > 0 ? `${m(lost)} de reservas afinal não existem, ` : ''}dívida de ${m(debt)} a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas` });
+      if (rng.chance(EVENT_RATES.crisis * (populist ? 2 : 1))) crisisCands.push({ c, populist });
     }
+  }
+  if (crisisCands.length) {
+    const { c, populist } = rng.pick(crisisCands);
+    const R = revenue(c);
+    // As reservas eram fictícias (ou foram gastas): ficam no máximo 10% de uma época de receita.
+    const lost = Math.max(0, (c.cash ?? 0) - 0.1 * R);
+    c.cash = (c.cash ?? 0) - lost;
+    const debt = rng.range(0.6, 1.0) * R;
+    c.crisis = { kind: populist ? 'populista' : 'gestao', from: next, until: next + 2, sponsorCut: rng.range(0.25, 0.4), debtEUR: debt };
+    // Proibição de inscrever jogadores no verão seguinte, até haver plano de pagamento.
+    c.sanctions = { ...c.sanctions, banUntil: Math.max(c.sanctions?.banUntil ?? 0, next) };
+    const m = (v: number) => `${(v / 1e6).toFixed(0)} M€`;
+    out.push({ kind: 'crise', club: c.id, season, text: (populist
+      ? `${c.name}: o presidente gastou acima das posses`
+      : `${c.name}: auditoria revela contas falsificadas`) + `; ${lost > 0 ? `${m(lost)} de reservas afinal não existem, ` : ''}dívida de ${m(debt)} a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas` });
   }
   return out;
 }

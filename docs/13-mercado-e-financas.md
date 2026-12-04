@@ -103,7 +103,7 @@ Para o mundo ter emoção dentro do expectável: os clubes ricos continuam a gan
    - Injeta todos os anos entre metade e a totalidade da receita mediana da Platinum do país, durante 5 a 9 épocas. A academia melhora.
    - Com mais receita, o clube fica mais ambicioso no mercado (mais reforços, salários mais altos) e sobe.
    - Quando o investidor sai (no fim do prazo ou, raramente, de repente), o dinheiro deixa de entrar. Quem gastou à conta dele fica acima do limite salarial e tem de vender.
-2. **Crise num grande** (cada um dos 3 clubes mais ricos de cada país, cerca de 1% por época; o dobro com um presidente populista): contas falsificadas ou um presidente que gastou acima das posses.
+2. **Crise num grande** (cada um dos 3 clubes mais ricos de cada país, cerca de 1% por época; o dobro com um presidente populista; desde o verão de 2024, no máximo uma crise por verão no mundo inteiro): contas falsificadas ou um presidente que gastou acima das posses.
    - As reservas desaparecem (fica no máximo 10% de uma época de receita).
    - Fica uma dívida de 60% a 100% de uma época de receita, paga em 3 épocas.
    - Os patrocinadores afastam-se (menos 25% a 40% durante 3 épocas).
