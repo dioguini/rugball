@@ -63,6 +63,18 @@ export class Squads {
       onRelease?.(cand);
       sq = this.of(clubId);
     }
+    // Excesso numa posição (mais de 2 acima do que o plantel precisa): sai o menos valioso, para abrir vaga onde falta.
+    for (const pos of Object.keys(WANT) as Pos[]) {
+      let same = sq.filter((p) => p.pos === pos && !p.loanFrom);
+      while (same.length > WANT[pos] + 2) {
+        const value = (p: WorldPlayer) => overall(p) + (ageAt(p, this.next) < 23 ? (p.hidden.potencial - overall(p)) * 0.5 : 0);
+        const cand = same.sort((a, b) => value(a) - value(b))[0];
+        cand.clubId = freeIdOf(country);
+        cand.salaryEUR = 0;
+        onRelease?.(cand);
+        same = same.filter((p) => p !== cand);
+      }
+    }
   }
 
   /**

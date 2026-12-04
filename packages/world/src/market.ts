@@ -62,7 +62,7 @@ export function ambition(revenue: number, median: number): number {
   return Math.max(-6, Math.min(12, 6 * Math.log2(revenue / median)));
 }
 
-/** Pior titular por posição na formação do treinador do clube (para saber onde reforçar). */
+/** Posição mais fraca na formação do treinador do clube, titulares ou primeiro suplente (para saber onde reforçar). */
 function weakestSpot(w: World, c: Club, squad: WorldPlayer[], extra = 0): { pos: Pos; ov: number } | null {
   const coach = w.coaches.find((k) => k.id === c.coachId);
   if (!coach) return null;
@@ -72,8 +72,11 @@ function weakestSpot(w: World, c: Club, squad: WorldPlayer[], extra = 0): { pos:
   for (const [pos, k] of need) {
     const ovs = squad.filter((p) => p.pos === pos).map(overall).sort((a, b) => b - a);
     const ov = ovs[k - 1] ?? 30;
-    const deficit = TIER_TARGET[c.tier] + extra - ov;
-    if (!worst || deficit > worst.deficit) worst = { pos, ov, deficit };
+    // O primeiro suplente também conta (lesões, cansaço e castigos), com um alvo 6 pontos abaixo.
+    const depth = TIER_TARGET[c.tier] + extra - 6 - (ovs[k] ?? 30);
+    const starter = TIER_TARGET[c.tier] + extra - ov;
+    const deficit = Math.max(starter, depth);
+    if (!worst || deficit > worst.deficit) worst = { pos, ov: starter >= depth ? ov : (ovs[k] ?? 30), deficit };
   }
   return worst && worst.deficit > -4 ? worst : null;
 }

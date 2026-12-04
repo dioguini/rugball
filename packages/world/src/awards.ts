@@ -211,6 +211,29 @@ export function seasonAwards(w: World, res: SeasonResult, accounts: Accounts[]):
   const leagues = Object.keys(res.tables);
   const recs: AwardRec[] = [];
 
+  // Nos prémios globais, o nível da liga e as provas continentais contam: brilhar numa liga mais forte
+  // ou ganhar a Champions Cup pesa mais do que os mesmos números numa liga mais fraca.
+  const leagueLevel = new Map<string, number>();
+  for (const k of leagues.filter((x) => x.endsWith(':platinum'))) {
+    const v = res.tables[k].map((r) => res.strength?.[r.club]).filter((x): x is number => x != null);
+    if (v.length) leagueLevel.set(k, v.reduce((a, b) => a + b, 0) / v.length);
+  }
+  const lv = [...leagueLevel.values()], lm = lv.reduce((a, b) => a + b, 0) / Math.max(1, lv.length);
+  const lsd = Math.sqrt(lv.reduce((a, b) => a + (b - lm) ** 2, 0) / Math.max(1, lv.length)) || 1;
+  const leagueZ = (league: string) => (leagueLevel.has(league) ? (leagueLevel.get(league)! - lm) / lsd : 0);
+  const cont = new Map<string, { bonus: number; label: string }>();
+  const ROUND_BONUS: Record<string, number> = { r32: 0, r16: 0.05, qf: 0.15, sf: 0.25, final: 0.4 };
+  const ROUND_LABEL: Record<string, string> = { r16: 'oitavos', qf: 'quartos', sf: 'meias-finais', final: 'final' };
+  for (const [code, r] of Object.entries(res.continental ?? {})) {
+    const f = code.endsWith('_cup') ? 1 : code === 'intercontinental' ? 0 : 0.5;
+    const set = (club: string, bonus: number, label: string) => { if (bonus * f > (cont.get(club)?.bonus ?? 0)) cont.set(club, { bonus: bonus * f, label: `${label} da ${r.name}` }); };
+    for (const rd of r.rounds ?? []) for (const t of rd.ties) for (const c of [t.home, t.away]) set(c, ROUND_BONUS[rd.stage] ?? 0, ROUND_LABEL[rd.stage] ?? rd.stage);
+    if (r.winner) set(r.winner, 0.6, 'vencedor');
+    if (code === 'intercontinental' && r.winner) { const c = cont.get(r.winner); if (c) c.bonus += 0.1; }
+  }
+  const contBonus = (club: string) => cont.get(club)?.bonus ?? 0;
+  const contLabel = (club: string) => (cont.get(club) ? `, ${cont.get(club)!.label}` : '');
+
   const award = (scope: string, scopeName: string, keys: string[], global: boolean, country?: string) => {
     const inScope = new Set(keys);
     const tableOf = new Map<string, { table: TableRow[]; tier: Tier; i: number }>();
@@ -235,11 +258,12 @@ export function seasonAwards(w: World, res: SeasonResult, accounts: Accounts[]):
     };
     add('jogador', regular.map(([id, s]) => ({
       id, name: name(id), club: s.club, country: nat(id), goals: s.goals,
-      score: 0.6 * z(s) + 0.8 * (s.ratingSum / s.rated - 6.5) + 0.01 * (s.goals + s.assists + s.lineSaves) + (champions.has(s.club) ? 0.3 : 0),
-      detail: `nota ${(s.ratingSum / s.rated).toFixed(2)}, ${s.goals} golos, ${s.assists} assistências, ${s.lineSaves} defesas na linha`,
+      score: 0.6 * z(s) + 0.8 * (s.ratingSum / s.rated - 6.5) + 0.01 * (s.goals + s.assists + s.lineSaves) + (champions.has(s.club) ? 0.3 : 0)
+        + (global ? 0.45 * leagueZ(s.league) + 1.2 * contBonus(s.club) : 0),
+      detail: `nota ${(s.ratingSum / s.rated).toFixed(2)}, ${s.goals} golos, ${s.assists} assistências, ${s.lineSaves} defesas na linha${champions.has(s.club) ? ', campeão' : ''}${global ? contLabel(s.club) : ''}`,
     })));
     add('defesa', players.filter(([, s]) => s.lineSaves > 0).map(([id, s]) => ({
-      id, name: name(id), club: s.club, country: nat(id), score: s.lineSaves / 10 + (s.rated ? 0.3 * (s.ratingSum / s.rated - 6.5) : 0),
+      id, name: name(id), club: s.club, country: nat(id), score: s.lineSaves / 10 + (s.rated ? 0.3 * (s.ratingSum / s.rated - 6.5) : 0) + (global ? 0.3 * leagueZ(s.league) + 0.6 * contBonus(s.club) : 0),
       detail: `${s.lineSaves} defesas em cima da linha em ${s.apps} jogos`,
     })));
     const leagueMatches = res.matches.filter((m) => m.fixture.comp === 'liga' && m.fixture.tier && inScope.has(`${m.fixture.country}:${m.fixture.tier}`));
@@ -271,8 +295,8 @@ export function seasonAwards(w: World, res: SeasonResult, accounts: Accounts[]):
         const coach = cid ? coachById.get(cid) : undefined;
         if (!coach) return;
         const over = (exp.indexOf(r.club) - i) / t.length;
-        coachCands.push({ id: coach.id, name: coach.name, club: r.club, country: coach.nationality, score: 2 * over + (i === 0 ? 0.6 : 0) + r.pts / (3 * Math.max(1, r.p)),
-          detail: `${i + 1}.º lugar com o ${exp.indexOf(r.club) + 1}.º plantel da liga` });
+        coachCands.push({ id: coach.id, name: coach.name, club: r.club, country: coach.nationality, score: 2 * over + (i === 0 ? 0.6 : 0) + r.pts / (3 * Math.max(1, r.p)) + (global ? 0.3 * leagueZ(k) + 1.2 * contBonus(r.club) : 0),
+          detail: `${i + 1}.º lugar com o ${exp.indexOf(r.club) + 1}.º plantel da liga${global ? contLabel(r.club) : ''}` });
       });
     }
     add('treinador', coachCands);
@@ -297,7 +321,8 @@ export function seasonAwards(w: World, res: SeasonResult, accounts: Accounts[]):
     // Futuro talento: até 21 anos, vindo das camadas jovens, com minutos na liga.
     add('talento', players.filter(([id, s]) => res.season + 1 - birth(id) <= 21 && s.seconds >= 0.25 * games(s.league) * 1800 && s.rated).map(([id, s]) => ({
       id, name: name(id), club: s.club, country: nat(id), goals: s.goals,
-      score: (byPos.has(s.pos) ? 0.6 * z(s) : 0) + 0.8 * (s.ratingSum / s.rated - 6.5) + 0.15 * (21 - (res.season + 1 - birth(id))) + s.seconds / (games(s.league) * 1800),
+      score: (byPos.has(s.pos) ? 0.6 * z(s) : 0) + 0.8 * (s.ratingSum / s.rated - 6.5) + 0.15 * (21 - (res.season + 1 - birth(id))) + s.seconds / (games(s.league) * 1800)
+        + (global ? 0.3 * leagueZ(s.league) + 0.5 * contBonus(s.club) : 0),
       detail: `${res.season + 1 - birth(id)} anos, nota ${(s.ratingSum / s.rated).toFixed(2)}, ${s.apps} jogos`,
     })));
   };
