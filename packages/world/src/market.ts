@@ -53,8 +53,17 @@ export function renewContracts(w: World, year: number, rng: Rng, countries: Set<
   return { renewed, released };
 }
 
+/**
+ * Ambição desportiva: um clube mais rico do que a mediana da sua divisão quer um onze melhor (e pode pagá-lo);
+ * um mais pobre contenta-se com menos. +6 pontos de alvo por cada vez que duplica a receita da mediana.
+ */
+export function ambition(revenue: number, median: number): number {
+  if (!(median > 0) || !(revenue > 0)) return 0;
+  return Math.max(-6, Math.min(12, 6 * Math.log2(revenue / median)));
+}
+
 /** Pior titular por posição na formação do treinador do clube (para saber onde reforçar). */
-function weakestSpot(w: World, c: Club, squad: WorldPlayer[]): { pos: Pos; ov: number } | null {
+function weakestSpot(w: World, c: Club, squad: WorldPlayer[], extra = 0): { pos: Pos; ov: number } | null {
   const coach = w.coaches.find((k) => k.id === c.coachId);
   if (!coach) return null;
   const need = new Map<Pos, number>();
@@ -63,7 +72,7 @@ function weakestSpot(w: World, c: Club, squad: WorldPlayer[]): { pos: Pos; ov: n
   for (const [pos, k] of need) {
     const ovs = squad.filter((p) => p.pos === pos).map(overall).sort((a, b) => b - a);
     const ov = ovs[k - 1] ?? 30;
-    const deficit = TIER_TARGET[c.tier] - ov;
+    const deficit = TIER_TARGET[c.tier] + extra - ov;
     if (!worst || deficit > worst.deficit) worst = { pos, ov, deficit };
   }
   return worst && worst.deficit > -4 ? worst : null;
@@ -87,15 +96,22 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
   const byClub = new Map<string, WorldPlayer[]>();
   const rebuild = () => { byClub.clear(); for (const p of w.players) byClub.set(p.clubId, [...(byClub.get(p.clubId) ?? []), p]); };
   rebuild();
+  // Receita mediana de cada divisão (todos os países do mercado), para medir a ambição de cada clube.
+  const medians = new Map<Tier, number>();
+  for (const t of ['platinum', 'silver', 'bronze'] as Tier[]) {
+    const rs = order.filter((c) => c.tier === t).map((c) => expectedRevenue(c, effYear)).sort((a, b) => a - b);
+    medians.set(t, rs[Math.floor(rs.length / 2)] ?? 0);
+  }
 
   for (const c of order) {
     const R = expectedRevenue(c, effYear);
+    const extra = ambition(R, medians.get(c.tier)!);
     let budget = Math.max(0, (c.cash ?? 0) * 0.5) + R * (SPEND[presidents.get(c.presidentId) ?? 'prudente'] ?? 0.15);
-    const maxDeals = window === 'verao' ? 3 : 1;
+    const maxDeals = window === 'verao' ? (extra >= 6 ? 4 : 3) : 1;
     for (let k = 0; k < maxDeals; k++) {
       const squad = byClub.get(c.id) ?? [];
-      const spot = weakestSpot(w, c, squad);
-      if (!spot || (window === 'inverno' && TIER_TARGET[c.tier] - spot.ov < 6)) break;
+      const spot = weakestSpot(w, c, squad, extra);
+      if (!spot || (window === 'inverno' && TIER_TARGET[c.tier] + extra - spot.ov < 6)) break;
       const wages = squad.reduce((s, p) => s + p.salaryEUR, 0);
       const wageRoom = 0.61 * R - wages;
       const foreign = squad.filter((p) => p.nationality !== c.country).length;
@@ -116,10 +132,12 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
         const sameContinent = COUNTRIES.find((x) => x.code === fromCountry)?.continental === COUNTRIES.find((x) => x.code === c.country)?.continental;
         if (!sameContinent && rng.next() > 0.15) continue;
         let fee = 0;
+        let sellerMustSell = false;
         if (seller) {
           const rel = TIER_RANK[seller.tier] - TIER_RANK[c.tier];
           const sellerWages = (byClub.get(seller.id) ?? []).reduce((s2, q) => s2 + q.salaryEUR, 0);
           const mustSell = sellerWages > 0.64 * expectedRevenue(seller, effYear);
+          sellerMustSell = mustSell;
           fee = marketValue(p, effYear) * (rel < 0 ? 1.6 : rel === 0 ? 1.3 : 1.0) * (mustSell ? 0.75 : 1);
           // Um titular custa mais.
           const sellerSquad = byClub.get(seller.id) ?? [];
@@ -129,10 +147,14 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
           if (rel < 0 && !mustSell && offered < p.salaryEUR * 1.4) continue;
         }
         // O comprador oferece o que pode pagar; o jogador aceita se chegar a 80% do que pede.
+        // Um clube mais rico do que a mediana, com folga salarial, pode pagar acima da fatia normal (até 15% da receita por jogador).
         const asks = wageFor(p, c, effYear);
-        const wage = Math.min(asks, Math.max(rookieWage(c, effYear), wageOffer(c, p, effYear, squad)));
+        const room = wageRoom + (squad.find((q) => q.pos === p.pos && overall(q) === spot.ov)?.salaryEUR ?? 0);
+        const wage = Math.min(asks, Math.max(rookieWage(c, effYear), wageOffer(c, p, effYear, squad), extra > 0 ? Math.min(room, 0.15 * R) : 0));
         if (wage < asks * 0.8) continue;
-        if (fee > budget || wage > wageRoom + (squad.find((q) => q.pos === p.pos && overall(q) === spot.ov)?.salaryEUR ?? 0)) continue;
+        // Ninguém muda de clube para ganhar menos: quem tem contrato só sai com um aumento (10%), salvo se o clube tiver de vender.
+        if (seller && wage < p.salaryEUR * (sellerMustSell ? 0.9 : 1.1)) continue;
+        if (fee > budget || wage > room) continue;
         const score = (ov - spot.ov) + (age < 24 ? (p.hidden.potencial - ov) * 0.3 : 0) - fee / (R * 0.06) + rng.next();
         if (!best || score > best.score) best = { p, fee, wage, score };
       }
