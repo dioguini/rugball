@@ -7,6 +7,7 @@ import { ageAt, Squads, TIER_LEVEL } from './squads';
 import { applyBankruptcies, closeAccounts, emptyLedger, expectedRevenue, rookieWage, stadiumWorks, wageFor, type Accounts, type FederationAccounts, type Ledger } from './finance';
 import { renewContracts, transferWindow, type TransferRec } from './market';
 import type { SeasonResult } from './season';
+import { EVENT_RATES, seasonEvents, type WorldEvent } from './events';
 
 export interface PlayerConfig { curvas_idade_pct_pico: { idades: number[]; fisica: number[]; tecnica: number[]; mental: number[] }; }
 export interface OffSeasonReport {
@@ -24,6 +25,8 @@ export interface OffSeasonReport {
   /** Sócios no fim da época, por clube (antes e depois). */
   members: { club: string; from: number; to: number }[];
   transfers: TransferRec[];
+  /** Investidores, crises e gerações de ouro (ver events.ts). */
+  events?: WorldEvent[];
   contracts: { renewed: number; released: number };
   wageCuts: { club: string; cut: number }[];
 }
@@ -90,6 +93,9 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
   w.lastStandings = { ...(w.lastStandings ?? {}) };
   for (const country of played) w.lastStandings[country] = { platinum: res.tables[`${country}:platinum`].map((r) => r.club), silver: res.tables[`${country}:silver`].map((r) => r.club) };
   applyBankruptcies(w, res, acc.bankrupt);
+  // Investidores e crises (os efeitos começam na época seguinte).
+  const presType = new Map(w.presidents.map((p) => [p.id, p.personality]));
+  report.events = seasonEvents(w, rng.fork('acontecimentos'), played, season, (c) => expectedRevenue(c, next), (id) => presType.get(id));
   // Estádios: quem sobe à Platinum sem 20 000 lugares sentados tem de os construir.
   report.stadiums = stadiumWorks(w, res, next);
   // Sócios: os títulos e as subidas trazem sócios; as descidas e as épocas más afastam-nos.
@@ -167,6 +173,21 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
     // 3. Academias: cada clube forma 0 a 2 jogadores; os da Silver e da Platinum começam emprestados a um clube da Bronze.
     const bronzeNow = w.clubs.filter((c) => c.country === country && c.tier === 'bronze');
     for (const c of w.clubs.filter((x) => x.country === country)) {
+      // Geração de ouro: rara, num clube médio ou pequeno da Platinum ou da Silver. 4 a 6 talentos que ficam juntos no clube.
+      if ((c.tier === 'platinum' || c.tier === 'silver') && c.size !== 'grande' && rng.chance(EVENT_RATES.golden)) {
+        const k = rng.int(4, 6);
+        const pos = Array.from({ length: k }, () => rng.pick(SQUAD));
+        const ids: string[] = [];
+        for (const [gi, ps] of pos.entries()) {
+          // Um ou dois craques e os outros bons jogadores (potencial cerca de 80 a 88).
+          const p = makePlayer(ps, country, rng.int(18, 19), TIER_LEVEL.silver - 6 + (c.academy - 50) / 6, c.id, gi < 1 || (gi === 1 && rng.chance(0.4)) ? rng.range(30, 40) : rng.range(15, 25));
+          p.golden = season; p.number = number(c.id); p.salaryEUR = rookieWage(c, next); p.contractUntil = next + rng.int(3, 4);
+          w.players.push(p); ids.push(p.id);
+          report.academy.push({ pid: p.id, club: c.id });
+        }
+        const best = ids.map((id) => w.players.find((p) => p.id === id)!).sort((a, b) => b.hidden.potencial - a.hidden.potencial)[0];
+        (report.events ??= []).push({ kind: 'geracao_ouro', club: c.id, season, players: ids, text: `Geração de ouro na academia do ${c.name}: ${k} talentos de uma vez (o maior, ${best.name}, potencial ${best.hidden.potencial})` });
+      }
       const n = rng.chance(c.academy / 120) ? (rng.chance(c.academy / 250) ? 2 : 1) : 0;
       for (let i = 0; i < n; i++) {
         const p = makePlayer(rng.pick(SQUAD), country, 18, TIER_LEVEL.bronze - 4 + (c.academy - 50) / 6, c.id, rng.range(10, 30) * (c.academy / 70));
@@ -297,7 +318,7 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
     while (bill > cap && guard++ < 3) {
       const ovs = squad.map(overall).sort((a, b) => b - a);
       const starterCut = ovs[10] ?? 0;
-      const cand = squad.filter((p) => !p.loanFrom).sort((a, b) =>
+      const cand = squad.filter((p) => !p.loanFrom && !(p.golden && ageAt(p, next) < 22)).sort((a, b) =>
         (b.salaryEUR / Math.exp(overall(b) / 10)) * (overall(b) < starterCut ? 2 : 1) - (a.salaryEUR / Math.exp(overall(a) / 10)) * (overall(a) < starterCut ? 2 : 1))[0];
       if (!cand) break;
       cand.clubId = `${c.country}-LIVRE`; cand.salaryEUR = 0;

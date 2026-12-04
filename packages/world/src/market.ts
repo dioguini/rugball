@@ -1,3 +1,4 @@
+import { crisisFactor } from './events';
 import { formationSlots, type Pos, type Rng } from '../../engine/src/index';
 import { overall, type Club, type Tier, type World, type WorldPlayer } from './generate';
 import { expectedRevenue, marketValue, rookieWage, wageFor, wageOffer, type Ledger, emptyLedger } from './finance';
@@ -121,6 +122,8 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
       let best: { p: WorldPlayer; fee: number; wage: number; score: number } | null = null;
       for (const p of w.players) {
         if (p.pos !== spot.pos || p.clubId === c.id || p.loanFrom) continue;
+        // Uma geração de ouro fica junta pelo menos duas épocas antes de os grandes a poderem comprar.
+        if (p.golden && year - p.golden < 2) continue;
         const ov = overall(p);
         if (ov < spot.ov + 3) continue;
         const age = ageAt(p, effYear);
@@ -139,7 +142,8 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
         if (seller) {
           const rel = TIER_RANK[seller.tier] - TIER_RANK[c.tier];
           const sellerWages = (byClub.get(seller.id) ?? []).reduce((s2, q) => s2 + q.salaryEUR, 0);
-          const mustSell = sellerWages > 0.64 * expectedRevenue(seller, effYear);
+          // Em crise, o clube tem de vender (credores e plano de pagamento da dívida).
+          const mustSell = sellerWages > 0.64 * expectedRevenue(seller, effYear) || crisisFactor(seller, effYear) < 1;
           sellerMustSell = mustSell;
           fee = marketValue(p, effYear) * (rel < 0 ? 1.6 : rel === 0 ? 1.3 : 1.0) * (mustSell ? 0.75 : 1);
           // Um titular custa mais.

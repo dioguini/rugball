@@ -16,7 +16,7 @@
 
 1. **Evolução**: até aos 23 anos os jogadores crescem em direção ao potencial (mais depressa com empenho alto e sendo titulares); depois seguem as curvas de idade do físico, do técnico e do mental. Um empenho alto atrasa o declínio cerca de 2 anos.
 2. **Reformas**: obrigatória com o índice físico abaixo de 45; voluntária com probabilidade crescente a partir dos 32 anos; e por lesão na cabeça de nível 5.
-3. **Academias**: cada clube forma 0 a 2 jogadores por ano, conforme a qualidade da academia. Os formados num clube da Silver ou da Platinum começam emprestados a um clube da Bronze por uma época.
+3. **Academias**: cada clube forma 0 a 2 jogadores por ano, conforme a qualidade da academia; raramente, uma geração de ouro (desde 2020). Os formados num clube da Silver ou da Platinum começam emprestados a um clube da Bronze por uma época.
 4. **Draft nacional**: 40 atletas universitários por país; escolhem os clubes da Bronze, pela ordem inversa da classificação, em até 6 rondas.
 5. **Plantéis**: ficam sempre com 25 jogadores e pelo menos 2 pontapeadores e 2 cabeceadores. Quem sobra fica livre no seu país; quem falta é contratado entre os livres (ou é gerado um jogador livre).
 6. **Treinadores** (antes do mercado de verão, para o plantel ser montado para quem o vai treinar):
@@ -24,7 +24,7 @@
    - despedimentos: metade das vezes para quem desce, um quarto para os quatro últimos e cerca de metade para quem fica muito abaixo do que a receita do clube fazia esperar (um clube rico a meio da tabela despede mais do que um pequeno no mesmo lugar);
    - mercado de treinadores (desde o verão de 2013): os clubes escolhem por ordem de divisão e de riqueza, pela reputação, entre os treinadores livres (até 4 anos sem clube e com menos de 63 anos), três estreantes e, na Platinum e na Silver, os treinadores com sucesso de clubes com menos de dois terços da sua receita. Quem perde o treinador vai ao mercado a seguir. Antes de 2013 o substituto era sempre um estreante;
    - os estreantes escolhem mais vezes os estilos que deram resultado na época anterior, por isso a tática do Rugball evolui com o tempo.
-7. **Mercado e finanças**: contas da época, castigos, renovações, janela de verão e ajuste salarial (ver [Mercado e finanças](13-mercado-e-financas.md)).
+7. **Mercado e finanças**: contas da época, castigos, investidores e crises (desde 2020), renovações, janela de verão e ajuste salarial (ver [Mercado e finanças](13-mercado-e-financas.md)).
 8. **Orçamentos**: a receita esperada na nova divisão, na moeda e no câmbio do ano seguinte (escudos, pesetas, marcos, cruzeiros e australes nos anos 90).
 
 ## Duração da história completa

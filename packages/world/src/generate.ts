@@ -24,6 +24,8 @@ export interface WorldPlayer extends PlayerDef {
   /** Empréstimo de um formado de um clube da Silver ou da Platinum a um clube da Bronze. */
   loanFrom?: string;
   draftSeason?: number;
+  /** Ano da geração de ouro da academia a que pertence (fica no clube, não vai emprestado). */
+  golden?: number;
 }
 export interface WorldCoach extends CoachDef { nationality: string; birthDate: string; clubId: string | null; reputation: number; traits: string[]; /** Ano em que deixou o último clube. */ leftClub?: number; /** Reformado: já não volta a treinar. */ retired?: boolean; }
 export interface ClubStaff { adjunto: number; preparadorFisico: number; diagnostico: number; recuperacao: number; }
@@ -48,6 +50,10 @@ export interface Club {
   sanctions?: { banUntil?: number; points?: number };
   /** Pensões por exclusão (lesão na cabeça de nível 5): 50% do último salário durante 8 anos. */
   pensions?: { pid: string; amountEUR: number; until: number }[];
+  /** Investidor: injeção anual (euros do primeiro ano) entre as épocas indicadas. */
+  investor?: { name: string; from: number; until: number; injectionEUR: number };
+  /** Crise financeira: corte nos patrocínios entre as épocas indicadas e a dívida que a revelou. */
+  crisis?: { kind: 'gestao' | 'populista'; from: number; until: number; sponsorCut: number; debtEUR: number };
 }
 export interface Referee {
   id: string; name: string; nationality: string; birthDate: string;
@@ -83,6 +89,8 @@ export interface World {
   countries: Omit<CountryDef, 'cities'>[];
   entities: Entity[]; federations: Federation[];
   clubs: Club[]; players: WorldPlayer[]; coaches: WorldCoach[]; referees: Referee[]; presidents: President[];
+  /** Investidores, crises e gerações de ouro, por ordem. */
+  events?: import('./events').WorldEvent[];
 }
 
 export const SQUAD: Pos[] = ['G', 'G', 'G', 'G', 'G', 'L', 'L', 'L', 'L', 'M', 'M', 'M', 'M', 'M', 'P', 'P', 'P', 'E', 'E', 'E', 'E', 'C', 'C', 'C', 'C'];

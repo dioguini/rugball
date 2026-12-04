@@ -56,7 +56,8 @@ export class Squads {
     while (sq.length > 25 - missing()) {
       const count = (pos: Pos) => sq.filter((p) => p.pos === pos).length;
       const value = (p: WorldPlayer) => overall(p) + (ageAt(p, this.next) < 23 ? (p.hidden.potencial - overall(p)) * 0.5 : 0) - (count(p.pos) > WANT[p.pos] ? 0 : 1000);
-      const cand = sq.filter((p) => !p.loanFrom).sort((a, b) => value(a) - value(b))[0];
+      const kept = (p: WorldPlayer) => !!p.golden && ageAt(p, this.next) < 22;
+      const cand = sq.filter((p) => !p.loanFrom && !kept(p)).sort((a, b) => value(a) - value(b))[0];
       if (!cand) break;
       cand.clubId = freeIdOf(country);
       cand.salaryEUR = 0;
@@ -65,7 +66,7 @@ export class Squads {
     }
     // Excesso numa posição (mais de 2 acima do que o plantel precisa): sai o menos valioso, para abrir vaga onde falta.
     for (const pos of Object.keys(WANT) as Pos[]) {
-      let same = sq.filter((p) => p.pos === pos && !p.loanFrom);
+      let same = sq.filter((p) => p.pos === pos && !p.loanFrom && !(p.golden && ageAt(p, this.next) < 22));
       while (same.length > WANT[pos] + 2) {
         const value = (p: WorldPlayer) => overall(p) + (ageAt(p, this.next) < 23 ? (p.hidden.potencial - overall(p)) * 0.5 : 0);
         const cand = same.sort((a, b) => value(a) - value(b))[0];

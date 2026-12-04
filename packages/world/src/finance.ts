@@ -2,6 +2,7 @@ import { COUNTRIES } from './data/countries';
 import { currencyFor } from './data/currencies';
 import { overall, type Club, type Tier, type World, type WorldPlayer } from './generate';
 import type { SeasonResult } from './season';
+import { crisisFactor, debtService, investorInjection } from './events';
 
 /**
  * Finanças. Todos os valores internos estão em euros (ECU antes de 1999); o site mostra-os na moeda do país e do ano.
@@ -24,8 +25,9 @@ const REV_CALIB: Record<Tier, number> = { platinum: 0.95, silver: 1.0, bronze: 1
 export const expectedRevenue = (c: Club, year: number) => {
   const model = revenuePotential(c, year) * REV_CALIB[c.tier];
   const last = c.lastRevenue;
-  if (!last || last.tier !== c.tier || year - last.year > 2) return model;
-  return 0.5 * model + 0.5 * last.eur * (priceIndex(year) / priceIndex(last.year));
+  const base = !last || last.tier !== c.tier || year - last.year > 2 ? model : 0.5 * model + 0.5 * last.eur * (priceIndex(year) / priceIndex(last.year));
+  // Um investidor junta a injeção anual; uma crise corta parte da receita (ver events.ts).
+  return Math.max(0.3 * base, base * crisisFactor(c, year) - debtService(c, year)) + investorInjection(c, year);
 };
 
 /** Valor de mercado de um jogador, em euros. */
@@ -98,8 +100,8 @@ const FED_TITLE_PRIZE: Record<Tier, number> = { platinum: 0.025, silver: 0.006, 
 
 export interface Accounts {
   club: string; season: number; currency: string; perEUR: number;
-  revenue: { tv: number; tickets: number; quotas: number; sponsors: number; merchandising: number; leaguePrize: number; federationPrize: number; continentalPrizes: number; transfers: number };
-  expenses: { wages: number; staff: number; transfers: number; academyMedical: number; stadium: number; stadiumLoan: number; pensions: number; fines: number };
+  revenue: { tv: number; tickets: number; quotas: number; sponsors: number; investor: number; merchandising: number; leaguePrize: number; federationPrize: number; continentalPrizes: number; transfers: number };
+  expenses: { wages: number; staff: number; transfers: number; academyMedical: number; stadium: number; stadiumLoan: number; pensions: number; fines: number; debt: number };
   members: number; memberFee: number;
   totalRevenue: number; totalExpenses: number; result: number; cashEnd: number; wageRatio: number;
   sanctions: string[];
@@ -147,7 +149,9 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
           tv, tickets: L.tickets,
           // Quotas anuais dos sócios.
           quotas: c.members * fee,
-          sponsors: R * 0.16 * (0.8 + 0.4 * form),
+          sponsors: R * 0.16 * (0.8 + 0.4 * form) * crisisFactor(c, year),
+          // Injeção anual de um investidor (aumento de capital).
+          investor: investorInjection(c, year),
           merchandising: c.fans * 1.2 * economy(country) ** 0.5 * TIER_ATT[tier] * priceIndex(year),
           // Prémios da liga para os 5 primeiros (o campeão leva a maior parte), prémio da federação para o campeão
           // e prémios das competições continentais.
@@ -169,11 +173,13 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
           // Prestação do empréstimo das obras no estádio (enquanto durar, mesmo que o clube desça).
           stadiumLoan: c.stadium.loan && c.stadium.loan.until >= year ? c.stadium.loan.annualEUR : 0,
           pensions, fines: L.fines,
+          // Plano de pagamento da dívida de uma crise.
+          debt: debtService(c, year),
         };
         const totalRevenue = sum(revenue), totalExpenses = sum(expenses);
         const result = totalRevenue - totalExpenses;
         c.cash = (c.cash ?? 0) + result;
-        c.lastRevenue = { year, tier, eur: totalRevenue - revenue.transfers };
+        c.lastRevenue = { year, tier, eur: totalRevenue - revenue.transfers - revenue.investor };
         const wageRatio = wages / Math.max(1, totalRevenue);
         const sanctions: string[] = [];
         const overCap = wageRatio > 0.7 || c.cash < -0.3 * totalRevenue;

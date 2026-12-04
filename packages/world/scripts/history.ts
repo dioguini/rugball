@@ -62,6 +62,7 @@ while (w.season <= until) {
   const allT = [...res.transfers, ...off.transfers];
   const record = allT.sort((a, b) => b.feeEUR - a.feeEUR)[0];
   console.log(`  Mercado: ${allT.length} transferências (${res.transfers.length} no inverno), ${off.contracts.renewed} renovações, ${off.contracts.released} saídas a custo zero${record ? `; maior: ${record.name} por ${fmt(record.feeEUR)} (${name(record.from)} → ${name(record.to)})` : ''}`);
+  if (off.events?.length) { (w.events ??= []).push(...off.events); console.log(`  Acontecimentos: ${off.events.map((e) => e.text).join(' · ')}`); }
   if (off.wageCuts.length) console.log(`  Reduções salariais negociadas: ${off.wageCuts.length} clubes (média ${Math.round(off.wageCuts.reduce((a, b) => a + b.cut, 0) / off.wageCuts.length)}%)`);
   const sanc = off.accounts.filter((a) => a.sanctions.length);
   if (sanc.length) console.log(`  Castigos financeiros: ${sanc.map((a) => `${name(a.club)}: ${a.sanctions.join(', ')}`).slice(0, 6).join(' · ')}${sanc.length > 6 ? ` (+${sanc.length - 6})` : ''}`);

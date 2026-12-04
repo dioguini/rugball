@@ -95,6 +95,25 @@ Cada federação tem contas próprias, fechadas no fim de cada época.
 6. **Ambição e dinheiro** (desde a janela de inverno de 2002): um clube mais rico do que a mediana da sua divisão quer um onze melhor (mais 6 pontos de nível por cada vez que duplica a receita da mediana, até 12) e, se tiver folga no limite salarial, pode pagar a um reforço o salário que ele pede (até 15% da receita). Assim, os melhores jogadores vão para os clubes e as ligas mais ricas. Até ao verão de 2001, o mercado não tinha esta regra e o nível das ligas era quase igual em todos os países: a era amadora do Rugball.
 7. Os clubes da Platinum vão primeiro ao mercado.
 
+## Investidores, crises e gerações de ouro (desde o verão de 2020)
+
+Para o mundo ter emoção dentro do expectável: os clubes ricos continuam a ganhar mais vezes, mas há histórias que mudam o rumo de um clube durante vários anos. São raras, têm uma causa, e o resto segue as regras de sempre (mercado, limite salarial, castigos).
+
+1. **Investidor** (em cada país, cerca de 1 em cada 20 épocas): um empresário, fundo ou grupo industrial, do país ou estrangeiro, compra um clube pequeno ou médio da Platinum ou da Silver (fora dos 4 mais ricos do país).
+   - Injeta todos os anos entre metade e a totalidade da receita mediana da Platinum do país, durante 5 a 9 épocas. A academia melhora.
+   - Com mais receita, o clube fica mais ambicioso no mercado (mais reforços, salários mais altos) e sobe.
+   - Quando o investidor sai (no fim do prazo ou, raramente, de repente), o dinheiro deixa de entrar. Quem gastou à conta dele fica acima do limite salarial e tem de vender.
+2. **Crise num grande** (cada um dos 3 clubes mais ricos de cada país, cerca de 1% por época; o dobro com um presidente populista): contas falsificadas ou um presidente que gastou acima das posses.
+   - As reservas desaparecem (fica no máximo 10% de uma época de receita).
+   - Fica uma dívida de 60% a 100% de uma época de receita, paga em 3 épocas.
+   - Os patrocinadores afastam-se (menos 25% a 40% durante 3 épocas).
+   - O clube fica proibido de contratar durante uma época e é obrigado a vender: os outros clubes compram-lhe os melhores jogadores mais baratos.
+3. **Geração de ouro** (cada clube médio ou pequeno da Platinum ou da Silver, cerca de 3 em cada 1000 épocas, ou seja, 1 a 2 por ano no mundo):
+   - A academia forma 4 a 6 talentos de uma vez (18 e 19 anos): um ou dois craques (potencial até 92) e os outros bons jogadores (potencial cerca de 80 a 88).
+   - Ficam juntos no clube: não vão emprestados, têm contratos de 3 a 4 anos e ninguém os pode comprar nas 2 primeiras épocas.
+
+Tudo fica registado (`events` no defeso de cada época e no mundo) para o site e para os jornais.
+
 ## Prémios das competições continentais
 
 Em euros a preços de 1990 (crescem com o índice de preços). As competições americanas pagam 80% das europeias.
