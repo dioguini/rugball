@@ -16,10 +16,18 @@
 | 12 | [Épocas e história](12-epocas-e-historia.md) | Calendário, ligas, playoff, disciplina, lesões, evolução, draft, defeso |
 | 13 | [Mercado e finanças](13-mercado-e-financas.md) | Receitas, despesas, limite salarial, castigos, estádios, federações, valores, salários, transferências |
 | 14 | [Prémios anuais](14-premios.md) | Prémios globais (Platinum) e nacionais, nota dos jogos, júri |
+| 15 | [Equipamentos e causas](15-equipamentos.md) | Principal, secundário e de causa; patrocinadores; regra contra confusões; dias das causas |
 
 Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
+
+### 2026-12-05 (2.ª ronda)
+
+- Cada clube tem 3 equipamentos (principal, secundário e de causa), com o patrocinador no peito. As equipas e a arbitragem nunca se confundem, também para daltónicos.
+- Causas sem política: cancro, racismo, paz, fome e saúde masculina. Na semana de cada uma, joga-se com o equipamento de causa e a mensagem no peito. A política é proibida no mundo do Rugball.
+- Protótipo do direto em 3D no browser (three.js): estádio à medida da lotação, adeptos pela assistência, jogadores animados com os equipamentos, câmaras de TV, atrás da baliza, tática e livre, câmara da zona de suspensão, chuva e neve.
+- Próximas ideias, para a próxima corrida da história: agentes que se adaptam (treinadores, presidentes, clubes) e dinheiro parado nos clubes (ver [Arquitetura](09-arquitetura.md#para-a-próxima-corrida-da-história)).
 
 ### 2026-12-05
 

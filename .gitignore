@@ -3,3 +3,4 @@ dist/
 *.log
 apps/viewer/replay.json
 /data/
+apps/viewer3d/*.json

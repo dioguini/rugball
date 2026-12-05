@@ -31,9 +31,9 @@
 
 1. **Simulado antes, revelado ao vivo**: o jogo é simulado antes da hora, mas o site só revela cada momento quando ele "acontece". Todos os visitantes veem o mesmo momento ao mesmo tempo, pelo relógio do servidor.
 2. **Desenhado no browser**: o browser de quem vê desenha o jogo a partir das posições dos jogadores e da bola. Não há vídeo, o que torna o direto barato e rápido para muitos espectadores ao mesmo tempo.
-3. **Vista**: começa em 2D, vista de cima, com a altura da bola indicada (essencial para distinguir baliza baixa e alta). O 3D fica para mais tarde.
+3. **Vista**: em 3D, desenhado no browser com three.js (protótipo em [`apps/viewer3d`](../apps/viewer3d)): estádio à medida da lotação, bancadas com a assistência do jogo, jogadores animados com os equipamentos do jogo (ver [Equipamentos](15-equipamentos.md)), chuva e neve. A vista de cima em 2D ([`apps/viewer`](../apps/viewer)) fica como câmara tática.
 4. **Movimento**: os jogadores movem-se como pessoas: aceleram, travam, rodam e cansam-se conforme o corpo e as capacidades. Nada de deslizes instantâneos.
-5. **Câmaras**: câmara principal, repetição dos golos e câmara da zona de suspensão, com as reações dos jogadores com cartão azul ao entrar, durante o castigo e ao sair.
+5. **Câmaras**: câmara principal, atrás da baliza, tática (de cima), livre, repetição dos golos e câmara da zona de suspensão, com as reações dos jogadores com cartão azul ao entrar, durante o castigo e ao sair.
 6. **Celebrações**: os golos e os grandes lances têm reações dos jogadores e das bancadas.
 7. **Narração**: a dupla de analistas (narrador e comentador) relata em texto e, mais tarde, em voz. A intensidade sobe nos momentos que importam.
 8. **Publicidade**: um único bloco de 1 minuto, no intervalo (Lei 7.7), com patrocinadores inventados.
