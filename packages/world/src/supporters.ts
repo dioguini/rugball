@@ -147,7 +147,7 @@ export function updateSupporters(w: World, res: SeasonResult, rng: Rng, season: 
       appeal *= Math.exp(crng.normal(0, 0.1));
 
       const a = c.memberAges!;
-      const from = sum(a);
+      const from = Math.round(sum(a));
       let died = 0, quit = 0;
       for (let b = 0; b < BANDS; b++) {
         const d = a[b] * mortality(b);
@@ -195,8 +195,8 @@ export function updateSupporters(w: World, res: SeasonResult, rng: Rng, season: 
 }
 
 /**
- * Aumento do estádio: quem o encheu (ocupação média acima de 95%) e tem procura bem acima da lotação pode aumentá-lo,
- * se as contas o permitirem. Ambiciosos avançam mais vezes, prudentes menos.
+ * Aumento do estádio: quem o encheu (ocupação média acima de 95%) e tem procura bem acima da lotação pode aumentá-lo
+ * (até 35% mais lugares, uma obra em cada 10 anos), se as contas o permitirem. Ambiciosos avançam mais vezes, prudentes menos.
  */
 export function stadiumExpansions(w: World, rng: Rng, next: number, occupancy: Map<string, number>, tierAtt: Record<Tier, number>,
   presidentType: (id: string) => string | undefined, revenue: (c: Club) => number, seatCost: (country: string, year: number) => number,
@@ -207,9 +207,11 @@ export function stadiumExpansions(w: World, rng: Rng, next: number, occupancy: M
     if (occ == null || occ < 0.95) continue;
     const demand = stadiumDemand(c, tierAtt[c.tier]);
     if (demand < 1.15 * c.stadium.capacity) continue;
+    // Uma obra de cada vez: depois de mexer no estádio, o clube espera pelo menos 10 anos.
+    if ((c.stadium.works ?? []).some((x) => next - x.year < 10)) continue;
     const pt = presidentType(c.presidentId);
-    if (!rng.chance(pt === 'ambicioso' ? 0.35 : pt === 'prudente' ? 0.12 : 0.22)) continue;
-    const to = Math.round(Math.min(90000, c.stadium.capacity * 1.5, demand * 1.05) / 500) * 500;
+    if (!rng.chance(pt === 'ambicioso' ? 0.25 : pt === 'prudente' ? 0.08 : 0.15)) continue;
+    const to = Math.round(Math.min(90000, c.stadium.capacity * 1.35, demand * 1.05) / 500) * 500;
     if (to <= c.stadium.capacity) continue;
     // A câmara paga um quarto; o clube paga o resto com um empréstimo, se a prestação couber nas contas.
     const cost = (to - c.stadium.capacity) * seatCost(c.country, next) * 0.75;

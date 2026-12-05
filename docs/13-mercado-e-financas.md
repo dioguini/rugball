@@ -40,7 +40,7 @@
 3. **Custo**: cerca de 1000 € por lugar em 1990 (mais nos países mais ricos, e sobe com a inflação). A câmara municipal paga metade; o clube paga a outra metade com um empréstimo a 25 anos, a 4%.
 4. **Só uma vez**: se o clube descer, o estádio fica. Se voltar a subir, já não precisa de obras. A prestação continua até ao fim do empréstimo.
 5. **Mais lugares, mais bilheteira**: a assistência de cada jogo é limitada pela lotação, por isso um estádio maior também dá mais receita, se houver procura.
-6. **Aumentar um estádio cheio**: um clube que encheu o estádio na época (ocupação média acima de 95%) e tem procura pelo menos 15% acima da lotação pode aumentá-lo no defeso: até 50% mais lugares de cada vez, à medida da procura, no máximo 90 000. A câmara paga um quarto; o clube paga o resto com um empréstimo a 25 anos, só se a prestação (somada a outras obras) couber em 8% da receita esperada e o clube não tiver dívida. Presidentes ambiciosos avançam mais vezes (35% por época), prudentes menos (12%), os outros 22%.
+6. **Aumentar um estádio cheio**: um clube que encheu o estádio na época (ocupação média acima de 95%) e tem procura pelo menos 15% acima da lotação pode aumentá-lo no defeso: até 35% mais lugares de cada vez, à medida da procura, no máximo 90 000, e só uma obra em cada 10 anos. A câmara paga um quarto; o clube paga o resto com um empréstimo a 25 anos, só se a prestação (somada a outras obras) couber em 8% da receita esperada e o clube não tiver dívida. Presidentes ambiciosos avançam mais vezes (25% por época), prudentes menos (8%), os outros 15%.
 
 ## Sócios e adeptos
 
