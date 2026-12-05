@@ -49,11 +49,11 @@ As ligas melhores têm mais golos, porque os pontapeadores e cabeceadores são m
 
 Comandos: `pnpm sim 1000` (calibração), `pnpm arbitros 1000` (erros dos árbitros por categoria), `FESTEJO=180 pnpm sim 1000` (outro limite de festejo), `pnpm replay <semente>` (gravar um jogo para o visualizador). `THREADS=2` limita os núcleos usados.
 
-## Equilíbrio dos estilos (desde a época 2017/18)
+## Equilíbrio dos estilos
 
-Nos primeiros 27 anos da história, o estilo do treinador pesava mais do que o plantel. Com o mesmo plantel dos dois lados, só a mudar o estilo:
+Na primeira história de teste (1990 a 2016/17), o estilo do treinador pesava mais do que o plantel. Com o mesmo plantel dos dois lados, só a mudar o estilo:
 
-| Estilo | Pontos por jogo até 2016/17 | Desde 2017/18 |
+| Estilo | Pontos por jogo antes | Depois do equilíbrio |
 |---|---|---|
 | Bombardeiro | 1,88 | 1,33 |
 | Muralha | 1,73 | 1,37 |
@@ -62,7 +62,7 @@ Nos primeiros 27 anos da história, o estilo do treinador pesava mais do que o p
 | Equilíbrio | 1,03 | 1,44 |
 | Canhão | 1,02 | 1,46 |
 
-As causas: os cruzamentos para cabeceamento rendiam mais do que os jogadores julgavam (só o Bombardeiro os procurava a sério) e a Muralha tinha 3 guardiões fixos na linha de golo. A correção mexeu na preferência de cada estilo por cruzar ou rematar, na atitude e nos guardiões de linha da Muralha (de 3 para 2); as formações ficaram iguais. Os golos por jogo não mudaram (4,7 nestes jogos de teste). No mundo, explica-se como a evolução tática do Rugball: os estilos foram copiados e respondidos até nenhum dominar.
+As causas: os cruzamentos para cabeceamento rendiam mais do que os jogadores julgavam (só o Bombardeiro os procurava a sério) e a Muralha tinha 3 guardiões fixos na linha de golo. A correção mexeu na preferência de cada estilo por cruzar ou rematar, na atitude e nos guardiões de linha da Muralha (de 3 para 2); as formações ficaram iguais. Os golos por jogo não mudaram (4,7 nestes jogos de teste).
 
 Comando: `npx tsx packages/engine/scripts/styles.ts 1500` (o mesmo plantel real dos dois lados, só muda o estilo). Para experimentar valores sem mexer no código: `STYLE_OVERRIDE='{"canhao":{"attitude":0.4}}'`.
 

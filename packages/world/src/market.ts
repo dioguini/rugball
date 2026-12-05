@@ -54,6 +54,9 @@ export function renewContracts(w: World, year: number, rng: Rng, countries: Set<
   return { renewed, released };
 }
 
+/** Primeira época profissional: até lá (10 épocas amadoras, 1990/91 a 1999/2000) os clubes ricos não têm ambição extra. */
+export const PRO_ERA = 2000;
+
 /**
  * Ambição desportiva: um clube mais rico do que a mediana da sua divisão quer um onze melhor (e pode pagá-lo);
  * um mais pobre contenta-se com menos. +6 pontos de alvo por cada vez que duplica a receita da mediana.
@@ -109,7 +112,7 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
 
   for (const c of order) {
     const R = expectedRevenue(c, effYear);
-    const extra = ambition(R, medians.get(c.tier)!);
+    const extra = effYear >= PRO_ERA ? ambition(R, medians.get(c.tier)!) : 0;
     let budget = Math.max(0, (c.cash ?? 0) * 0.5) + R * (SPEND[presidents.get(c.presidentId) ?? 'prudente'] ?? 0.15);
     const maxDeals = window === 'verao' ? (extra >= 6 ? 4 : 3) : 1;
     for (let k = 0; k < maxDeals; k++) {

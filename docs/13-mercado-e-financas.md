@@ -110,13 +110,13 @@ Cada federação tem contas próprias, fechadas no fim de cada época.
 
 1. **Janelas**: verão (no defeso, até 3 reforços por clube, 4 para os mais ricos) e inverno (em janeiro, 1 reforço só para quem tem uma posição muito fraca).
 2. **Renovações**: no fim do contrato, o clube renova com quem conta para o onze, com os jovens e com quem é barato, desde que caiba no limite salarial; os outros saem a custo zero.
-3. **Reforços**: cada clube reforça a posição mais fraca do onze do seu treinador, dentro do orçamento (reservas e personalidade do presidente: ambicioso gasta mais, prudente menos) e do limite salarial. Compra no país, no estrangeiro (sobretudo do mesmo continente, até 30% do plantel) ou entre os livres. Desde 2013 conta também o primeiro suplente de cada posição (lesões, cansaço e castigos), com um alvo 6 pontos abaixo do titular, e nenhum plantel fica com mais de 2 jogadores acima do que precisa numa posição: sai o menos valioso.
+3. **Reforços**: cada clube reforça a posição mais fraca do onze do seu treinador, dentro do orçamento (reservas e personalidade do presidente: ambicioso gasta mais, prudente menos) e do limite salarial. Compra no país, no estrangeiro (sobretudo do mesmo continente, até 30% do plantel) ou entre os livres. Conta também o primeiro suplente de cada posição (lesões, cansaço e castigos), com um alvo 6 pontos abaixo do titular, e nenhum plantel fica com mais de 2 jogadores acima do que precisa numa posição: sai o menos valioso.
 4. **Preços**: um clube de divisão superior cobra mais (×1,6); da mesma divisão, ×1,3; um titular custa 25% mais; um clube acima do limite salarial vende 25% mais barato.
 5. **Vontade do jogador**: só desce de divisão com um grande aumento ou se o clube dele tiver de vender. Ninguém muda de clube para ganhar menos: quem tem contrato só sai com um aumento de pelo menos 10% (ou se o clube tiver de vender).
-6. **Ambição e dinheiro** (desde a janela de inverno de 2002): um clube mais rico do que a mediana da sua divisão quer um onze melhor (mais 6 pontos de nível por cada vez que duplica a receita da mediana, até 12) e, se tiver folga no limite salarial, pode pagar a um reforço o salário que ele pede (até 15% da receita). Assim, os melhores jogadores vão para os clubes e as ligas mais ricas. Até ao verão de 2001, o mercado não tinha esta regra e o nível das ligas era quase igual em todos os países: a era amadora do Rugball.
+6. **Ambição e dinheiro** (desde o verão de 2000): um clube mais rico do que a mediana da sua divisão quer um onze melhor (mais 6 pontos de nível por cada vez que duplica a receita da mediana, até 12) e, se tiver folga no limite salarial, pode pagar a um reforço o salário que ele pede (até 15% da receita). Assim, os melhores jogadores vão para os clubes e as ligas mais ricas. As primeiras 10 épocas (1990/91 a 1999/2000) são a era amadora do Rugball: o mercado não tem esta regra e o nível das ligas é quase igual em todos os países.
 7. Os clubes da Platinum vão primeiro ao mercado.
 
-## Investidores, crises e gerações de ouro (desde o verão de 2021)
+## Investidores, crises e gerações de ouro
 
 Para o mundo ter emoção dentro do expectável: os clubes ricos continuam a ganhar mais vezes, mas há histórias que mudam o rumo de um clube durante vários anos. São raras, têm uma causa, e o resto segue as regras de sempre (mercado, limite salarial, castigos).
 
@@ -124,7 +124,7 @@ Para o mundo ter emoção dentro do expectável: os clubes ricos continuam a gan
    - Injeta todos os anos entre metade e a totalidade da receita mediana da Platinum do país, durante 5 a 9 épocas. A academia melhora.
    - Com mais receita, o clube fica mais ambicioso no mercado (mais reforços, salários mais altos) e sobe.
    - Quando o investidor sai (no fim do prazo ou, raramente, de repente), o dinheiro deixa de entrar. Quem gastou à conta dele fica acima do limite salarial e tem de vender.
-2. **Crise num grande** (cada um dos 3 clubes mais ricos de cada país, cerca de 1% por época; o dobro com um presidente populista; desde o verão de 2024, no máximo uma crise por verão no mundo inteiro): contas falsificadas ou um presidente que gastou acima das posses.
+2. **Crise num grande** (cada um dos 3 clubes mais ricos de cada país, cerca de 1% por época; o dobro com um presidente populista; no máximo uma crise por verão no mundo inteiro): contas falsificadas ou um presidente que gastou acima das posses.
    - As reservas desaparecem (fica no máximo 10% de uma época de receita).
    - Fica uma dívida de 60% a 100% de uma época de receita, paga em 3 épocas.
    - Os patrocinadores afastam-se (menos 25% a 40% durante 3 épocas).
