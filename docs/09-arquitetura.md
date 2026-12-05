@@ -75,10 +75,23 @@ Cada tarefa é idempotente: se falhar, pode ser repetida sem duplicar factos.
 
 1. Especificações e parâmetros no repositório. **Feito.**
 2. Motor de jogo, árbitros em campo e visualizador 2D; calibração. **Feito** (ver [Motor e calibração](10-motor-e-calibracao.md)); a afinação continua.
-3. Geração do mundo e história desde 1990. **Em curso**: o mundo de 1990 está feito (ver [Geração do mundo](11-geracao-do-mundo.md)); falta a história.
-4. Época completa: competições, mercado, finanças, eleições.
-5. Site em todas as línguas, com direto.
-6. Media (textos e voz), redes sociais e operação autónoma.
+3. Geração do mundo e história desde 1990. **Em curso**: o mundo de 1990 está feito (ver [Geração do mundo](11-geracao-do-mundo.md)); a história completa está a ser jogada.
+4. Época completa: competições, mercado, finanças, eleições. **Feito** em modo de história (ver [Épocas](12-epocas-e-historia.md) e [Mercado](13-mercado-e-financas.md)).
+5. Base de dados (PostgreSQL) com a história e orquestrador: o mundo passa a correr sozinho, dia a dia, a partir da época atual.
+6. Site em todas as línguas, com direto.
+7. Media (textos e voz), redes sociais e operação autónoma.
+
+## Para a próxima corrida da história
+
+Ideias aprovadas que mudam o mundo desde 1990 e por isso entram todas juntas, antes de voltar a jogar a história completa:
+
+1. **Agentes que se adaptam** (aprendizagem leve, sem modelos treinados):
+   - treinadores guardam que estilos e táticas lhes correram bem e tendem a repeti-los, com teimosia e erros conforme a adaptabilidade; podem surgir modas táticas e antídotos;
+   - presidentes ajustam o orçamento ao que veem: dinheiro parado, rivais a gastar, adeptos insatisfeitos;
+   - clubes copiam o que dá certo aos rivais, por exemplo investir na academia.
+2. **Dinheiro parado**: na história atual, os clubes da Platinum gastam cada vez menos em salários (49% das receitas em 1990, 34% em 2006) e juntam reservas de mais de 2 anos de receitas. Rever a regra do orçamento para que o dinheiro volte ao jogo.
+3. **Teto do potencial**: o corte a direito nos 92 junta centenas de jogadores exatamente nos 92; trocar por uma compressão suave perto do teto.
+4. **Medir de novo** contra os alvos: receita↔classificação 0,60 a 0,75, 3 a 6 campeões diferentes por década nas ligas grandes, vencedores continentais de ligas pequenas.
 
 ## Decisões em aberto
 
