@@ -13,9 +13,9 @@
 | Receitas | Como se calculam |
 |---|---|
 | Direitos de transmissão | Vendidos em conjunto pela federação: 75% para a Platinum (metade em partes iguais, metade pela classificação), 17% para a Silver e 8% para a Bronze |
-| Bilheteira | Em cada jogo em casa: assistência (adeptos, divisão, forma da equipa, derby, limitada pela lotação) × preço do bilhete |
-| Quotas de sócios | Sócios × quota anual. A quota depende da economia do país, da divisão e da inflação (cerca de 55 € por ano em Portugal na Platinum em 1990). Os sócios aumentam com títulos (+6%), lugares de pódio (+3%), subidas (+8%) e vitórias continentais (+5%); diminuem com descidas (-8%) e épocas no fundo da tabela (-2%) |
-| Patrocínios | Pela dimensão do clube e pela classificação |
+| Bilheteira | Em cada jogo em casa: assistência × preço do bilhete. Vão ao estádio sócios (com prioridade nos lugares) e outros adeptos, conforme a divisão, a forma da equipa e o derby; a lotação limita a assistência (ver [Sócios e adeptos](#sócios-e-adeptos)) |
+| Quotas de sócios | Cada sócio paga a quota da sua idade: adultos a quota inteira (cerca de 75 € por ano em Portugal na Platinum em 1990), jovens de 15 a 24 anos 60%, crianças 30% e reformados (65 ou mais) 50%. A quota depende da economia do país, da divisão e da inflação. Os sócios entram, desistem e morrem (ver [Sócios e adeptos](#sócios-e-adeptos)) |
+| Patrocínios | Contratos de 3 épocas, com valor pelo prestígio desportivo das últimas épocas, mais prémios por objetivos e cláusula de descida (ver [Patrocínios](#patrocínios)) |
 | Merchandising | Pelo número de adeptos |
 | Prémio da federação | Para o campeão de cada divisão: 2,5% dos direitos de TV na Platinum, 0,6% na Silver e 0,3% na Bronze |
 | Prémios da liga | Só para os 5 primeiros de cada divisão (36%, 24%, 17%, 13% e 10% do prémio total): ser campeão dá vantagem. O prémio total é 12% dos direitos de TV na Platinum, 3% na Silver e 1% na Bronze |
@@ -29,7 +29,7 @@
 | Compras de jogadores | Transferências |
 | Academia e departamento médico | 7% a 10% da receita esperada, conforme o investimento do clube |
 | Estádio | Manutenção, pela lotação |
-| Obras no estádio | Prestação do empréstimo das obras para chegar aos 20 000 lugares (ver abaixo) |
+| Obras no estádio | Prestação do empréstimo das obras (para chegar aos 20 000 lugares ou para aumentar um estádio cheio; ver abaixo) |
 | Pensões por exclusão | 50% do último salário durante 8 anos (lesão na cabeça de nível 5) |
 | Multas | Castigos financeiros |
 
@@ -40,6 +40,27 @@
 3. **Custo**: cerca de 1000 € por lugar em 1990 (mais nos países mais ricos, e sobe com a inflação). A câmara municipal paga metade; o clube paga a outra metade com um empréstimo a 25 anos, a 4%.
 4. **Só uma vez**: se o clube descer, o estádio fica. Se voltar a subir, já não precisa de obras. A prestação continua até ao fim do empréstimo.
 5. **Mais lugares, mais bilheteira**: a assistência de cada jogo é limitada pela lotação, por isso um estádio maior também dá mais receita, se houver procura.
+6. **Aumentar um estádio cheio**: um clube que encheu o estádio na época (ocupação média acima de 95%) e tem procura pelo menos 15% acima da lotação pode aumentá-lo no defeso: até 50% mais lugares de cada vez, à medida da procura, no máximo 90 000. A câmara paga um quarto; o clube paga o resto com um empréstimo a 25 anos, só se a prestação (somada a outras obras) couber em 8% da receita esperada e o clube não tiver dívida. Presidentes ambiciosos avançam mais vezes (35% por época), prudentes menos (12%), os outros 22%.
+
+## Sócios e adeptos
+
+1. **Os sócios têm idade**: cada clube guarda os sócios por faixas de 5 anos (dos 0 aos 100 ou mais). Todos os anos:
+   - **Envelhecem** um ano.
+   - **Morrem** alguns, pela idade (tabela de vida europeia, aproximada): quase nenhum até aos 50, cerca de 3% por ano aos 70, 8% aos 80, 19% aos 90.
+   - **Desistem** outros: 6% por ano entre os 15 e os 29, 3,5% dos 30 aos 64, 1,5% depois dos 65 e 2% das crianças. Depois de uma descida desistem 80% mais; depois de uma época no fundo da tabela, 30% mais; depois de um título, 40% menos.
+   - **Entram** novos: filhos de sócios inscritos à nascença e adeptos que se fazem sócios (crianças inscritas pelos pais e jovens adultos, sobretudo). Entram mais depois de títulos (o dobro), subidas e boas campanhas continentais; menos depois de descidas e durante uma crise.
+2. **O estádio trava os sócios**: quantos mais sócios por lugar no estádio, menos adeptos se fazem sócios (não há lugares anuais para todos). Um estádio maior abre a porta a mais sócios.
+3. **Sócio n.º 1**: o sócio mais antigo de cada clube tem nome. Quando morre, o número passa para o sócio seguinte. Fica registado para o site e para os jornais.
+4. **Adeptos**: cada clube tem uma base de adeptos (a de 1990). O número de adeptos segue o prestígio desportivo do clube, devagar (10% da diferença por época): sobe com anos de sucesso e desce com anos maus, entre metade e o triplo da base. Os adeptos pagam a bilheteira dos não sócios e o merchandising.
+5. **Quem vai ao estádio**: em cada jogo, cerca de 30% dos sócios e 6,5% dos outros adeptos querem ir (na Platinum; menos nas outras divisões), mais com a equipa em forma e nos derbies. Os sócios têm prioridade; os outros adeptos ficam com os lugares que sobram.
+
+## Patrocínios
+
+1. **Prestígio desportivo**: cada clube tem um prestígio com memória de cerca de 3 épocas (a última época pesa 40%). Conta a classificação (a Platinum vale muito mais do que a Silver e a Bronze), o título e até onde o clube foi nas provas continentais (a segunda prova vale metade).
+2. **Contratos de 3 épocas**: quando um contrato acaba, o novo vale pelo prestígio do clube nesse momento. Pesa sobretudo o prestígio; a dimensão do clube, a economia do país e a divisão também contam. Um clube do fundo da tabela recebe cerca de metade do normal; um campeão que chega longe na Champions Cup, quase o dobro.
+3. **Prémios por objetivos**, pagos na própria época: mais 15% do contrato pelo título da Platinum e até mais 30% pela campanha continental (ganhar a Champions Cup).
+4. **Cláusula de descida**: quem desce perde 40% do contrato. Quem sobe negoceia logo um contrato novo.
+5. **Efeito**: os patrocínios valem cerca de 21% a 23% das receitas na Platinum (antes eram cerca de 13%), 15% na Silver e 15% na Bronze. Um clube pequeno que surpreende ganha dinheiro para se aguentar lá em cima; um grande em má fase só sente a queda quando o contrato acaba.
 
 ## Federações nacionais
 

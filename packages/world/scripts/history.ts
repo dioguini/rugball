@@ -1,6 +1,7 @@
 /**
  * Joga a história do Rugball época a época, a partir de 1990.
- * Uso: pnpm historia [--ate 1992] [--paises PT,ES] [--semente rugball-1990]
+ * Uso: pnpm historia [--ate 1992] [--paises PT,ES] [--semente rugball-1990] [--pasta nome]
+ * (--pasta guarda noutra pasta de data/, para testes com a mesma semente)
  * Retoma a partir da última época guardada em data/ (pode ser interrompido e continuado).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ const until = Number(arg('--ate', '1990'));
 const countries = arg('--paises')?.split(',');
 const unknown = countries?.filter((c) => !COUNTRIES.some((x) => x.code === c));
 if (unknown?.length) { console.error(`Países desconhecidos: ${unknown.join(', ')}. Códigos válidos: ${COUNTRIES.map((c) => c.code).join(', ')}`); process.exit(1); }
-const dir = resolve(repoRoot, 'data', seed);
+const dir = resolve(repoRoot, 'data', arg('--pasta', seed)!);
 mkdirSync(resolve(dir, 'epocas'), { recursive: true });
 const laws = loadLaws();
 const cfg = JSON.parse(readFileSync(resolve(repoRoot, 'config/jogador.json'), 'utf8'));
@@ -66,7 +67,12 @@ while (w.season <= until) {
   if (off.wageCuts.length) console.log(`  Reduções salariais negociadas: ${off.wageCuts.length} clubes (média ${Math.round(off.wageCuts.reduce((a, b) => a + b.cut, 0) / off.wageCuts.length)}%)`);
   const sanc = off.accounts.filter((a) => a.sanctions.length);
   if (sanc.length) console.log(`  Castigos financeiros: ${sanc.map((a) => `${name(a.club)}: ${a.sanctions.join(', ')}`).slice(0, 6).join(' · ')}${sanc.length > 6 ? ` (+${sanc.length - 6})` : ''}`);
-  if (off.stadiums.length) console.log(`  Obras nos estádios (subida à Platinum): ${off.stadiums.map((s2) => `${name(s2.club)} ${s2.from} → ${s2.to} lugares (${fmt(s2.costEUR)})`).slice(0, 4).join(' · ')}${off.stadiums.length > 4 ? ` (+${off.stadiums.length - 4})` : ''}`);
+  {
+    const m = off.members, tot = (f: (x: typeof m[number]) => number) => m.reduce((a, x) => a + f(x), 0);
+    const m1 = m.filter((x) => x.member1);
+    console.log(`  Sócios: ${tot((x) => x.from).toLocaleString('pt-PT')} → ${tot((x) => x.to).toLocaleString('pt-PT')} (entraram ${tot((x) => x.joined).toLocaleString('pt-PT')}, desistiram ${tot((x) => x.quit).toLocaleString('pt-PT')}, morreram ${tot((x) => x.died).toLocaleString('pt-PT')})${m1.length ? `; morreram ${m1.length} sócios n.º 1, por exemplo ${m1[0].member1!.died} (${name(m1[0].club)}, ${m1[0].member1!.age} anos)` : ''}`);
+  }
+  if (off.stadiums.length) console.log(`  Obras nos estádios: ${off.stadiums.map((s2) => `${name(s2.club)} ${s2.from} → ${s2.to} lugares (${fmt(s2.costEUR)})`).slice(0, 4).join(' · ')}${off.stadiums.length > 4 ? ` (+${off.stadiums.length - 4})` : ''}`);
   const fedRes = off.federations.reduce((s2, f) => s2 + f.result, 0) / Math.max(1, off.federations.length);
   if (off.federations.length) console.log(`  Federações: resultado médio ${fmt(fedRes)}; prémios de título pagos ${fmt(off.federations.reduce((s2, f) => s2 + f.expenses.titlePrizes, 0))}`);
   // Prémios anuais (júri de jornalistas e federações).

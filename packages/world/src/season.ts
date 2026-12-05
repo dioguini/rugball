@@ -216,7 +216,7 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
     const row = f.tier ? result.tables[keyOf(f.country, f.tier)].find((x) => x.club === f.home) : null;
     if (!f.neutral) {
       const g = gate(homeClub, season, { derby: s.derby, form: f.comp === 'continental' ? 1 : row && row.p ? Math.max(0, row.pts) / (3 * row.p) : 0.5, rngNext: () => rng.next() });
-      const L = ledger(f.home); L.tickets += g.revenue; L.homeGames++; L.attendance += g.attendance;
+      const L = ledger(f.home); L.tickets += g.revenue; L.homeGames++; L.attendance += g.attendance; L.membersAttendance = (L.membersAttendance ?? 0) + g.members;
     }
     if (f.comp !== 'liga' || !f.tier) return;
     const table = result.tables[keyOf(f.country, f.tier)];

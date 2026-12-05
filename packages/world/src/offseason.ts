@@ -4,7 +4,8 @@ import { COUNTRIES } from './data/countries';
 import { currencyFor } from './data/currencies';
 import { overall, personName, SQUAD, type Club, type Tier, type World, type WorldCoach, type WorldPlayer } from './generate';
 import { ageAt, Squads, TIER_LEVEL } from './squads';
-import { applyBankruptcies, closeAccounts, emptyLedger, expectedRevenue, rookieWage, stadiumWorks, wageFor, type Accounts, type FederationAccounts, type Ledger } from './finance';
+import { annuity, applyBankruptcies, closeAccounts, emptyLedger, expectedRevenue, LOAN_YEARS, rookieWage, seatCost, stadiumWorks, TIER_ATT, wageFor, type Accounts, type FederationAccounts, type Ledger } from './finance';
+import { stadiumExpansions, updateSupporters, type MembersReport } from './supporters';
 import { renewContracts, transferWindow, type TransferRec } from './market';
 import type { SeasonResult } from './season';
 import { EVENT_RATES, seasonEvents, type WorldEvent } from './events';
@@ -23,7 +24,7 @@ export interface OffSeasonReport {
   /** Obras nos estádios dos clubes que subiram à Platinum sem 20 000 lugares. */
   stadiums: { club: string; from: number; to: number; costEUR: number }[];
   /** Sócios no fim da época, por clube (antes e depois). */
-  members: { club: string; from: number; to: number }[];
+  members: MembersReport[];
   transfers: TransferRec[];
   /** Investidores, crises e gerações de ouro (ver events.ts). */
   events?: WorldEvent[];
@@ -98,27 +99,15 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
   report.events = seasonEvents(w, rng.fork('acontecimentos'), played, season, (c) => expectedRevenue(c, next), (id) => presType.get(id));
   // Estádios: quem sobe à Platinum sem 20 000 lugares sentados tem de os construir.
   report.stadiums = stadiumWorks(w, res, next);
-  // Sócios: os títulos e as subidas trazem sócios; as descidas e as épocas más afastam-nos.
+  // Sócios (morrem, desistem, entram), adeptos, prestígio e contratos de patrocínio; aumentos de estádios cheios.
+  report.members = updateSupporters(w, res, rng.fork('socios'), season);
   {
-    const mrng = rng.fork('socios');
-    const moved = new Map(res.movements.map((m) => [m.club, m]));
-    const contWinners = new Set(Object.values(res.continental ?? {}).map((c) => c.winner).filter(Boolean) as string[]);
-    for (const [k, t] of Object.entries(res.tables)) {
-      t.forEach((r, i) => {
-        const c = w.clubs.find((x) => x.id === r.club)!;
-        const pct = i / Math.max(1, t.length - 1);
-        let g = i === 0 ? 0.06 : i < 3 ? 0.03 : pct > 0.75 ? -0.02 : 0;
-        const mv = moved.get(c.id);
-        if (mv) g += ['platinum', 'silver', 'bronze'].indexOf(mv.to) < ['platinum', 'silver', 'bronze'].indexOf(mv.from) ? 0.08 : -0.08;
-        if (contWinners.has(c.id)) g += 0.05;
-        g += mrng.normal(0, 0.02);
-        const from = c.members;
-        c.members = Math.max(300, Math.round(c.members * (1 + g)));
-        c.fans = Math.max(c.members * 3, Math.round(c.fans * (1 + 1.2 * g)));
-        report.members.push({ club: c.id, from, to: c.members });
-      });
-      void k;
+    const occ = new Map<string, number>();
+    for (const [id, L] of ledgers) {
+      const c = w.clubs.find((x) => x.id === id);
+      if (c && L.homeGames) occ.set(id, L.attendance / (L.homeGames * c.stadium.capacity));
     }
+    report.stadiums.push(...stadiumExpansions(w, rng.fork('estadios'), next, occ, TIER_ATT, (id) => presType.get(id), (c) => expectedRevenue(c, next), seatCost, annuity, LOAN_YEARS));
   }
   // Cláusulas de descida e prémios de subida nos contratos: quem desce ganha 40% menos, quem sobe 15% mais.
   const rank: Record<Tier, number> = { platinum: 0, silver: 1, bronze: 2 };

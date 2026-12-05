@@ -3,6 +3,8 @@ import { currencyFor } from './data/currencies';
 import { overall, type Club, type Tier, type World, type WorldPlayer } from './generate';
 import type { SeasonResult } from './season';
 import { crisisFactor, debtService, investorInjection } from './events';
+import { Rng } from '../../engine/src/index';
+import { continentalScores, ensureSupporters, feeShare, sponsorBonus, stadiumDemand } from './supporters';
 
 /**
  * Finanças. Todos os valores internos estão em euros (ECU antes de 1999); o site mostra-os na moeda do país e do ano.
@@ -12,7 +14,7 @@ export const priceIndex = (year: number) => 1.025 ** (year - 1990);
 const economy = (country: string) => COUNTRIES.find((c) => c.code === country)!.economy;
 const TIER_BASE: Record<Tier, number> = { platinum: 12e6, silver: 4e6, bronze: 1.2e6 };
 const SIZE: Record<Club['size'], number> = { grande: 2.2, medio: 1, pequeno: 0.6 };
-const TIER_ATT: Record<Tier, number> = { platinum: 1, silver: 0.7, bronze: 0.45 };
+export const TIER_ATT: Record<Tier, number> = { platinum: 1, silver: 0.7, bronze: 0.45 };
 
 /** Receita potencial de um clube numa época (referência para orçamentos e salários). */
 export const revenuePotential = (c: Club, year: number) => TIER_BASE[c.tier] * SIZE[c.size] * economy(c.country) ** 0.9 * priceIndex(year);
@@ -21,7 +23,7 @@ export const revenuePotential = (c: Club, year: number) => TIER_BASE[c.tier] * S
  * Receita esperada: base para orçamentos e para o limite salarial. Metade vem do modelo do escalão (calibrado com as
  * contas simuladas) e metade do que o clube faturou na última época no mesmo escalão, sem vendas de jogadores.
  */
-const REV_CALIB: Record<Tier, number> = { platinum: 0.95, silver: 1.0, bronze: 1.3 };
+const REV_CALIB: Record<Tier, number> = { platinum: 1.0, silver: 1.0, bronze: 1.3 };
 export const expectedRevenue = (c: Club, year: number) => {
   const model = revenuePotential(c, year) * REV_CALIB[c.tier];
   const last = c.lastRevenue;
@@ -70,19 +72,25 @@ export function wageFor(p: WorldPlayer, club: Club, year: number): number {
   return Math.round(Math.max(base, floor) / 100) * 100;
 }
 
-export interface Ledger { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number; prizes?: number; }
-export const emptyLedger = (): Ledger => ({ tickets: 0, transfersIn: 0, transfersOut: 0, fines: 0, homeGames: 0, attendance: 0, prizes: 0 });
+export interface Ledger { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number; prizes?: number; membersAttendance?: number; }
+export const emptyLedger = (): Ledger => ({ tickets: 0, transfersIn: 0, transfersOut: 0, fines: 0, homeGames: 0, attendance: 0, prizes: 0, membersAttendance: 0 });
 
-/** Assistência e receita de bilheteira de um jogo em casa. */
-export function gate(c: Club, year: number, opts: { derby: boolean; form: number; rngNext: () => number }): { attendance: number; revenue: number } {
-  const wanted = c.fans * 0.09 * TIER_ATT[c.tier] * (0.8 + 0.4 * opts.form) * (opts.derby ? 1.4 : 1) * (0.9 + 0.2 * opts.rngNext());
+/**
+ * Assistência e receita de bilheteira de um jogo em casa. Os sócios têm prioridade nos lugares; os outros adeptos
+ * ficam com o que sobra. A lotação do estádio limita a assistência.
+ */
+export function gate(c: Club, year: number, opts: { derby: boolean; form: number; rngNext: () => number }): { attendance: number; members: number; revenue: number } {
+  const k = (opts.derby ? 1.4 : 1) * (0.9 + 0.2 * opts.rngNext());
+  const mWanted = c.members * 0.3 * TIER_ATT[c.tier] * (0.8 + 0.4 * opts.form) * k;
+  const wanted = stadiumDemand(c, TIER_ATT[c.tier], opts.form) * k;
   const attendance = Math.round(Math.min(c.stadium.capacity, wanted));
+  const members = Math.round(Math.min(attendance, mWanted));
   const price = 16 * economy(c.country) ** 0.5 * TIER_ATT[c.tier] * priceIndex(year);
-  return { attendance, revenue: attendance * price };
+  return { attendance, members, revenue: attendance * price };
 }
 
-/** Quota anual de um sócio, em euros: depende da economia do país, da divisão e da inflação. */
-export const memberFee = (c: Club, year: number) => Math.round(55 * economy(c.country) ** 0.5 * TIER_ATT[c.tier] * priceIndex(year));
+/** Quota anual de um sócio adulto, em euros: depende da economia do país, da divisão e da inflação. */
+export const memberFee = (c: Club, year: number) => Math.round(75 * economy(c.country) ** 0.5 * TIER_ATT[c.tier] * priceIndex(year));
 
 /** Lugares sentados mínimos para jogar na Platinum (requisito para subir). */
 export const PLATINUM_MIN_SEATS = 20000;
@@ -92,8 +100,9 @@ export const PLATINUM_MIN_SEATS = 20000;
  */
 export const seatCost = (country: string, year: number) => 1000 * economy(country) ** 0.5 * priceIndex(year);
 export const PUBLIC_SHARE = 0.5;
-const LOAN_YEARS = 25, LOAN_RATE = 0.04;
-const annuity = (amount: number) => (amount * LOAN_RATE) / (1 - (1 + LOAN_RATE) ** -LOAN_YEARS);
+export const LOAN_YEARS = 25;
+const LOAN_RATE = 0.04;
+export const annuity = (amount: number) => (amount * LOAN_RATE) / (1 - (1 + LOAN_RATE) ** -LOAN_YEARS);
 
 /** Prémio da federação para o campeão de cada divisão (parte dos direitos de TV). */
 const FED_TITLE_PRIZE: Record<Tier, number> = { platinum: 0.025, silver: 0.006, bronze: 0.003 };
@@ -120,8 +129,11 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
   const accounts: Accounts[] = [];
   const federations: FederationAccounts[] = [];
   const bankrupt: string[] = [];
+  const cont = continentalScores(res);
+  const srng = new Rng(`${w.seed}:adeptos:${year}`);
   for (const country of played) {
     const clubs = w.clubs.filter((c) => c.country === country);
+    for (const c of clubs) ensureSupporters(c, year, srng.fork(c.id));
     // Direitos de transmissão vendidos em conjunto pela federação: 75% para a Platinum (metade igual, metade por mérito), 17% Silver, 8% Bronze.
     const pool = clubs.reduce((s, c) => s + revenuePotential(c, year), 0) * 0.33;
     const fx = currencyFor(country, year);
@@ -138,18 +150,18 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
       const table = res.tables[`${country}:${tier}`] ?? [];
       table.forEach((row, i) => {
         const c = w.clubs.find((x) => x.id === row.club)!;
-        const R = revenuePotential(c, year);
         const n = table.length;
         const merit = (n - i) / ((n * (n + 1)) / 2);
         const tv = tier === 'platinum' ? pool * 0.75 * (0.5 / n + 0.5 * merit) : tier === 'silver' ? (pool * 0.17) / n : (pool * 0.08) / n;
         const L = ledgers.get(c.id) ?? emptyLedger();
-        const form = 1 - i / n;
         const fee = memberFee(c, year);
         const revenue = {
           tv, tickets: L.tickets,
           // Quotas anuais dos sócios.
-          quotas: c.members * fee,
-          sponsors: R * 0.16 * (0.8 + 0.4 * form) * crisisFactor(c, year),
+          // Quotas: cada idade paga a sua parte (crianças, jovens e reformados pagam menos).
+          quotas: c.memberAges!.reduce((s, n, b) => s + n * feeShare(b), 0) * fee,
+          // Contrato de patrocínio (valor pelo prestígio, ver supporters.ts) mais prémios por objetivos na época.
+          sponsors: c.sponsor!.value * priceIndex(year) * (1 + sponsorBonus(i === 0 && tier === 'platinum', cont.get(c.id) ?? 0)) * crisisFactor(c, year),
           // Injeção anual de um investidor (aumento de capital).
           investor: investorInjection(c, year),
           merchandising: c.fans * 1.2 * economy(country) ** 0.5 * TIER_ATT[tier] * priceIndex(year),

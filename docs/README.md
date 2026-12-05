@@ -21,6 +21,14 @@ Parâmetros numéricos para o motor: [`config/`](../config).
 
 ## Registo de decisões
 
+### 2026-12-05
+
+- Sócios por idades: envelhecem, morrem, desistem (mais depois de épocas más) e entram (filhos de sócios e adeptos, mais depois de títulos e subidas). A quota depende da idade. Cada clube tem um sócio n.º 1 com nome.
+- Adeptos seguem o prestígio desportivo do clube, em vez de crescerem sem limite. Os sócios têm prioridade nos lugares do estádio e um estádio pequeno trava a entrada de sócios.
+- Estádios cheios podem ser aumentados, se as contas o permitirem.
+- Patrocínios pelo desempenho: contratos de 3 épocas com valor pelo prestígio das últimas épocas, prémios por objetivos e cláusula de descida.
+- A história completa recomeça de 1990 com todas as regras desde o início.
+
 ### 2026-12-03 (4.ª ronda)
 
 - Prémios anuais globais (só as ligas Platinum, em conjunto) e nacionais (cada liga): melhor jogador, melhor defesa na linha de golo, golo mais bonito, golo ou defesa mais importante, melhor treinador, melhor gestão financeira e futuro talento. Votam jornalistas (50%) e federações (50%).

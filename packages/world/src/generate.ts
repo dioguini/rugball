@@ -54,6 +54,14 @@ export interface Club {
   investor?: { name: string; from: number; until: number; injectionEUR: number };
   /** Crise financeira: corte nos patrocínios entre as épocas indicadas e a dívida que a revelou. */
   crisis?: { kind: 'gestao' | 'populista'; from: number; until: number; sponsorCut: number; debtEUR: number };
+  /** Sócios por idades, em faixas de 5 anos (0–4, …, 100+); `members` é o total (ver supporters.ts). */
+  memberAges?: number[];
+  /** Sócio n.º 1: o sócio mais antigo, com nome; quando morre, o número passa ao seguinte. */
+  member1?: { name: string; birthYear: number; since: number };
+  /** Adeptos de base (os de 1990) e prestígio desportivo (atual e de 1990), que puxa pelos adeptos e patrocínios. */
+  fansBase?: number; prestige?: number; prestige0?: number;
+  /** Contrato de patrocínio: valor anual em euros de 1990 (corrigido pela inflação) e última época do contrato. */
+  sponsor?: { value: number; until: number };
 }
 export interface Referee {
   id: string; name: string; nationality: string; birthDate: string;
