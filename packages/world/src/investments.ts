@@ -1,11 +1,11 @@
 import type { Rng } from '../../engine/src/index';
 import type { Club, World } from './generate';
-import { emptyLedger, expectedRevenue, facilitiesOf, seatCost, TIER_ATT, type Ledger } from './finance';
+import { emptyLedger, expectedRevenue, facilitiesOf, investBase, seatCost, TIER_ATT, type Ledger } from './finance';
 import { stadiumDemand } from './supporters';
 
 /**
  * Investimento das reservas: um clube com dinheiro acima da reserva que o presidente quer guardar gasta parte do excesso
- * em obras e instalações. Cada melhoria tem retorno decrescente (o nível seguinte custa mais) e despesa anual
+ * em obras e instalações. Cada melhoria tem retorno decrescente (o nível seguinte custa mais) e um preço que depende do mercado do país (investBase), não só da receita do clube, e despesa anual
  * de manutenção ou de salários (ver closeAccounts em finance.ts).
  */
 export interface InvestmentRec {
@@ -34,7 +34,7 @@ export function investReserves(w: World, rng: Rng, played: Set<string>, next: nu
     const free = (c.cash ?? 0) - (RESERVE[pt] ?? 1) * R;
     if (free < 0.05 * R) continue;
     let budget = free * (SHARE[pt] ?? 0.3);
-    const options = optionsFor(c, R, next, occupancy.get(c.id));
+    const options = optionsFor(c, investBase(c, next), next, occupancy.get(c.id));
     // Prioridade pelo valor (o que falta mais), com o gosto de cada presidente.
     const ranked = options.map((o) => ({ o, k: o.value * rng.range(0.6, 1.4) })).sort((a, b) => b.k - a.k).map((x) => x.o);
     let done = 0;
@@ -68,7 +68,7 @@ function wear(c: Club) {
   for (const k of Object.keys(c.staff) as (keyof Club['staff'])[]) c.staff[k] = down(c.staff[k]);
 }
 
-function optionsFor(c: Club, R: number, next: number, occ: number | undefined): Option[] {
+function optionsFor(c: Club, B: number, next: number, occ: number | undefined): Option[] {
   const fac = facilitiesOf(c);
   const seat = seatCost(c.country, next);
   const cap = c.stadium.capacity;
@@ -97,14 +97,14 @@ function optionsFor(c: Club, R: number, next: number, occ: number | undefined): 
   }
   // Centro de treinos: os jogadores evoluem melhor e declinam mais devagar (ver evolvePlayer).
   if (fac.training < 95) {
-    opts.push({ kind: 'centro_treinos', cost: R * 0.04 * Math.exp((fac.training - 50) / 25), value: 2.6 * (99 - fac.training) / 50, apply: () => {
+    opts.push({ kind: 'centro_treinos', cost: B * 0.04 * Math.exp((fac.training - 50) / 25), value: 2.6 * (99 - fac.training) / 50, apply: () => {
       const from = fac.training; fac.training = Math.min(99, fac.training + 8);
       return `centro de treinos (${from} para ${fac.training})`;
     } });
   }
   // Academia: mais e melhores jogadores formados no clube.
   if (c.academy < 95) {
-    opts.push({ kind: 'academia', cost: R * 0.035 * Math.exp((c.academy - 50) / 25), value: 2.2 * (99 - c.academy) / 50, apply: () => {
+    opts.push({ kind: 'academia', cost: B * 0.035 * Math.exp((c.academy - 50) / 25), value: 2.2 * (99 - c.academy) / 50, apply: () => {
       const from = c.academy; c.academy = Math.min(99, c.academy + 6);
       return `academia (${from} para ${c.academy})`;
     } });
@@ -113,7 +113,7 @@ function optionsFor(c: Club, R: number, next: number, occ: number | undefined): 
   const keys = Object.keys(STAFF_LABEL) as (keyof typeof STAFF_LABEL)[];
   const low = keys.reduce((a, b) => (c.staff[b] < c.staff[a] ? b : a));
   if (c.staff[low] < 95) {
-    opts.push({ kind: 'equipa_tecnica', cost: R * 0.015 * Math.exp((c.staff[low] - 50) / 25), value: 2.4 * (99 - c.staff[low]) / 50, apply: () => {
+    opts.push({ kind: 'equipa_tecnica', cost: B * 0.015 * Math.exp((c.staff[low] - 50) / 25), value: 2.4 * (99 - c.staff[low]) / 50, apply: () => {
       const from = c.staff[low]; c.staff[low] = Math.min(99, from + 8);
       return `${STAFF_LABEL[low]} (${from} para ${c.staff[low]})`;
     } });

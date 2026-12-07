@@ -85,6 +85,15 @@ export function clubWealth(c: Club, year: number): number {
   return (R + 0.15 * Math.max(0, (c.cash ?? 0) - R)) / ref;
 }
 
+/**
+ * Base de preço das obras e contratações de técnicos: média geométrica entre a receita do clube e a de um clube típico
+ * da Platinum do país. Um centro de treinos custa mais ou menos o mesmo a toda a gente; só os ricos chegam ao topo.
+ */
+export function investBase(c: Club, year: number): number {
+  const ref = TIER_BASE.platinum * economy(c.country) ** 0.9 * priceIndex(year);
+  return Math.sqrt(Math.max(0, expectedRevenue(c, year)) * ref);
+}
+
 /** Peso da riqueza do clube no salário pedido: um clube com o dobro da receita paga cerca de 30% mais pelo mesmo jogador. */
 export const wealthFactor = (c: Club, year: number) => Math.max(0.75, Math.min(1.9, clubWealth(c, year) ** 0.4));
 
