@@ -1,6 +1,6 @@
 # Rugball — Mercado e finanças
 
-> Versão 0.1 · 2026-12-03 · Código em [`packages/world/src/finance.ts`](../packages/world/src/finance.ts) e [`market.ts`](../packages/world/src/market.ts).
+> Versão 0.2 · 2026-12-07 · Código em [`packages/world/src/finance.ts`](../packages/world/src/finance.ts), [`market.ts`](../packages/world/src/market.ts) e [`investments.ts`](../packages/world/src/investments.ts).
 
 ## Princípios
 
@@ -25,13 +25,19 @@
 | Despesas | Como se calculam |
 |---|---|
 | Salários dos jogadores | Soma dos contratos |
-| Equipa técnica e estrutura | 18% dos salários dos jogadores |
+| Equipa técnica e estrutura | O treinador (pela reputação) e o resto da equipa técnica: cerca de 6% da receita esperada para uma equipa média, mais para uma equipa melhor e num clube mais rico |
+| Prémios de assinatura | Metade do salário anual numa contratação a custo zero, 15% numa transferência, 20% numa renovação; mais 6% da verba de cada transferência para o empresário |
 | Compras de jogadores | Transferências |
 | Academia e departamento médico | 7% a 10% da receita esperada, conforme o investimento do clube |
-| Estádio | Manutenção, pela lotação |
+| Estádio | Manutenção, pela lotação e pelo conforto |
+| Centro de treinos | Manutenção, pelo nível |
 | Obras no estádio | Prestação do empréstimo das obras (para chegar aos 20 000 lugares ou para aumentar um estádio cheio; ver abaixo) |
 | Pensões por exclusão | 50% do último salário durante 8 anos (lesão na cabeça de nível 5) |
 | Multas | Castigos financeiros |
+| Fundação do clube | 1,5% da receita na Platinum, 1% na Silver e 0,5% na Bronze, só com reservas positivas; vai para as causas do calendário (ver [Equipamentos e causas](15-equipamentos.md)) e traz um pouco mais de adeptos |
+| Imposto sobre o lucro | 25% do resultado positivo do ano |
+
+As **obras e instalações pagas com as reservas** não entram no resultado (são património): saem da tesouraria no defeso e ficam registadas nas contas da época seguinte (ver [Onde vai o dinheiro](#onde-vai-o-dinheiro)).
 
 ## Estádios
 
@@ -41,6 +47,32 @@
 4. **Só uma vez**: se o clube descer, o estádio fica. Se voltar a subir, já não precisa de obras. A prestação continua até ao fim do empréstimo.
 5. **Mais lugares, mais bilheteira**: a assistência de cada jogo é limitada pela lotação, por isso um estádio maior também dá mais receita, se houver procura.
 6. **Aumentar um estádio cheio**: um clube que encheu o estádio na época (ocupação média acima de 95%) e tem procura pelo menos 15% acima da lotação pode aumentá-lo no defeso: até 35% mais lugares de cada vez, à medida da procura, no máximo 90 000, e só uma obra em cada 10 anos. A câmara paga um quarto; o clube paga o resto com um empréstimo a 25 anos, só se a prestação (somada a outras obras) couber em 8% da receita esperada e o clube não tiver dívida. Presidentes ambiciosos avançam mais vezes (25% por época), prudentes menos (8%), os outros 15%.
+
+## Onde vai o dinheiro
+
+Na primeira história completa (1990–2026), os clubes guardavam o dinheiro em vez de o gastar: em 2025 a Platinum tinha, a meio, 6 épocas de receita em caixa (até 12 nos países que vendem jogadores, como a Finlândia ou o País de Gales) e gastava só 29% da receita em salários. Agora o dinheiro volta ao jogo por quatro caminhos.
+
+1. **Salários pela riqueza do clube.** O jogador e o empresário sabem quem tem dinheiro:
+   - o salário pedido sobe com a receita do clube face a um clube médio da mesma divisão e com as reservas acima de uma época de receita (com o dobro da riqueza, cerca de 30% mais pelo mesmo jogador);
+   - se o clube pode oferecer mais do que o jogador pede, o empresário arranca 35% da diferença;
+   - a massa salarial que o clube pode pagar é a receita esperada mais 15% por ano das reservas acima de meia época de receita. Um clube que vende bem pode pagar mais, e as reservas vão-se gastando.
+2. **Obras e instalações com as reservas.** Cada presidente quer guardar uma reserva (prudente: uma época de receita; populista: meia; ambicioso: 40%) e investe todos os verões parte do excesso (30%, 50% e 60%), em até 3 obras, escolhidas pelo que falta mais:
+
+   | Obra | Efeito | Custo |
+   |---|---|---|
+   | Ampliação do estádio | Até 30% mais lugares, com o estádio quase sempre cheio e procura acima da lotação (uma obra em cada 8 anos; a câmara paga um quarto) | Pelos lugares |
+   | Conforto (5 níveis) | Bancadas cobertas, camarotes, restauração: cada nível sobe o preço médio do bilhete 6% e a manutenção do estádio | Pela lotação, mais caro a cada nível |
+   | Centro de treinos | Os jogadores evoluem melhor e declinam mais devagar | Sobe depressa perto do topo |
+   | Academia | Mais e melhores jogadores formados | Sobe depressa perto do topo |
+   | Equipa técnica | Melhora o lugar mais fraco (adjunto, preparador físico, diagnóstico ou recuperação), e paga mais salários todos os anos | Sobe depressa perto do topo |
+
+   **Desgaste**: acima do nível normal da divisão (62 na Platinum, 52 na Silver, 42 na Bronze), o centro de treinos, a academia e a equipa técnica perdem 10% da diferença por época. Manter-se no topo obriga a investir sempre; quem deixa de investir volta ao nível da divisão.
+3. **Fundação do clube e imposto sobre o lucro** (ver as despesas acima).
+4. **Transferências**: o orçamento para compras continua a ser metade das reservas, mais uma parte da receita conforme o presidente.
+
+**Efeito da equipa técnica no jogo:**
+- **Treino** (média do centro de treinos, do adjunto e do preparador físico): com o máximo, os jovens crescem cerca de 20% mais depressa e os veteranos declinam como se tivessem menos 9 meses; com o mínimo, o contrário.
+- **Departamento médico** (diagnóstico e recuperação): as lesões duram de 75% (o melhor) a 125% (o pior) do normal. As concussões seguem sempre o protocolo.
 
 ## Sócios e adeptos
 
@@ -96,14 +128,15 @@ Cada federação tem contas próprias, fechadas no fim de cada época.
 3. **Falência**: dívida acima de uma época de receitas dá descida administrativa à Bronze; os lugares vagos são ocupados por quem ficou logo atrás dos lugares de subida.
 4. **Cláusulas nos contratos**: quem desce de divisão passa a ganhar 40% menos; quem sobe, 15% mais.
 5. **Orçamento**: a receita esperada de cada clube é metade do modelo do escalão e metade do que faturou na última época (sem vendas de jogadores), se estava no mesmo escalão. Assim, um clube do fundo da tabela, que ganha menos em bilhetes e patrocínios, não gasta como se fosse um clube do topo.
-6. **Margem de segurança**: as receitas variam cerca de 15% de uma época para a outra (posição na tabela, bilhetes, patrocínios). Por isso os clubes planeiam os salários para cerca de 60% da receita esperada, e não para os 70% do limite.
+6. **Margem de segurança**: as receitas variam cerca de 15% de uma época para a outra (posição na tabela, bilhetes, patrocínios). Por isso os clubes planeiam os salários para cerca de 60% da base salarial (receita esperada mais 15% das reservas acima de meia época), e não para os 70% do limite.
 7. **Ajuste salarial no defeso**: um clube acima do limite rescinde com até 3 jogadores (os mais caros para a qualidade que têm) e, se não chegar, negoceia uma redução salarial com todo o plantel.
 
 ## Jogadores: valor e salário
 
 - **Valor de mercado**: cresce exponencialmente com a qualidade; sobe com o potencial dos jovens; desce depois dos 29 anos; pontapeadores e cabeceadores valem mais; é maior nos países com mais peso económico.
-- **Salário pedido**: paga a qualidade atual (não o potencial), ajustado à dimensão do clube, com um mínimo por divisão.
-- **Salário oferecido**: o clube oferece a fatia que lhe cabe numa massa salarial de 56% da receita esperada, repartida pela qualidade do plantel. O jogador aceita renovar a partir de 65% do que pede, e mudar de clube a partir de 80%.
+- **Salário pedido**: paga a qualidade atual (não o potencial), ajustado à riqueza do clube (ver [Onde vai o dinheiro](#onde-vai-o-dinheiro)), com um mínimo por divisão.
+- **Salário oferecido**: o clube oferece a fatia que lhe cabe numa massa salarial de 56% da sua base salarial (receita esperada mais 15% das reservas acima de meia época), repartida pela qualidade do plantel. O jogador aceita renovar a partir de 65% do que pede, e mudar de clube a partir de 80%.
+- **Salário acordado**: o que o jogador pede, mais 35% da folga até à oferta do clube (o empresário); nunca acima da oferta.
 - **Contratos de formação**: quem entra pelo draft ou pela academia ganha o mínimo da divisão.
 
 ## Mercado

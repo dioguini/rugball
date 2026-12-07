@@ -89,8 +89,8 @@ Ideias aprovadas que mudam o mundo desde 1990 e por isso entram todas juntas, an
    - treinadores guardam que estilos e táticas lhes correram bem e tendem a repeti-los, com teimosia e erros conforme a adaptabilidade; podem surgir modas táticas e antídotos;
    - presidentes ajustam o orçamento ao que veem: dinheiro parado, rivais a gastar, adeptos insatisfeitos;
    - clubes copiam o que dá certo aos rivais, por exemplo investir na academia.
-2. **Dinheiro parado**: na história atual, os clubes da Platinum gastam cada vez menos em salários (49% das receitas em 1990, 34% em 2006) e juntam reservas de mais de 2 anos de receitas. Rever a regra do orçamento para que o dinheiro volte ao jogo.
-3. **Teto do potencial**: o corte a direito nos 92 junta centenas de jogadores exatamente nos 92; trocar por uma compressão suave perto do teto.
+2. **Dinheiro parado** (feito, a testar): salários pela riqueza do clube, reservas que pagam salários e obras, equipa técnica com efeito no jogo, fundação e imposto sobre o lucro (ver [Mercado e finanças](13-mercado-e-financas.md#onde-vai-o-dinheiro)).
+3. **Teto do potencial** (feito): acima de 84 o potencial aproxima-se dos 92 aos poucos.
 4. **Medir de novo** contra os alvos: receita↔classificação 0,60 a 0,75, 3 a 6 campeões diferentes por década nas ligas grandes, vencedores continentais de ligas pequenas.
 
 ## Decisões em aberto
