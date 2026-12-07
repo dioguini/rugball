@@ -88,6 +88,21 @@ Todas as entidades e todos os clubes elegem o seu presidente por voto, em mandat
 4. **Campanha**: cada candidato tem um programa (por exemplo, mais dinheiro para as ligas Bronze, mais publicidade, regras mais apertadas nas finanças), apoios e polémicas. As eleições são tema forte nos jornais e nos debates.
 5. **Presidentes de clube**: qualquer sócio pode ser candidato. A personalidade do presidente (ambicioso, prudente, populista) decide quanto gasta, quanto aguenta um treinador em maus resultados e como fala com a imprensa.
 
+#### Presidentes que ajustam a política
+
+A personalidade dá o ponto de partida (o ambicioso gasta mais no mercado e em obras, o prudente guarda mais). Depois, em cada defeso, o presidente ajusta um multiplicador do orçamento, de 0,6 a 1,6, que vale para o mercado, as obras com reservas e as ampliações do estádio (ver `packages/world/src/adapt.ts`):
+
+| O que vê | Reação |
+|---|---|
+| Contas apertadas (menos de 0,2 épocas de receita em caixa, prejuízo acima de 10% ou castigo) | Gasta menos (−0,15) |
+| Dinheiro parado (acima de 1,6 épocas de receita para o prudente, 1 para o populista, 0,9 para o ambicioso) | Gasta mais (+0,1) |
+| Um rival da mesma divisão a gastar o dobro em transferências, sem resultados que o justifiquem | Gasta mais (+0,05 prudente, +0,1 os outros) |
+| Adeptos insatisfeitos (época bem abaixo do esperado ou sócios a cair mais de 3%) | Gasta mais (+0,12 populista, +0,08 ambicioso, +0,04 prudente) |
+
+Sem nada disto, o multiplicador volta aos poucos ao normal (perde 20% da diferença por ano). Um presidente novo começa no normal.
+
+**Copiar os rivais**: ao escolher onde investir as reservas, um clube dá mais peso ao que os três primeiros da sua liga têm a mais (centro de treinos, academia, equipa técnica, conforto do estádio).
+
 #### Como as eleições funcionam no motor
 
 1. **Fundadores**: os presidentes de 1990 cumprem um primeiro mandato até 1994. As primeiras eleições são em 1994.

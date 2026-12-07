@@ -105,6 +105,17 @@ O plantel é construído à imagem do treinador, por isso a tática raramente mu
 4. **Guardiões de linha**: com a bola perto da própria baliza, os defesas mais altos alinham-se na linha de golo para cortar as cabeçadas, quase como guarda-redes de cabeça (sem mãos). É uma estratégia defensiva: a Muralha e o Cofre usam 2 e os outros estilos 1. A defender o resultado no fim do jogo, junta-se mais um (até 3).
 5. **Gestão do tempo e urgência**: como o cronómetro para sempre que a bola sai de jogo (Lei 7), a única forma de gastar tempo é ter a bola em jogo. Quem ganha procura posses longas; quem perde joga com mais urgência à medida que o fim se aproxima: arrisca mais passes verticais e mais remates de longe, sobe a linha e, nos últimos minutos, pode trocar um guardião por um cabeceador. A qualidade destas decisões depende da leitura de jogo.
 
+## Treinadores que aprendem
+
+No fim de cada época, o mundo mede quanto cada clube fez acima ou abaixo do que a receita fazia esperar: compara os pontos por jogo do clube com os de quem ficou no lugar que a receita lhe dava na tabela. Com isso (ver `packages/world/src/adapt.ts`):
+
+- **Memória do treinador**: cada treinador guarda como lhe correu cada estilo que usou, com esquecimento (metade da época nova, metade do que já sabia).
+- **Modas**: em cada país, guarda-se que estilos têm feito mais do que o esperado nas últimas épocas.
+- **Antídotos**: em todas as ligas, guarda-se como cada estilo se dá contra cada outro, face à média da época de cada equipa.
+- **Mudar ou insistir**: o treinador que ficou no clube revê a tática. Depois de uma época má, os adaptáveis mudam muitas vezes e os teimosos quase nunca; depois de uma época boa, só os muito adaptáveis vão atrás de uma moda ou de um antídoto. Escolhem pelo valor esperado de cada estilo (a sua memória, a moda do país e o antídoto contra os estilos da liga), com erros de avaliação tanto maiores quanto pior a leitura de jogo.
+
+Como tudo se mede contra a própria liga, nenhum estilo domina para sempre: se toda a gente o usa, deixa de render mais do que o esperado e a moda passa. O diário da história mostra em cada época quantos treinadores mudaram e porquê, e a fatia de cada estilo.
+
 ## Carreira do treinador
 
 Os treinadores têm contrato, podem ser despedidos e mudam de clube. As capacidades evoluem com a experiência, e a reputação sobe ou desce com os resultados.

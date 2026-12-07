@@ -85,7 +85,7 @@ Cada tarefa é idempotente: se falhar, pode ser repetida sem duplicar factos.
 
 Ideias aprovadas que mudam o mundo desde 1990 e por isso entram todas juntas, antes de voltar a jogar a história completa:
 
-1. **Agentes que se adaptam** (aprendizagem leve, sem modelos treinados):
+1. **Agentes que se adaptam** (feito, a testar; ver [Treinadores que aprendem](03-treinadores-e-taticas.md#treinadores-que-aprendem) e [Presidentes que ajustam a política](04-clubes-financas-governacao.md#presidentes-que-ajustam-a-política)):
    - treinadores guardam que estilos e táticas lhes correram bem e tendem a repeti-los, com teimosia e erros conforme a adaptabilidade; podem surgir modas táticas e antídotos;
    - presidentes ajustam o orçamento ao que veem: dinheiro parado, rivais a gastar, adeptos insatisfeitos;
    - clubes copiam o que dá certo aos rivais, por exemplo investir na academia.

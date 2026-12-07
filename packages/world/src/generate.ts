@@ -27,7 +27,9 @@ export interface WorldPlayer extends PlayerDef {
   /** Ano da geração de ouro da academia a que pertence (fica no clube, não vai emprestado). */
   golden?: number;
 }
-export interface WorldCoach extends CoachDef { nationality: string; birthDate: string; clubId: string | null; reputation: number; traits: string[]; /** Ano em que deixou o último clube. */ leftClub?: number; /** Reformado: já não volta a treinar. */ retired?: boolean; }
+export interface WorldCoach extends CoachDef { nationality: string; birthDate: string; clubId: string | null; reputation: number; traits: string[]; /** Ano em que deixou o último clube. */ leftClub?: number; /** Reformado: já não volta a treinar. */ retired?: boolean;
+  /** Como lhe correu cada estilo (pontos por jogo acima do esperado, com esquecimento); ver adapt.ts. */
+  memory?: Partial<Record<StyleName, number>>; }
 export interface ClubStaff { adjunto: number; preparadorFisico: number; diagnostico: number; recuperacao: number; }
 export interface Club {
   id: string; country: string; name: string; short: string; city: string; lat: number; lon: number; founded: number;
@@ -52,6 +54,8 @@ export interface Club {
   pensions?: { pid: string; amountEUR: number; until: number }[];
   /** Investidor: injeção anual (euros do primeiro ano) entre as épocas indicadas. */
   investor?: { name: string; from: number; until: number; injectionEUR: number };
+  /** Política do presidente: multiplicador do orçamento de mercado e obras (0,6 a 1,6); ver adapt.ts. */
+  policy?: { president: string; spend: number };
   /** Crise financeira: corte nos patrocínios entre as épocas indicadas e a dívida que a revelou. */
   crisis?: { kind: 'gestao' | 'populista'; from: number; until: number; sponsorCut: number; debtEUR: number };
   /** Sócios por idades, em faixas de 5 anos (0–4, …, 100+); `members` é o total (ver supporters.ts). */
@@ -98,6 +102,8 @@ export interface World {
   /** Prémios anuais: vencedores por ano. */
   awards?: { year: number; scope: string; award: string; winner: string; name: string; club: string }[];
   /** Classificação final da época anterior por país (qualificação para as competições continentais). */
+  /** Memória tática do mundo: confrontos entre estilos e modas por país (ver adapt.ts). */
+  tactics?: import('./adapt').TacticsMemory;
   lastStandings?: Record<string, { platinum: string[]; silver: string[] }>;
   /** Transferências do defeso que entram nas contas da época seguinte. */
   pendingLedgers?: Record<string, { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number }>;

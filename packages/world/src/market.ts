@@ -116,7 +116,7 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
   for (const c of order) {
     const R = expectedRevenue(c, effYear);
     const extra = effYear >= PRO_ERA ? ambition(R, medians.get(c.tier)!) : 0;
-    let budget = Math.max(0, (c.cash ?? 0) * 0.5) + R * (SPEND[presidents.get(c.presidentId) ?? 'prudente'] ?? 0.15);
+    let budget = Math.max(0, (c.cash ?? 0) * 0.5) + R * (SPEND[presidents.get(c.presidentId) ?? 'prudente'] ?? 0.15) * (c.policy?.spend ?? 1);
     const maxDeals = window === 'verao' ? (extra >= 6 ? 4 : 3) : 1;
     for (let k = 0; k < maxDeals; k++) {
       const squad = byClub.get(c.id) ?? [];

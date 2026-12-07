@@ -23,7 +23,8 @@ const STAFF_LABEL = { adjunto: 'treinador adjunto', preparadorFisico: 'preparado
 interface Option { kind: InvestmentRec['kind']; cost: number; value: number; apply: () => string }
 
 export function investReserves(w: World, rng: Rng, played: Set<string>, next: number, occupancy: Map<string, number>,
-  presidentType: (id: string) => string | undefined, ledgers: Map<string, Ledger>): InvestmentRec[] {
+  presidentType: (id: string) => string | undefined, ledgers: Map<string, Ledger>,
+  leaders?: Map<string, { training: number; academy: number; staff: number; comfort: number }>): InvestmentRec[] {
   const out: InvestmentRec[] = [];
   for (const c of w.clubs) {
     if (!played.has(c.country)) continue;
@@ -31,12 +32,19 @@ export function investReserves(w: World, rng: Rng, played: Set<string>, next: nu
     const R = expectedRevenue(c, next);
     if (!(R > 0)) continue;
     const pt = presidentType(c.presidentId) ?? 'prudente';
-    const free = (c.cash ?? 0) - (RESERVE[pt] ?? 1) * R;
+    const spend = c.policy?.spend ?? 1;
+    const free = (c.cash ?? 0) - (RESERVE[pt] ?? 1) / spend * R;
     if (free < 0.05 * R) continue;
-    let budget = free * (SHARE[pt] ?? 0.3);
+    let budget = free * Math.min(0.9, (SHARE[pt] ?? 0.3) * spend);
     const options = optionsFor(c, investBase(c, next), next, occupancy.get(c.id));
+    // Copiar os da frente: o que os três primeiros da liga têm a mais pesa mais na escolha.
+    const lead = leaders?.get(`${c.country}:${c.tier}`);
+    const fac = facilitiesOf(c);
+    const own = { centro_treinos: fac.training, academia: c.academy, equipa_tecnica: (c.staff.adjunto + c.staff.preparadorFisico + c.staff.diagnostico + c.staff.recuperacao) / 4, conforto: fac.comfort * 15 } as Record<string, number>;
+    const top = lead && { centro_treinos: lead.training, academia: lead.academy, equipa_tecnica: lead.staff, conforto: lead.comfort * 15 } as Record<string, number>;
+    const copy = (k: string) => (top && own[k] != null ? 1 + 0.6 * Math.max(0, Math.min(1, (top[k] - own[k]) / 15)) : 1);
     // Prioridade pelo valor (o que falta mais), com o gosto de cada presidente.
-    const ranked = options.map((o) => ({ o, k: o.value * rng.range(0.6, 1.4) })).sort((a, b) => b.k - a.k).map((x) => x.o);
+    const ranked = options.map((o) => ({ o, k: o.value * copy(o.kind) * rng.range(0.6, 1.4) })).sort((a, b) => b.k - a.k).map((x) => x.o);
     let done = 0;
     for (const o of ranked) {
       if (done >= 3) break;

@@ -68,6 +68,12 @@ while (w.season <= until) {
     const tot = (f: (a: typeof off.accounts[number]) => number) => off.accounts.reduce((s2, a) => s2 + f(a), 0);
     console.log(`  Dinheiro: reservas da Platinum a meio ${cashYears.length ? cashYears[Math.floor(cashYears.length / 2)].toFixed(2) : '-'} épocas de receita · ${inv.length} obras com reservas (${fmt(inv.reduce((s2, x) => s2 + x.costEUR, 0))}) · impostos ${fmt(tot((a) => a.expenses.taxes))} · fundações ${fmt(tot((a) => a.expenses.foundation))} · prémios de assinatura ${fmt(tot((a) => a.expenses.signingBonuses))}`);
   }
+  if (off.tactics) {
+    const ch = off.tactics.changes, by = (r: string) => ch.filter((x) => x.reason === r).length;
+    const sh = Object.entries(off.tactics.shares).sort((a, b) => b[1] - a[1]).map(([s2, v]) => `${s2} ${v}%`).join(', ');
+    const pol = off.policies ?? [];
+    console.log(`  Estratégia: ${ch.length} treinadores mudaram de estilo (${by('maus resultados')} por maus resultados, ${by('moda')} pela moda, ${by('antídoto')} por antídoto) · estilos: ${sh} · presidentes: ${pol.filter((p) => p.to > p.from).length} a gastar mais, ${pol.filter((p) => p.to < p.from).length} a gastar menos`);
+  }
   const allT = [...res.transfers, ...off.transfers];
   const record = allT.sort((a, b) => b.feeEUR - a.feeEUR)[0];
   console.log(`  Mercado: ${allT.length} transferências (${res.transfers.length} no inverno), ${off.contracts.renewed} renovações, ${off.contracts.released} saídas a custo zero${record ? `; maior: ${record.name} por ${fmt(record.feeEUR)} (${name(record.from)} → ${name(record.to)})` : ''}`);

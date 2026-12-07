@@ -10,6 +10,7 @@ import { stadiumExpansions, updateSupporters, type MembersReport } from './suppo
 import { renewContracts, transferWindow, type TransferRec } from './market';
 import type { SeasonResult } from './season';
 import { EVENT_RATES, seasonEvents, type WorldEvent } from './events';
+import { adaptCoaches, adaptPresidents, leaderLevels, learnTactics, seasonScores, styleShares, type PolicyChange, type StyleChange } from './adapt';
 
 export interface PlayerConfig { curvas_idade_pct_pico: { idades: number[]; fisica: number[]; tecnica: number[]; mental: number[] }; }
 export interface OffSeasonReport {
@@ -31,6 +32,10 @@ export interface OffSeasonReport {
   investments?: InvestmentRec[];
   /** Investidores, crises e gerações de ouro (ver events.ts). */
   events?: WorldEvent[];
+  /** Treinadores que mudaram de estilo e fatia de cada estilo depois do defeso (ver adapt.ts). */
+  tactics?: { changes: StyleChange[]; shares: Record<string, number> };
+  /** Presidentes que mudaram a política de gastos (ver adapt.ts). */
+  policies?: PolicyChange[];
   contracts: { renewed: number; released: number };
   wageCuts: { club: string; cut: number }[];
 }
@@ -110,6 +115,9 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
   const nextLedgers = new Map<string, Ledger>();
   // Sócios (morrem, desistem, entram), adeptos, prestígio e contratos de patrocínio; aumentos de estádios cheios.
   report.members = updateSupporters(w, res, rng.fork('socios'), season);
+  // Pontos por jogo acima do que a receita fazia esperar: base da adaptação de presidentes e treinadores (adapt.ts).
+  const scores = seasonScores(w, res, season);
+  report.policies = adaptPresidents(w, report.accounts, report.members, scores, next);
   {
     const occ = new Map<string, number>();
     for (const [id, L] of ledgers) {
@@ -118,7 +126,8 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
     }
     report.stadiums.push(...stadiumExpansions(w, rng.fork('estadios'), next, occ, TIER_ATT, (id) => presType.get(id), (c) => expectedRevenue(c, next), seatCost, annuity, LOAN_YEARS));
     // Reservas acima do que o presidente quer guardar: obras e instalações (o custo sai logo da tesouraria).
-    report.investments = investReserves(w, rng.fork('investimentos'), played, next, occ, (id) => presType.get(id), nextLedgers);
+    // Antes, cada presidente ajusta a política de gastos ao que viu na época; os clubes copiam as instalações dos da frente.
+    report.investments = investReserves(w, rng.fork('investimentos'), played, next, occ, (id) => presType.get(id), nextLedgers, leaderLevels(w, res));
   }
   // Cláusulas de descida e prémios de subida nos contratos: quem desce ganha 40% menos, quem sobe 15% mais.
   const rank: Record<Tier, number> = { platinum: 0, silver: 1, bronze: 2 };
@@ -231,6 +240,7 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
 
   // 7. Treinadores (antes do mercado de verão, para o plantel ser montado para quem o vai treinar).
   // Reputação pelos resultados; despedimentos face ao que a receita do clube fazia esperar; reformas; mercado de treinadores.
+  learnTactics(w, res, scores);
   const styleNames = Object.keys(STYLES) as StyleName[];
   const styleRel = new Map<StyleName, { sum: number; n: number }>(styleNames.map((s) => [s, { sum: 0, n: 0 }]));
   const vacancies: Club[] = [];
@@ -299,6 +309,12 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
     club.coachId = best.id;
     const rec = report.coaches.find((r) => r.club === club.id && r.in === '');
     if (rec) rec.in = best.id;
+  }
+  // Quem ficou no clube revê a tática à luz da época (os que chegaram trazem o seu estilo).
+  {
+    const arrived = new Set(report.coaches.map((r) => r.in));
+    const stayed = new Set(w.coaches.filter((k) => k.clubId && !arrived.has(k.id)).map((k) => k.id));
+    report.tactics = { changes: adaptCoaches(w, rng.fork('taticas'), scores, stayed), shares: styleShares(w, played) };
   }
 
   // Mercado de verão: renovações, transferências e plantéis acertados.

@@ -211,7 +211,7 @@ export function stadiumExpansions(w: World, rng: Rng, next: number, occupancy: M
     // Uma obra de cada vez: depois de mexer no estádio, o clube espera pelo menos 10 anos.
     if ((c.stadium.works ?? []).some((x) => next - x.year < 10)) continue;
     const pt = presidentType(c.presidentId);
-    if (!rng.chance(pt === 'ambicioso' ? 0.25 : pt === 'prudente' ? 0.08 : 0.15)) continue;
+    if (!rng.chance((pt === 'ambicioso' ? 0.25 : pt === 'prudente' ? 0.08 : 0.15) * (c.policy?.spend ?? 1))) continue;
     const to = Math.round(Math.min(90000, c.stadium.capacity * 1.35, demand * 1.05) / 500) * 500;
     if (to <= c.stadium.capacity) continue;
     // A câmara paga um quarto; o clube paga o resto com um empréstimo, se a prestação couber nas contas.
