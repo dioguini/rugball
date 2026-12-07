@@ -37,12 +37,15 @@ export class Squads {
     const c = COUNTRIES.find((x) => x.code === country)!;
     const base = generatePlayer(rng, pos, this.newId('pl'), 0, level);
     const ov = overall(base);
-    // Potencial: raramente acima de 92 (um geracional em cada 200).
+    // Potencial: raramente acima de 92 (um geracional em cada 200). Acima de 84 o potencial aproxima-se de 92 aos poucos
+    // (teto suave), para não amontoar jogadores exatamente no limite.
     const cap = rng.chance(0.005) ? 98 : 92;
+    const raw = ov + potentialBoost;
+    const soft = cap === 92 && raw > 84 ? 84 + 8 * (1 - Math.exp(-(raw - 84) / 8)) : raw;
     return {
       ...base, name: personName(rng, c.culture), nationality: country,
       birthDate: `${this.next - age}-${String(rng.int(1, 12)).padStart(2, '0')}-${String(rng.int(1, 28)).padStart(2, '0')}`,
-      clubId, hidden: { potencial: Math.round(clamp(ov + potentialBoost, ov, Math.max(ov, cap))), empenho: Math.round(clamp(rng.normal(60, 15), 5, 99)), propensao: Math.round(clamp(rng.normal(25, 15), 0, 99)) },
+      clubId, hidden: { potencial: Math.round(clamp(soft, ov, Math.max(ov, cap))), empenho: Math.round(clamp(rng.normal(60, 15), 5, 99)), propensao: Math.round(clamp(rng.normal(25, 15), 0, 99)) },
       tendencies: [], looks: { skin: clamp(Math.round(rng.normal(2.5, 1.3)), 1, 6), hair: rng.pick(['preto', 'castanho', 'louro'] as const), beard: rng.chance(0.3) },
       salaryEUR: 0, contractUntil: this.next + rng.int(1, 3), draftSeason: this.season,
     };

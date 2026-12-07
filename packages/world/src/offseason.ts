@@ -4,7 +4,8 @@ import { COUNTRIES } from './data/countries';
 import { currencyFor } from './data/currencies';
 import { overall, personName, SQUAD, type Club, type Tier, type World, type WorldCoach, type WorldPlayer } from './generate';
 import { ageAt, Squads, TIER_LEVEL } from './squads';
-import { annuity, applyBankruptcies, closeAccounts, emptyLedger, expectedRevenue, LOAN_YEARS, rookieWage, seatCost, stadiumWorks, TIER_ATT, wageFor, type Accounts, type FederationAccounts, type Ledger } from './finance';
+import { annuity, applyBankruptcies, closeAccounts, emptyLedger, expectedRevenue, LOAN_YEARS, rookieWage, seatCost, stadiumWorks, wageBase, TIER_ATT, trainingQuality, wageFor, type Accounts, type FederationAccounts, type Ledger } from './finance';
+import { investReserves, type InvestmentRec } from './investments';
 import { stadiumExpansions, updateSupporters, type MembersReport } from './supporters';
 import { renewContracts, transferWindow, type TransferRec } from './market';
 import type { SeasonResult } from './season';
@@ -26,6 +27,8 @@ export interface OffSeasonReport {
   /** Sócios no fim da época, por clube (antes e depois). */
   members: MembersReport[];
   transfers: TransferRec[];
+  /** Obras e instalações pagas com as reservas (ver investments.ts). */
+  investments?: InvestmentRec[];
   /** Investidores, crises e gerações de ouro (ver events.ts). */
   events?: WorldEvent[];
   contracts: { renewed: number; released: number };
@@ -47,19 +50,23 @@ function curveAt(cfg: PlayerConfig, g: 'fisica' | 'tecnica' | 'mental', age: num
 export const physicalIndex = (p: WorldPlayer) =>
   (p.attrs.velocidade + p.attrs.aceleracao + p.attrs.resistencia + p.attrs.forca + p.attrs.impulsao + p.attrs.agilidade) / 6;
 
-/** Evolução anual: os jovens crescem em direção ao potencial; depois do pico, as capacidades seguem as curvas de idade. */
-export function evolvePlayer(p: WorldPlayer, rng: Rng, cfg: PlayerConfig, season: number, regular: boolean) {
+/**
+ * Evolução anual: os jovens crescem em direção ao potencial; depois do pico, as capacidades seguem as curvas de idade.
+ * A qualidade do treino do clube (0 a 99, 50 é a média) acelera o crescimento e atrasa o declínio.
+ */
+export function evolvePlayer(p: WorldPlayer, rng: Rng, cfg: PlayerConfig, season: number, regular: boolean, train = 50) {
   const age = ageAt(p, season);
   const emp = p.hidden.empenho / 99;
+  const tq = (train - 50) / 50;
   const ov = overall(p);
   for (const a of Object.keys(p.attrs) as (keyof Attributes)[]) {
     let v = p.attrs[a];
     if (age <= 23) {
       const room = Math.max(0, p.hidden.potencial - ov) / Math.max(1, p.hidden.potencial - 30);
-      v += rng.range(0, 6) * (0.5 + 0.7 * emp) * (regular ? 1 : 0.6) * Math.min(1, room * 3);
+      v += rng.range(0, 6) * (0.5 + 0.7 * emp) * (regular ? 1 : 0.6) * Math.min(1, room * 3) * (1 + 0.2 * tq);
     } else {
       // Um empenho alto atrasa o declínio cerca de 2 anos.
-      const effAge = age - 2 * (emp - 0.5) * 2;
+      const effAge = age - 2 * (emp - 0.5) * 2 - 0.75 * tq;
       const g = group(a);
       v *= curveAt(cfg, g, effAge + 1) / curveAt(cfg, g, effAge);
       v += rng.normal(0, 1);
@@ -99,6 +106,8 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
   report.events = seasonEvents(w, rng.fork('acontecimentos'), played, season, (c) => expectedRevenue(c, next), (id) => presType.get(id));
   // Estádios: quem sobe à Platinum sem 20 000 lugares sentados tem de os construir.
   report.stadiums = stadiumWorks(w, res, next);
+  // Contas da época seguinte que já começam no defeso (obras, prémios de renovação, transferências de verão).
+  const nextLedgers = new Map<string, Ledger>();
   // Sócios (morrem, desistem, entram), adeptos, prestígio e contratos de patrocínio; aumentos de estádios cheios.
   report.members = updateSupporters(w, res, rng.fork('socios'), season);
   {
@@ -108,6 +117,8 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
       if (c && L.homeGames) occ.set(id, L.attendance / (L.homeGames * c.stadium.capacity));
     }
     report.stadiums.push(...stadiumExpansions(w, rng.fork('estadios'), next, occ, TIER_ATT, (id) => presType.get(id), (c) => expectedRevenue(c, next), seatCost, annuity, LOAN_YEARS));
+    // Reservas acima do que o presidente quer guardar: obras e instalações (o custo sai logo da tesouraria).
+    report.investments = investReserves(w, rng.fork('investimentos'), played, next, occ, (id) => presType.get(id), nextLedgers);
   }
   // Cláusulas de descida e prémios de subida nos contratos: quem desce ganha 40% menos, quem sobe 15% mais.
   const rank: Record<Tier, number> = { platinum: 0, silver: 1, bronze: 2 };
@@ -127,7 +138,9 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
       const n = { G: 3, L: 2, M: 2, P: 1, E: 2, C: 1 }[pos];
       squad.filter((p) => p.pos === pos).sort((a, b) => overall(b) - overall(a)).slice(0, n).forEach((p) => regulars.add(p.id));
     }
-    for (const p of squad) evolvePlayer(p, rng, cfg, next, regulars.has(p.id));
+    const club = clubs.get(squad[0]?.clubId ?? '');
+    const train = club ? trainingQuality(club) : 50;
+    for (const p of squad) evolvePlayer(p, rng, cfg, next, regulars.has(p.id), p.loanFrom ? 50 : train);
   }
 
   // 2. Reformas: lesão de exclusão, índice físico abaixo do mínimo da Bronze (45), ou vontade própria com a idade.
@@ -289,8 +302,7 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
   }
 
   // Mercado de verão: renovações, transferências e plantéis acertados.
-  const nextLedgers = new Map<string, Ledger>();
-  report.contracts = renewContracts(w, season, rng, played);
+  report.contracts = renewContracts(w, season, rng, played, nextLedgers);
   const presidents = new Map(w.presidents.map((p) => [p.id, p.personality]));
   report.transfers = transferWindow(w, season, 'verao', rng.fork('verao'), played, nextLedgers, presidents);
   // As transferências de verão contam para as contas da época seguinte.
@@ -300,7 +312,7 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
   // (primeiro os suplentes) e substitui-os por jogadores livres mais baratos.
   const sqm = new Squads(w, rng, season, 'r');
   for (const c of w.clubs.filter((x) => played.has(x.country))) {
-    const cap = 0.6 * expectedRevenue(c, next);
+    const cap = 0.6 * wageBase(c, next);
     let squad = sqm.of(c.id);
     let bill = squad.reduce((s2, p) => s2 + p.salaryEUR, 0);
     let guard = 0;

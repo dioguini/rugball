@@ -56,24 +56,60 @@ const TOP5 = [0.36, 0.24, 0.17, 0.13, 0.1];
  * Salário que o clube pode oferecer a um jogador: a fatia que lhe cabe numa massa salarial de 60% da receita esperada,
  * repartida pela qualidade dos jogadores do plantel.
  */
+/**
+ * Base salarial: a receita esperada mais uma parte das reservas acima de meia época de receita. Um clube que acumula
+ * dinheiro (por exemplo, com a venda de jogadores) pode pagar mais salários, e as reservas vão-se gastando.
+ */
+export const RESERVE_TO_WAGES = 0.15;
+export function wageBase(c: Club, year: number): number {
+  const R = expectedRevenue(c, year);
+  return R + RESERVE_TO_WAGES * Math.max(0, (c.cash ?? 0) - 0.5 * R);
+}
+
+/** Nível geral dos salários pedidos (fração do valor de referência da qualidade do jogador). */
+export const WAGE_LEVEL = 0.17;
+
 export function wageOffer(c: Club, p: WorldPlayer, year: number, squad: WorldPlayer[]): number {
   const weight = (q: WorldPlayer) => Math.exp((overall(q) - 60) / 9);
   const total = squad.reduce((s, q) => s + weight(q), 0) + (squad.includes(p) ? 0 : weight(p));
-  return Math.round((0.56 * expectedRevenue(c, year) * weight(p)) / Math.max(1e-9, total) / 100) * 100;
+  return Math.round((0.56 * wageBase(c, year) * weight(p)) / Math.max(1e-9, total) / 100) * 100;
 }
+
+/**
+ * Riqueza de um clube aos olhos de um jogador e do seu empresário: receita esperada face à de um clube médio da mesma
+ * divisão e país, mais uma parte das reservas acima de uma época de receita (o mercado sabe quem tem dinheiro parado).
+ */
+export function clubWealth(c: Club, year: number): number {
+  const R = expectedRevenue(c, year);
+  const ref = TIER_BASE[c.tier] * economy(c.country) ** 0.9 * priceIndex(year) * REV_CALIB[c.tier];
+  return (R + 0.15 * Math.max(0, (c.cash ?? 0) - R)) / ref;
+}
+
+/** Peso da riqueza do clube no salário pedido: um clube com o dobro da receita paga cerca de 30% mais pelo mesmo jogador. */
+export const wealthFactor = (c: Club, year: number) => Math.max(0.75, Math.min(1.9, clubWealth(c, year) ** 0.4));
+
+/** Parte da folga entre o pedido e o que o clube pode oferecer que o empresário consegue para o jogador. */
+export const AGENT_SHARE = 0.35;
+/** Salário acordado: o que o jogador pede, mais a parte da folga que o empresário arranca; nunca acima da oferta. */
+export const negotiate = (asks: number, offer: number) => Math.round((offer >= asks ? asks + AGENT_SHARE * (offer - asks) : offer) / 100) * 100;
+/** Prémios de assinatura (o jogador e o empresário): metade do salário anual numa transferência livre, 15% com transferência, 20% numa renovação. */
+export const SIGNING_BONUS = { livre: 0.5, definitiva: 0.15, renovacao: 0.2 };
+/** Comissão do empresário numa transferência, paga pelo comprador. */
+export const AGENT_FEE = 0.06;
 
 /** Salário anual que um jogador pede a um clube, em euros. */
 export function wageFor(p: WorldPlayer, club: Club, year: number): number {
   // O salário paga a qualidade atual (o potencial só conta para o valor de transferência).
   const age = year - Number(p.birthDate.slice(0, 4));
   const current = 380e3 * Math.exp((overall(p) - 60) / 8) * (age > 31 ? 0.85 ** (age - 31) : 1) * economy(club.country) ** 0.9 * priceIndex(year);
-  const base = current * 0.14 * (0.85 + 0.15 * SIZE[club.size]);
+  const base = current * WAGE_LEVEL * wealthFactor(club, year);
   const floor = { platinum: 60e3, silver: 25e3, bronze: 10e3 }[club.tier] * economy(club.country) ** 0.9 * priceIndex(year);
   return Math.round(Math.max(base, floor) / 100) * 100;
 }
 
-export interface Ledger { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number; prizes?: number; membersAttendance?: number; }
-export const emptyLedger = (): Ledger => ({ tickets: 0, transfersIn: 0, transfersOut: 0, fines: 0, homeGames: 0, attendance: 0, prizes: 0, membersAttendance: 0 });
+export interface Ledger { tickets: number; transfersIn: number; transfersOut: number; fines: number; homeGames: number; attendance: number; prizes?: number; membersAttendance?: number;
+  /** Prémios de assinatura e comissões de empresários. */ bonuses?: number; /** Obras e instalações pagas com as reservas (ver investments.ts). */ investments?: number; }
+export const emptyLedger = (): Ledger => ({ tickets: 0, transfersIn: 0, transfersOut: 0, fines: 0, homeGames: 0, attendance: 0, prizes: 0, membersAttendance: 0, bonuses: 0, investments: 0 });
 
 /**
  * Assistência e receita de bilheteira de um jogo em casa. Os sócios têm prioridade nos lugares; os outros adeptos
@@ -85,9 +121,27 @@ export function gate(c: Club, year: number, opts: { derby: boolean; form: number
   const wanted = stadiumDemand(c, TIER_ATT[c.tier], opts.form) * k;
   const attendance = Math.round(Math.min(c.stadium.capacity, wanted));
   const members = Math.round(Math.min(attendance, mWanted));
-  const price = 16 * economy(c.country) ** 0.5 * TIER_ATT[c.tier] * priceIndex(year);
+  // Conforto (bancadas cobertas, camarotes, restauração): cada nível sobe o preço médio do bilhete 6%.
+  const price = 16 * economy(c.country) ** 0.5 * TIER_ATT[c.tier] * priceIndex(year) * (1 + 0.06 * facilitiesOf(c).comfort);
   return { attendance, members, revenue: attendance * price };
 }
+
+/** Instalações do clube (criadas na primeira vez a partir da equipa técnica e do estádio). */
+export function facilitiesOf(c: Club): { training: number; comfort: number } {
+  if (!c.facilities) c.facilities = { training: Math.round((c.staff.adjunto + c.staff.preparadorFisico) / 2), comfort: c.stadium.covered ? 1 : 0 };
+  return c.facilities;
+}
+/** Qualidade do treino (0 a 99): centro de treinos, adjunto e preparador físico. */
+export const trainingQuality = (c: Club) => (facilitiesOf(c).training + c.staff.adjunto + c.staff.preparadorFisico) / 3;
+/** Qualidade do departamento médico (0 a 99): diagnóstico e recuperação. */
+export const medicalQuality = (c: Club) => (c.staff.diagnostico + c.staff.recuperacao) / 2;
+/** Média da equipa técnica (adjunto, preparador físico, diagnóstico e recuperação). */
+export const staffQuality = (c: Club) => (c.staff.adjunto + c.staff.preparadorFisico + c.staff.diagnostico + c.staff.recuperacao) / 4;
+
+/** Imposto sobre o lucro do ano. */
+export const PROFIT_TAX = 0.25;
+/** Fundação do clube: parte da receita doada, só com reservas positivas. */
+export const FOUNDATION_SHARE: Record<Tier, number> = { platinum: 0.015, silver: 0.01, bronze: 0.005 };
 
 /** Quota anual de um sócio adulto, em euros: depende da economia do país, da divisão e da inflação. */
 export const memberFee = (c: Club, year: number) => Math.round(75 * economy(c.country) ** 0.5 * TIER_ATT[c.tier] * priceIndex(year));
@@ -110,7 +164,9 @@ const FED_TITLE_PRIZE: Record<Tier, number> = { platinum: 0.025, silver: 0.006, 
 export interface Accounts {
   club: string; season: number; currency: string; perEUR: number;
   revenue: { tv: number; tickets: number; quotas: number; sponsors: number; investor: number; merchandising: number; leaguePrize: number; federationPrize: number; continentalPrizes: number; transfers: number };
-  expenses: { wages: number; staff: number; transfers: number; academyMedical: number; stadium: number; stadiumLoan: number; pensions: number; fines: number; debt: number };
+  /** Investimento em obras e instalações pago com as reservas (fora do resultado: é património). */
+  investments?: number;
+  expenses: { wages: number; staff: number; transfers: number; signingBonuses: number; academyMedical: number; stadium: number; facilities: number; stadiumLoan: number; pensions: number; fines: number; debt: number; foundation: number; taxes: number };
   members: number; memberFee: number;
   totalRevenue: number; totalExpenses: number; result: number; cashEnd: number; wageRatio: number;
   sanctions: string[];
@@ -177,18 +233,34 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
         const players = w.players.filter((p) => p.clubId === c.id);
         const wages = players.reduce((s, p) => s + p.salaryEUR, 0);
         const pensions = (c.pensions ?? []).filter((x) => x.until >= year).reduce((s, x) => s + x.amountEUR, 0);
+        const R = expectedRevenue(c, year);
+        const fac = facilitiesOf(c);
+        const coach = w.coaches.find((k) => k.id === c.coachId);
         const expenses = {
-          wages, staff: wages * 0.18, transfers: L.transfersOut,
+          // Equipa técnica: o treinador (pela reputação) e o resto da equipa, mais cara quanto melhor for.
+          wages, staff: R * (0.045 * (staffQuality(c) / 60) ** 1.6 + 0.015 * (0.5 + (coach?.reputation ?? 40) / 100)) * wealthFactor(c, year) ** 0.5,
+          transfers: L.transfersOut,
+          // Prémios de assinatura e comissões de empresários.
+          signingBonuses: L.bonuses ?? 0,
           // Academia e departamento médico: cerca de 7% a 10% das receitas esperadas, conforme o investimento do clube.
           academyMedical: ((c.academy + c.staff.diagnostico + c.staff.recuperacao) / 150) * 0.075 * expectedRevenue(c, year),
-          stadium: c.stadium.capacity * 5 * priceIndex(year),
+          // Manutenção do estádio: mais cara com mais conforto.
+          stadium: c.stadium.capacity * 5 * priceIndex(year) * (1 + 0.5 * fac.comfort),
+          // Manutenção do centro de treinos.
+          facilities: R * 0.012 * (fac.training / 60) ** 2,
           // Prestação do empréstimo das obras no estádio (enquanto durar, mesmo que o clube desça).
           stadiumLoan: c.stadium.loan && c.stadium.loan.until >= year ? c.stadium.loan.annualEUR : 0,
           pensions, fines: L.fines,
           // Plano de pagamento da dívida de uma crise.
           debt: debtService(c, year),
+          foundation: 0, taxes: 0,
         };
-        const totalRevenue = sum(revenue), totalExpenses = sum(expenses);
+        const totalRevenue = sum(revenue);
+        // Fundação do clube: doa uma fatia da receita às causas do calendário, se o clube tiver reservas.
+        if ((c.cash ?? 0) > 0) { expenses.foundation = totalRevenue * FOUNDATION_SHARE[tier]; c.foundation = { year, eur: expenses.foundation }; }
+        // Imposto sobre o lucro do ano.
+        expenses.taxes = PROFIT_TAX * Math.max(0, totalRevenue - sum(expenses));
+        const totalExpenses = sum(expenses);
         const result = totalRevenue - totalExpenses;
         c.cash = (c.cash ?? 0) + result;
         c.lastRevenue = { year, tier, eur: totalRevenue - revenue.transfers - revenue.investor };
@@ -203,7 +275,7 @@ export function closeAccounts(w: World, res: SeasonResult, ledgers: Map<string, 
         } else c.strikes = 0;
         if (c.cash < -1.0 * totalRevenue) { bankrupt.push(c.id); sanctions.push('falência: descida administrativa à Bronze'); }
         accounts.push({
-          club: c.id, season: year, currency: fx.code, perEUR: fx.perEUR, revenue, expenses, totalRevenue, totalExpenses, result,
+          club: c.id, season: year, currency: fx.code, perEUR: fx.perEUR, revenue, expenses, totalRevenue, totalExpenses, result, investments: L.investments ?? 0,
           cashEnd: c.cash, wageRatio, sanctions, members: c.members, memberFee: fee,
         });
       });

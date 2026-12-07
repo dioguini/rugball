@@ -170,7 +170,8 @@ export function updateSupporters(w: World, res: SeasonResult, rng: Rng, season: 
       c.members = total;
 
       // Adeptos: seguem o prestígio, devagar (10% por época), à volta da base do clube.
-      const target = c.fansBase! * Math.min(3, Math.max(0.5, Math.exp(1.2 * (c.prestige - c.prestige0!))));
+      // A fundação do clube (doações às causas do calendário) traz um pouco de simpatia.
+      const target = c.fansBase! * Math.min(3, Math.max(0.5, Math.exp(1.2 * (c.prestige - c.prestige0!)))) * (c.foundation?.year === season ? 1.03 : 1);
       c.fans = Math.max(c.members * 3, Math.round(c.fans + 0.1 * (target - c.fans) + c.fans * crng.normal(0, 0.015)));
 
       const rep: MembersReport = { club: c.id, from, to: c.members, joined: Math.round(births + adults), quit: Math.round(quit), died: Math.round(died) };

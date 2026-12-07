@@ -62,6 +62,13 @@ export interface Club {
   fansBase?: number; prestige?: number; prestige0?: number;
   /** Contrato de patrocínio: valor anual em euros de 1990 (corrigido pela inflação) e última época do contrato. */
   sponsor?: { value: number; until: number };
+  /**
+   * Instalações compradas com as reservas (ver investments.ts): centro de treinos (0 a 99) e conforto do estádio
+   * (0 a 5: bancadas cobertas, camarotes, restauração), que sobe o preço médio do bilhete.
+   */
+  facilities?: { training: number; comfort: number };
+  /** Fundação do clube: fatia da receita doada às causas do calendário (ver kits.ts) no ano indicado. */
+  foundation?: { year: number; eur: number };
 }
 export interface Referee {
   id: string; name: string; nationality: string; birthDate: string;

@@ -4,7 +4,7 @@ import { matchSetup, teamFromClub } from './bridge';
 import { doubleRoundRobin, leagueDates } from './calendar';
 import { climateWeather } from './climate';
 import type { Club, Tier, World, WorldPlayer } from './generate';
-import { emptyLedger, gate, type Ledger } from './finance';
+import { emptyLedger, gate, medicalQuality, type Ledger } from './finance';
 import { transferWindow, type TransferRec } from './market';
 import { ContinentalSeason, type CompResult } from './continental';
 import { emptySeason, matchRating, type PlayerSeason } from './awards';
@@ -183,6 +183,9 @@ export async function playSeason(w: World, laws: LawParams, opts: SeasonOptions 
       if ((e.type === 'lesao' || e.type === 'concussao') && e.pid) {
         const kind = e.type as 'lesao' | 'concussao';
         const inj = injuryOut(rng, kind);
+        // Departamento médico: um bom diagnóstico e uma boa recuperação encurtam as lesões (não as concussões, que seguem o protocolo).
+        const injClub = kind === 'lesao' ? clubs.get(pidClub(e.pid)) : undefined;
+        if (injClub) inj.out = Math.max(1, Math.round(inj.out * (1.25 - 0.5 * medicalQuality(injClub) / 100)));
         rec.injuries.push({ pid: e.pid, club: pidClub(e.pid), kind, ...inj });
         const a = avail.get(e.pid);
         if (a) { a.out = Math.max(a.out, inj.out); a.reason = kind; }

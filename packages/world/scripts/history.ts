@@ -60,6 +60,14 @@ while (w.season <= until) {
     const avg = (f: (a: typeof acc[number]) => number) => acc.reduce((s2, a) => s2 + f(a), 0) / acc.length;
     console.log(`  Finanças ${tier}: receita média ${fmt(avg((a) => a.totalRevenue))}, salários ${Math.round(100 * avg((a) => a.wageRatio))}% das receitas, resultado médio ${fmt(avg((a) => a.result))}`);
   }
+  {
+    // Dinheiro: reservas da Platinum (em épocas de receita), obras pagas com reservas, impostos e fundações.
+    const plat = off.accounts.filter((a) => res.tables[`${w.clubs.find((c) => c.id === a.club)?.country}:platinum`]?.some((r) => r.club === a.club));
+    const cashYears = plat.map((a) => a.cashEnd / Math.max(1, a.totalRevenue)).sort((a, b) => a - b);
+    const inv = off.investments ?? [];
+    const tot = (f: (a: typeof off.accounts[number]) => number) => off.accounts.reduce((s2, a) => s2 + f(a), 0);
+    console.log(`  Dinheiro: reservas da Platinum a meio ${cashYears.length ? cashYears[Math.floor(cashYears.length / 2)].toFixed(2) : '-'} épocas de receita · ${inv.length} obras com reservas (${fmt(inv.reduce((s2, x) => s2 + x.costEUR, 0))}) · impostos ${fmt(tot((a) => a.expenses.taxes))} · fundações ${fmt(tot((a) => a.expenses.foundation))} · prémios de assinatura ${fmt(tot((a) => a.expenses.signingBonuses))}`);
+  }
   const allT = [...res.transfers, ...off.transfers];
   const record = allT.sort((a, b) => b.feeEUR - a.feeEUR)[0];
   console.log(`  Mercado: ${allT.length} transferências (${res.transfers.length} no inverno), ${off.contracts.renewed} renovações, ${off.contracts.released} saídas a custo zero${record ? `; maior: ${record.name} por ${fmt(record.feeEUR)} (${name(record.from)} → ${name(record.to)})` : ''}`);

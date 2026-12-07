@@ -1,7 +1,7 @@
 import { crisisFactor } from './events';
 import { formationSlots, type Pos, type Rng } from '../../engine/src/index';
 import { overall, type Club, type Tier, type World, type WorldPlayer } from './generate';
-import { expectedRevenue, marketValue, rookieWage, wageFor, wageOffer, type Ledger, emptyLedger } from './finance';
+import { AGENT_FEE, expectedRevenue, wageBase, marketValue, negotiate, rookieWage, SIGNING_BONUS, wageFor, wageOffer, type Ledger, emptyLedger } from './finance';
 import { ageAt, countryOfClub, freeIdOf, isFree, Squads } from './squads';
 import { COUNTRIES } from './data/countries';
 
@@ -15,7 +15,7 @@ const TIER_TARGET: Record<Tier, number> = { platinum: 74, silver: 66, bronze: 58
 const SPEND: Record<string, number> = { ambicioso: 0.25, populista: 0.2, prudente: 0.1 };
 
 /** Contratos que acabam: o clube renova com quem conta; os outros ficam livres (sem custo de transferência). */
-export function renewContracts(w: World, year: number, rng: Rng, countries: Set<string>): { renewed: number; released: number } {
+export function renewContracts(w: World, year: number, rng: Rng, countries: Set<string>, ledgers?: Map<string, Ledger>): { renewed: number; released: number } {
   let renewed = 0, released = 0;
   const clubs = new Map(w.clubs.map((c) => [c.id, c]));
   const median = new Map<string, number>();
@@ -33,16 +33,19 @@ export function renewContracts(w: World, year: number, rng: Rng, countries: Set<
     const age = ageAt(p, year + 1);
     // Renova-se com quem conta para o onze, com os jovens e com quem dá profundidade a baixo custo.
     const wanted = age <= 33 && (overall(p) >= median.get(c.id)! - 8 || age < 24 || p.salaryEUR <= rookieWage(c, year + 1) * 1.6);
-    // O clube oferece a fatia que pode pagar; o jogador aceita se chegar a 65% do que pede.
+    // O clube oferece a fatia que pode pagar; o jogador aceita se chegar a 65% do que pede. Com folga, o empresário
+    // arranca parte da diferença (ver negotiate em finance.ts).
     const asks = wageFor(p, c, year + 1);
     const offer = Math.max(rookieWage(c, year + 1), wageOffer(c, p, year + 1, squads.get(c.id) ?? []));
-    const newWage = Math.min(asks, offer);
+    const newWage = negotiate(asks, offer);
     const accepts = offer >= asks * 0.65;
-    const fits = wageBill.get(c.id)! - p.salaryEUR + newWage <= 0.61 * expectedRevenue(c, year + 1);
+    const fits = wageBill.get(c.id)! - p.salaryEUR + newWage <= 0.61 * wageBase(c, year + 1);
     if (wanted && accepts && fits && rng.chance(0.9)) {
       wageBill.set(c.id, wageBill.get(c.id)! - p.salaryEUR + newWage);
       p.salaryEUR = newWage;
       p.contractUntil = year + 1 + (age < 26 ? rng.int(2, 4) : rng.int(1, 3));
+      // Prémio de renovação (conta para a época seguinte).
+      if (ledgers) { const L = ledgers.get(c.id) ?? emptyLedger(); L.bonuses = (L.bonuses ?? 0) + SIGNING_BONUS.renovacao * newWage; ledgers.set(c.id, L); }
       renewed++;
     } else {
       wageBill.set(c.id, wageBill.get(c.id)! - p.salaryEUR);
@@ -120,9 +123,9 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
       const spot = weakestSpot(w, c, squad, extra);
       if (!spot || (window === 'inverno' && TIER_TARGET[c.tier] + extra - spot.ov < 6)) break;
       const wages = squad.reduce((s, p) => s + p.salaryEUR, 0);
-      const wageRoom = 0.61 * R - wages;
+      const wageRoom = 0.61 * wageBase(c, effYear) - wages;
       const foreign = squad.filter((p) => p.nationality !== c.country).length;
-      let best: { p: WorldPlayer; fee: number; wage: number; score: number } | null = null;
+      let best: { p: WorldPlayer; fee: number; wage: number; bonus: number; score: number } | null = null;
       for (const p of w.players) {
         if (p.pos !== spot.pos || p.clubId === c.id || p.loanFrom) continue;
         // Uma geração de ouro fica junta pelo menos duas épocas antes de os grandes a poderem comprar.
@@ -160,18 +163,23 @@ export function transferWindow(w: World, year: number, window: 'verao' | 'invern
         // Um clube mais rico do que a mediana, com folga salarial, pode pagar acima da fatia normal (até 15% da receita por jogador).
         const asks = wageFor(p, c, effYear);
         const room = wageRoom + (squad.find((q) => q.pos === p.pos && overall(q) === spot.ov)?.salaryEUR ?? 0);
-        const wage = Math.min(asks, Math.max(rookieWage(c, effYear), wageOffer(c, p, effYear, squad), extra > 0 ? Math.min(room, 0.15 * R) : 0));
+        const cap = Math.max(rookieWage(c, effYear), wageOffer(c, p, effYear, squad), extra > 0 ? Math.min(room, 0.15 * R) : 0);
+        let wage = negotiate(asks, cap);
+        if (wage > room) wage = Math.round(Math.max(0, room) / 100) * 100;
         if (wage < asks * 0.8) continue;
         // Ninguém muda de clube para ganhar menos: quem tem contrato só sai com um aumento (10%), salvo se o clube tiver de vender.
         if (seller && wage < p.salaryEUR * (sellerMustSell ? 0.9 : 1.1)) continue;
-        if (fee > budget || wage > room) continue;
+        const bonus = wage * (fee > 0 ? SIGNING_BONUS.definitiva : SIGNING_BONUS.livre) + fee * AGENT_FEE;
+        if (fee + bonus > budget) continue;
         const score = (ov - spot.ov) + (age < 24 ? (p.hidden.potencial - ov) * 0.3 : 0) - fee / (R * 0.06) + rng.next();
-        if (!best || score > best.score) best = { p, fee, wage, score };
+        if (!best || score > best.score) best = { p, fee, wage, bonus, score };
       }
       if (!best) break;
-      const { p, fee, wage } = best;
+      const { p, fee, wage, bonus } = best;
       const from = p.clubId;
       if (fee > 0) { ledger(c.id).transfersOut += fee; ledger(from).transfersIn += fee; budget -= fee; }
+      // Prémio de assinatura e comissão do empresário.
+      ledger(c.id).bonuses = (ledger(c.id).bonuses ?? 0) + bonus; budget -= bonus;
       recs.push({ season: year, window, pid: p.id, name: p.name, pos: p.pos, age: ageAt(p, effYear), overall: overall(p), from, to: c.id, feeEUR: Math.round(fee), salaryEUR: wage, type: fee > 0 ? 'definitiva' : 'livre' });
       p.clubId = c.id; p.salaryEUR = wage; p.contractUntil = effYear + rng.int(2, 5); p.number = sq.number(c.id);
       rebuild();
