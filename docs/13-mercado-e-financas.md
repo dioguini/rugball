@@ -66,6 +66,8 @@ Na primeira história completa (1990–2026), os clubes guardavam o dinheiro em 
    | Academia | Mais e melhores jogadores formados | Sobe depressa perto do topo |
    | Equipa técnica | Melhora o lugar mais fraco (adjunto, preparador físico, diagnóstico ou recuperação), e paga mais salários todos os anos | Sobe depressa perto do topo |
 
+   **Preço**: o centro de treinos, a academia e os técnicos custam em função do mercado do país (média geométrica entre a receita do clube e a de um clube típico da Platinum), não só da receita do clube. Um centro de treinos custa mais ou menos o mesmo a toda a gente, por isso só os ricos chegam ao topo.
+
    **Desgaste**: acima do nível normal da divisão (62 na Platinum, 52 na Silver, 42 na Bronze), o centro de treinos, a academia e a equipa técnica perdem 10% da diferença por época. Manter-se no topo obriga a investir sempre; quem deixa de investir volta ao nível da divisão.
 3. **Fundação do clube e imposto sobre o lucro** (ver as despesas acima).
 4. **Transferências**: o orçamento para compras continua a ser metade das reservas, mais uma parte da receita conforme o presidente.
