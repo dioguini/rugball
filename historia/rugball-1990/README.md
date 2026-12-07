@@ -10,7 +10,7 @@ Tudo é inventado: clubes, pessoas, marcas e patrocinadores.
 |---|---|
 | `mundo-2026.json.xz` | O estado final do mundo, no início de 2026/27: clubes, jogadores, treinadores, árbitros, presidentes, federações, palmarés |
 | `resumos.tar.xz` | Um resumo por época (`resumos/<ano>.json`): classificações, campeões, subidas e descidas, melhores marcadores, transferências, provas continentais, seleções, eleições, prémios, contas dos clubes e das federações, acontecimentos. Sem os jogos nem as fichas de jogadores de cada época |
-| `historia.log` | O registo da simulação, época a época |
+| `historia.txt` | O registo da simulação, época a época |
 
 Para repor: `mkdir -p data/rugball-1990/epocas && xz -dc historia/rugball-1990/mundo-2026.json.xz > data/rugball-1990/mundo.json` e `tar -xJf historia/rugball-1990/resumos.tar.xz -C /tmp && mv /tmp/resumos/*.json data/rugball-1990/epocas/`.
 
