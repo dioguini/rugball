@@ -27,6 +27,7 @@ export function investReserves(w: World, rng: Rng, played: Set<string>, next: nu
   const out: InvestmentRec[] = [];
   for (const c of w.clubs) {
     if (!played.has(c.country)) continue;
+    wear(c);
     const R = expectedRevenue(c, next);
     if (!(R > 0)) continue;
     const pt = presidentType(c.presidentId) ?? 'prudente';
@@ -51,6 +52,20 @@ export function investReserves(w: World, rng: Rng, played: Set<string>, next: nu
     }
   }
   return out;
+}
+
+/**
+ * Desgaste anual: acima do nível normal da divisão, o centro de treinos envelhece, a academia e a equipa técnica perdem
+ * gente para outros clubes. Perde-se 10% da diferença por época; manter-se no topo obriga a investir sempre.
+ */
+const BASELINE = { platinum: 62, silver: 52, bronze: 42 } as const;
+function wear(c: Club) {
+  const base = BASELINE[c.tier];
+  const down = (v: number) => (v > base ? v - Math.max(1, Math.round(0.1 * (v - base))) : v);
+  const fac = facilitiesOf(c);
+  fac.training = down(fac.training);
+  c.academy = down(c.academy);
+  for (const k of Object.keys(c.staff) as (keyof Club['staff'])[]) c.staff[k] = down(c.staff[k]);
 }
 
 function optionsFor(c: Club, R: number, next: number, occ: number | undefined): Option[] {
@@ -82,14 +97,14 @@ function optionsFor(c: Club, R: number, next: number, occ: number | undefined): 
   }
   // Centro de treinos: os jogadores evoluem melhor e declinam mais devagar (ver evolvePlayer).
   if (fac.training < 95) {
-    opts.push({ kind: 'centro_treinos', cost: R * 0.05 * (1 + fac.training / 40), value: 2.6 * (99 - fac.training) / 50, apply: () => {
+    opts.push({ kind: 'centro_treinos', cost: R * 0.04 * Math.exp((fac.training - 50) / 25), value: 2.6 * (99 - fac.training) / 50, apply: () => {
       const from = fac.training; fac.training = Math.min(99, fac.training + 8);
       return `centro de treinos (${from} para ${fac.training})`;
     } });
   }
   // Academia: mais e melhores jogadores formados no clube.
   if (c.academy < 95) {
-    opts.push({ kind: 'academia', cost: R * 0.04 * (1 + c.academy / 40), value: 2.2 * (99 - c.academy) / 50, apply: () => {
+    opts.push({ kind: 'academia', cost: R * 0.035 * Math.exp((c.academy - 50) / 25), value: 2.2 * (99 - c.academy) / 50, apply: () => {
       const from = c.academy; c.academy = Math.min(99, c.academy + 6);
       return `academia (${from} para ${c.academy})`;
     } });
@@ -98,7 +113,7 @@ function optionsFor(c: Club, R: number, next: number, occ: number | undefined): 
   const keys = Object.keys(STAFF_LABEL) as (keyof typeof STAFF_LABEL)[];
   const low = keys.reduce((a, b) => (c.staff[b] < c.staff[a] ? b : a));
   if (c.staff[low] < 95) {
-    opts.push({ kind: 'equipa_tecnica', cost: R * 0.02, value: 2.4 * (99 - c.staff[low]) / 50, apply: () => {
+    opts.push({ kind: 'equipa_tecnica', cost: R * 0.015 * Math.exp((c.staff[low] - 50) / 25), value: 2.4 * (99 - c.staff[low]) / 50, apply: () => {
       const from = c.staff[low]; c.staff[low] = Math.min(99, from + 8);
       return `${STAFF_LABEL[low]} (${from} para ${c.staff[low]})`;
     } });
