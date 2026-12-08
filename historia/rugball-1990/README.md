@@ -4,6 +4,8 @@ Resumo da história completa simulada: 36 épocas, de 1990/91 a 2025/26, mais 9 
 
 Tudo é inventado: clubes, pessoas, marcas e patrocinadores.
 
+Esta é a terceira corrida. Em relação à anterior, os clubes gastam o dinheiro em vez de o acumular (salários pela riqueza do clube, obras e instalações, equipa técnica, fundação e imposto sobre o lucro) e adaptam-se: os treinadores mudam de estilo conforme os resultados, os presidentes ajustam os gastos e os clubes copiam os da frente.
+
 ## Ficheiros
 
 | Ficheiro | O que tem |
@@ -18,485 +20,629 @@ Para repor: `mkdir -p data/rugball-1990/epocas && xz -dc historia/rugball-1990/m
 
 | Ano | Anfitrião | Vencedor | Finalista vencido |
 |---|---|---|---|
-| 1994 | Canadá | **Dinamarca** | EUA |
-| 1998 | México | **Inglaterra** | Noruega |
-| 2002 | Brasil | **Dinamarca** | Suécia |
-| 2006 | Argentina | **País de Gales** | Dinamarca |
-| 2010 | Paraguai | **Suécia** | Itália |
-| 2014 | Portugal | **França** | Escócia |
-| 2018 | Espanha | **Escócia** | Suécia |
-| 2022 | França | **Suécia** | México |
-| 2026 | Itália | **Finlândia** | Noruega |
+| 1994 | Canadá | **Canadá** | Suécia |
+| 1998 | México | **Inglaterra** | França |
+| 2002 | Brasil | **Inglaterra** | Dinamarca |
+| 2006 | Argentina | **Argentina** | Itália |
+| 2010 | Paraguai | **Alemanha** | Dinamarca |
+| 2014 | Portugal | **Suécia** | Paraguai |
+| 2018 | Espanha | **País de Gales** | EUA |
+| 2022 | França | **Dinamarca** | Noruega |
+| 2026 | Itália | **México** | Escócia |
 
 ## Europeus
 
 | Ano | Vencedor | Finalista vencido |
 |---|---|---|
-| 1992 | **França** | Alemanha |
-| 1996 | **País de Gales** | Portugal |
-| 2000 | **Noruega** | Dinamarca |
-| 2004 | **Alemanha** | França |
-| 2008 | **Suécia** | Dinamarca |
-| 2012 | **Portugal** | Alemanha |
-| 2016 | **Portugal** | Itália |
-| 2020 | **Noruega** | Finlândia |
-| 2024 | **País de Gales** | Inglaterra |
+| 1992 | **Espanha** | Itália |
+| 1996 | **Inglaterra** | Suécia |
+| 2000 | **Alemanha** | Suécia |
+| 2004 | **Itália** | Noruega |
+| 2008 | **Alemanha** | Suécia |
+| 2012 | **Portugal** | Finlândia |
+| 2016 | **Inglaterra** | Dinamarca |
+| 2020 | **País de Gales** | França |
+| 2024 | **Dinamarca** | Escócia |
 
 ## Taças das Américas de seleções
 
 | Ano | Vencedor | Finalista vencido |
 |---|---|---|
 | 1992 | **México** | Brasil |
-| 1996 | **Argentina** | México |
-| 2000 | **México** | EUA |
-| 2004 | **Argentina** | Canadá |
-| 2008 | **EUA** | Argentina |
-| 2012 | **México** | Paraguai |
-| 2016 | **México** | Paraguai |
-| 2020 | **EUA** | Paraguai |
-| 2024 | **EUA** | Paraguai |
+| 1996 | **Brasil** | México |
+| 2000 | **Canadá** | Argentina |
+| 2004 | **México** | Canadá |
+| 2008 | **Brasil** | México |
+| 2012 | **Paraguai** | México |
+| 2016 | **Paraguai** | Brasil |
+| 2020 | **Canadá** | Paraguai |
+| 2024 | **México** | Brasil |
 
 ## Provas de clubes
 
 | Época | Champions Cup | European Trophy | Americas Cup | Americas Trophy | Intercontinental |
 |---|---|---|---|---|---|
-| 1990/91 | — | — | — | — | — |
-| 1991/92 | **Nordvoll BK** | Atlético Cerro Viejo | Club Llano Viejo | Union Sportive Combe Blanche | Nordvoll BK |
-| 1992/93 | **Hawkcott Swifts** | Quercia Grigia Rugball Club | Stade Bois Haut | Club Quebrada Nueva | Stade Bois Haut |
-| 1993/94 | **Larchleigh Wanderers** | Falketorp Fremad | Associação Atlética Bosque Bravo | Kestrelrun Pioneers | Associação Atlética Bosque Bravo |
-| 1994/95 | **Stade Phare Serein** | Ravenholme Rovers | Prairieridge United | Union Sportive Combe Blanche | Stade Phare Serein |
-| 1995/96 | **Korpstad SK** | SV Wolfsfeld | Associação Atlética Bosque Fundo | Hollowpoint Comets | Associação Atlética Bosque Fundo |
-| 1996/97 | **Stade Phare Serein** | Virtus Monte Largo | Associação Atlética Bosque Fundo | Silverwood Athletic | Stade Phare Serein |
-| 1997/98 | **Stade Tour Verte** | IF Kivioja | Esporte Clube Rocha Negra | Médano Viejo Rugball Club | Esporte Clube Rocha Negra |
-| 1998/99 | **Atlético Serra Nova** | Bengowan Rovers | Hollowpoint Comets | Granitecreek Rugball Club | Atlético Serra Nova |
-| 1999/00 | **Stade Tour Verte** | TSV Falkengrund | Silverwood Athletic | Médano Viejo Rugball Club | Silverwood Athletic |
-| 2000/01 | **Kestrelworth FC** | Cerro Nuevo Rugball Club | Hollowpoint Comets | Hollowcreek FC | Kestrelworth FC |
-| 2001/02 | **Kestrelworth FC** | Clube Fonte Alta | Hollowcreek FC | Hollowpoint Comets | Kestrelworth FC |
-| 2002/03 | **Korpstad SK** | Kestrelworth FC | Harborhaven Rugball Club | Willowhaven Ironmen | Harborhaven Rugball Club |
-| 2003/04 | **Olympique Lande Blanche** | Ravenholme Rovers | Esporte Clube Rocha Negra | Graniterun Athletic | Esporte Clube Rocha Negra |
-| 2004/05 | **Olympique Lande Blanche** | SV Wolfsfeld | Esporte Clube Rocha Negra | Silverwood Athletic | Olympique Lande Blanche |
-| 2005/06 | **Stade Tour Verte** | Associazione Sportiva Ponte Sereno | Graniterun Athletic | Associação Atlética Bosque Fundo | Graniterun Athletic |
-| 2006/07 | **Kestrelworth FC** | Eintracht Steinhain | Silverwood Athletic | Club Atlético Fuente Negra | Kestrelworth FC |
-| 2007/08 | **Kestrelworth FC** | SC Grausee | Silverwood Athletic | Summitford Pioneers | Kestrelworth FC |
-| 2008/09 | **Kestrelworth FC** | Greyleigh Rugball Club | Associação Atlética Bosque Fundo | Médano Viejo Rugball Club | Kestrelworth FC |
-| 2009/10 | **VfR Eichenstede** | B Stengård | Club Atlético Barranca Verde | Kestrelford Comets | VfR Eichenstede |
-| 2010/11 | **Stade Tour Verte** | Sociedad Deportiva Arena Roja | Barranca Clara Rugball Club | Kestrelrun Pioneers | Stade Tour Verte |
-| 2011/12 | **Kestrelworth FC** | Atlético Cerro Viejo | Graniterun Athletic | Summitford Pioneers | Graniterun Athletic |
-| 2012/13 | **SV Silbergrund** | Elderleigh Albion | Clube Atlético Vale Bravo | Hollowpoint Comets | Clube Atlético Vale Bravo |
-| 2013/14 | **Greygate Rugball Club** | Llano Claro Rugball Club | Willowridge United | Granitecreek Rugball Club | Greygate Rugball Club |
-| 2014/15 | **Stade Tour Verte** | Heronleigh Athletic | Graniterun Athletic | Clube Atlético Vale Bravo | Stade Tour Verte |
-| 2015/16 | **Ekdal BK** | Marshthwaite Rugball Club | Grêmio Esportivo Ribeira Serena | Hollowpoint Comets | Grêmio Esportivo Ribeira Serena |
-| 2016/17 | **Elderleigh Albion** | Sociedad Deportiva Arena Blanca | Silverwood Athletic | Willowhaven Ironmen | Elderleigh Albion |
-| 2017/18 | **Agrupación Deportiva Sierra Blanca** | Kestrelworth FC | Kestrelrun Pioneers | Esporte Clube Rocha Negra | Agrupación Deportiva Sierra Blanca |
-| 2018/19 | **Polisportiva Torre Larga** | Sociedad Deportiva Arena Blanca | Associação Atlética Bosque Fundo | Club Quebrada Nueva | Polisportiva Torre Larga |
-| 2019/20 | **Società Sportiva Piana Dorata** | Cerro Nuevo Rugball Club | Graniterun Athletic | Ravenvale Ironmen | Società Sportiva Piana Dorata |
-| 2020/21 | **União Bosque Bravo** | Rugball-Club Wolfsbrück | Sociedade Esportiva Fonte Negra | Graniterun Athletic | União Bosque Bravo |
-| 2021/22 | **Cerro Nuevo Rugball Club** | Polisportiva Valle Dorata | União Várzea Branca | Kestrelrun Pioneers | União Várzea Branca |
-| 2022/23 | **União Bosque Bravo** | Stade Phare Serein | Willowhaven Pioneers | Summitrun FC | União Bosque Bravo |
-| 2023/24 | **Kestrelleigh Swifts** | Atletico Lago Rosso | Granitecreek Rugball Club | Kestrelrun Pioneers | Kestrelleigh Swifts |
-| 2024/25 | **Polisportiva Valle Dorata** | VfR Eichenstede | Summitrun FC | Prairievale Ironmen | Polisportiva Valle Dorata |
-| 2025/26 | **Elderleigh Albion** | Virtus Monte Largo | Willowhaven Pioneers | Outeiro Negro Rugball Clube | Willowhaven Pioneers |
+| 1990/91 | **—** | — | — | — | — |
+| 1991/92 | **Larchleigh Wanderers** | Baldhu FC | Deportivo Roca Nueva | Clube Atlético Bosque Ruivo | Larchleigh Wanderers |
+| 1992/93 | **Nordvoll BK** | FC Falkegård | Grêmio Esportivo Ribeira Serena | Hollowpoint Comets | Nordvoll BK |
+| 1993/94 | **Llano Claro Rugball Club** | IF Kivioja | Laguna Nueva Rugball Club | Graniterun Athletic | Laguna Nueva Rugball Club |
+| 1994/95 | **Stentorp Rugballklub** | Laguna Clara Rugball Club | Graniterun Athletic | Silverwood Athletic | Stentorp Rugballklub |
+| 1995/96 | **Stade Phare Serein** | FC Falkegård | Willowhaven Pioneers | Médano Viejo Rugball Club | Willowhaven Pioneers |
+| 1996/97 | **Olympique Lande Blanche** | Virtus Colle Azzurro | Laguna Nueva Rugball Club | Union Sportive Combe Blanche | Olympique Lande Blanche |
+| 1997/98 | **Brynonn Town** | Hawkcott Swifts | Willowhaven Pioneers | Grêmio Esportivo Ribeira Serena | Brynonn Town |
+| 1998/99 | **Korppiniemi Pallo** | Korpstad SK | Grêmio Esportivo Ribeira Serena | Unión Puente Negro | Korppiniemi Pallo |
+| 1999/00 | **Virtus Monte Largo** | Virtus Colle Azzurro | Silverwood Athletic | Laguna Nueva Rugball Club | Virtus Monte Largo |
+| 2000/01 | **Brynonn Town** | Stentorp Rugballklub | Grêmio Esportivo Ribeira Serena | Stade Bois Haut | Grêmio Esportivo Ribeira Serena |
+| 2001/02 | **Cerro Nuevo Rugball Club** | IF Falkberg | Laguna Dorada Rugball Club | Grêmio Esportivo Cerro Novo | Cerro Nuevo Rugball Club |
+| 2002/03 | **Stentorp Rugballklub** | Olympique Lande Blanche | Kestrelrun Pioneers | Clube Atlético Vale Bravo | Stentorp Rugballklub |
+| 2003/04 | **TSV Falkengrund** | Olympique Lande Blanche | Harborgate Comets | Willowhaven Pioneers | TSV Falkengrund |
+| 2004/05 | **Olympique Étang Vieux** | Elderleigh Albion | Deportivo Arroyo Blanco | União Várzea Branca | Deportivo Arroyo Blanco |
+| 2005/06 | **Olympique Lande Blanche** | Association Sportive Combe Profonde | União Várzea Branca | Union Sportive Combe Blanche | Olympique Lande Blanche |
+| 2006/07 | **Sjöby IK** | Ekdal BK | Club Atlético Fuente Negra | Club Quebrada Nueva | Sjöby IK |
+| 2007/08 | **Ekdal BK** | B Bakkedal | Hollowcreek FC | Laguna Dorada Rugball Club | Ekdal BK |
+| 2008/09 | **Ekdal BK** | Seura Lumikoski | Club Quebrada Nueva | Kestrelford Comets | Ekdal BK |
+| 2009/10 | **IF Falkberg** | Ravnerup IK | Club Atlético Fuente Negra | Laguna Nueva Rugball Club | IF Falkberg |
+| 2010/11 | **Virtus Monte Largo** | IF Falkberg | Harborhaven Rugball Club | Club Atlético Fuente Negra | Virtus Monte Largo |
+| 2011/12 | **Sjöby IK** | FC Falkegård | Deportivo Fuente Vieja | Unión Monte Sereno | Sjöby IK |
+| 2012/13 | **Stade Phare Serein** | Sjöby IK | Harborhaven Rugball Club | Willowhaven Pioneers | Stade Phare Serein |
+| 2013/14 | **SV Wolfsfeld** | Società Sportiva Piana Dorata | Esporte Clube Rocha Negra | Union Sportive Combe Blanche | Esporte Clube Rocha Negra |
+| 2014/15 | **Atletico Colle Bianco** | Sjöby IK | Club Quebrada Nueva | Union Sportive Combe Blanche | Club Quebrada Nueva |
+| 2015/16 | **GIF Vargnäs** | Cerro Nuevo Rugball Club | Esporte Clube Rocha Negra | Sociedade Esportiva Fonte Negra | GIF Vargnäs |
+| 2016/17 | **Olympique Lande Blanche** | Atlético Mirador Claro | Unión Monte Sereno | Deportivo Pampa Verde | Unión Monte Sereno |
+| 2017/18 | **Atlético Serra Nova** | Killee Rovers | Club Llano Viejo | Harborhaven Rugball Club | Club Llano Viejo |
+| 2018/19 | **Korppiniemi Pallo** | Cercle Pierre Haute | Unión Monte Sereno | Club Atlético Fuente Negra | Korppiniemi Pallo |
+| 2019/20 | **Stentorp Rugballklub** | Cercle Pierre Haute | Kestrelford Comets | Club Monte Blanco | Kestrelford Comets |
+| 2020/21 | **Quercia Grigia Rugball Club** | B Stengård | Club Monte Blanco | Club Atlético Fuente Negra | Club Monte Blanco |
+| 2021/22 | **Stentorp Rugballklub** | União Bosque Bravo | Silverwood Athletic | Club Atlético Fuente Negra | Silverwood Athletic |
+| 2022/23 | **Kestrelworth FC** | Korppiniemi Pallo | Club Monte Blanco | Harborhaven Rugball Club | Club Monte Blanco |
+| 2023/24 | **Eintracht Lindenfeld** | Korpstad SK | Deportivo Pampa Verde | Club Quebrada Nueva | Eintracht Lindenfeld |
+| 2024/25 | **Brynonn Town** | Larchleigh Wanderers | Granitecreek Rugball Club | Club Monte Blanco | Granitecreek Rugball Club |
+| 2025/26 | **Kestrelworth FC** | Olympique Lande Blanche | Associação Atlética Várzea Velha | Club Monte Blanco | Kestrelworth FC |
 
-Mais Champions Cups: Kestrelworth FC (Inglaterra) 6 · Stade Tour Verte (França) 5 · Stade Phare Serein (França) 2 · Korpstad SK (Suécia) 2 · Olympique Lande Blanche (França) 2 · Elderleigh Albion (Inglaterra) 2 · União Bosque Bravo (Portugal) 2 · Nordvoll BK (Noruega) 1.
+Mais Champions Cups: Stentorp Rugballklub (Dinamarca) 4 · Olympique Lande Blanche (França) 3 · Brynonn Town (País de Gales) 3 · Stade Phare Serein (França) 2 · Korppiniemi Pallo (Finlândia) 2 · Virtus Monte Largo (Itália) 2 · Sjöby IK (Suécia) 2 · Ekdal BK (Suécia) 2.
 
 ## Campeões nacionais (Liga Platinum)
 
 ### Portugal
 
-Títulos: União Bosque Bravo 9 · Grupo Desportivo Pedra Branca 8 · União Penedo Bravo 5 · Atlético Serra Nova 5 · Clube Fonte Alta 4 · Sociedade Desportiva Serra Negra 3 · União Torre Nova 1 · Clube Cerro Negro 1.
+Títulos: Atlético Serra Nova 9 · União Torre Nova 5 · Grupo Desportivo Pedra Branca 5 · Clube Cerro Negro 5 · União Bosque Bravo 3 · União Penedo Bravo 2 · Clube Vale Fundo 2 · Clube Fonte Alta 2 · Grupo Desportivo Pedra Nova 1 · Grupo Desportivo Penedo Sereno 1 · Associação Desportiva Torre Clara 1.
 
-1990/91 Grupo Desportivo Pedra Branca · 1991/92 Grupo Desportivo Pedra Branca · 1992/93 Clube Fonte Alta · 1993/94 Clube Fonte Alta · 1994/95 União Penedo Bravo · 1995/96 Grupo Desportivo Pedra Branca · 1996/97 Atlético Serra Nova · 1997/98 Grupo Desportivo Pedra Branca · 1998/99 Atlético Serra Nova · 1999/00 União Bosque Bravo · 2000/01 Atlético Serra Nova · 2001/02 Atlético Serra Nova · 2002/03 Clube Fonte Alta · 2003/04 Grupo Desportivo Pedra Branca · 2004/05 Atlético Serra Nova · 2005/06 União Bosque Bravo · 2006/07 Grupo Desportivo Pedra Branca · 2007/08 Clube Fonte Alta · 2008/09 Grupo Desportivo Pedra Branca · 2009/10 Grupo Desportivo Pedra Branca · 2010/11 União Penedo Bravo · 2011/12 União Penedo Bravo · 2012/13 União Penedo Bravo · 2013/14 União Torre Nova · 2014/15 União Bosque Bravo · 2015/16 Clube Cerro Negro · 2016/17 União Penedo Bravo · 2017/18 Sociedade Desportiva Serra Negra · 2018/19 União Bosque Bravo · 2019/20 União Bosque Bravo · 2020/21 União Bosque Bravo · 2021/22 União Bosque Bravo · 2022/23 União Bosque Bravo · 2023/24 União Bosque Bravo · 2024/25 Sociedade Desportiva Serra Negra · 2025/26 Sociedade Desportiva Serra Negra
+1990/91 União Bosque Bravo · 1991/92 União Torre Nova · 1992/93 Grupo Desportivo Pedra Nova · 1993/94 Atlético Serra Nova · 1994/95 União Penedo Bravo · 1995/96 Atlético Serra Nova · 1996/97 União Penedo Bravo · 1997/98 Grupo Desportivo Pedra Branca · 1998/99 Atlético Serra Nova · 1999/00 Atlético Serra Nova · 2000/01 Atlético Serra Nova · 2001/02 Grupo Desportivo Pedra Branca · 2002/03 União Torre Nova · 2003/04 Atlético Serra Nova · 2004/05 Clube Vale Fundo · 2005/06 Clube Vale Fundo · 2006/07 Atlético Serra Nova · 2007/08 Grupo Desportivo Penedo Sereno · 2008/09 Atlético Serra Nova · 2009/10 União Bosque Bravo · 2010/11 União Torre Nova · 2011/12 Clube Cerro Negro · 2012/13 Clube Cerro Negro · 2013/14 União Torre Nova · 2014/15 Clube Fonte Alta · 2015/16 União Torre Nova · 2016/17 Atlético Serra Nova · 2017/18 Grupo Desportivo Pedra Branca · 2018/19 Clube Fonte Alta · 2019/20 União Bosque Bravo · 2020/21 Associação Desportiva Torre Clara · 2021/22 Grupo Desportivo Pedra Branca · 2022/23 Clube Cerro Negro · 2023/24 Clube Cerro Negro · 2024/25 Clube Cerro Negro · 2025/26 Grupo Desportivo Pedra Branca
 
 ### Espanha
 
-Títulos: Cerro Nuevo Rugball Club 15 · Sociedad Deportiva Arena Blanca 6 · Llano Claro Rugball Club 3 · Agrupación Deportiva Sierra Blanca 3 · Club Puente Rojo 3 · Atlético Ribera Honda 2 · Unión Sierra Dorada 1 · Sociedad Deportiva Arena Roja 1 · Atlético Sierra Roja 1 · Atlético Cerro Negro 1.
+Títulos: Llano Claro Rugball Club 8 · Atlético Cerro Viejo 7 · Cerro Nuevo Rugball Club 6 · Sociedad Deportiva Arena Roja 5 · Sociedad Deportiva Arena Blanca 3 · Atlético Mirador Claro 3 · Atlético Ribera Honda 2 · Atlético Sierra Roja 1 · Club Deportivo Vega Clara 1.
 
-1990/91 Cerro Nuevo Rugball Club · 1991/92 Cerro Nuevo Rugball Club · 1992/93 Llano Claro Rugball Club · 1993/94 Cerro Nuevo Rugball Club · 1994/95 Cerro Nuevo Rugball Club · 1995/96 Cerro Nuevo Rugball Club · 1996/97 Sociedad Deportiva Arena Blanca · 1997/98 Llano Claro Rugball Club · 1998/99 Sociedad Deportiva Arena Blanca · 1999/00 Sociedad Deportiva Arena Blanca · 2000/01 Cerro Nuevo Rugball Club · 2001/02 Cerro Nuevo Rugball Club · 2002/03 Cerro Nuevo Rugball Club · 2003/04 Cerro Nuevo Rugball Club · 2004/05 Sociedad Deportiva Arena Blanca · 2005/06 Agrupación Deportiva Sierra Blanca · 2006/07 Sociedad Deportiva Arena Blanca · 2007/08 Sociedad Deportiva Arena Blanca · 2008/09 Unión Sierra Dorada · 2009/10 Llano Claro Rugball Club · 2010/11 Cerro Nuevo Rugball Club · 2011/12 Club Puente Rojo · 2012/13 Sociedad Deportiva Arena Roja · 2013/14 Atlético Sierra Roja · 2014/15 Club Puente Rojo · 2015/16 Agrupación Deportiva Sierra Blanca · 2016/17 Atlético Ribera Honda · 2017/18 Cerro Nuevo Rugball Club · 2018/19 Atlético Cerro Negro · 2019/20 Club Puente Rojo · 2020/21 Cerro Nuevo Rugball Club · 2021/22 Cerro Nuevo Rugball Club · 2022/23 Cerro Nuevo Rugball Club · 2023/24 Atlético Ribera Honda · 2024/25 Cerro Nuevo Rugball Club · 2025/26 Agrupación Deportiva Sierra Blanca
+1990/91 Sociedad Deportiva Arena Blanca · 1991/92 Sociedad Deportiva Arena Blanca · 1992/93 Llano Claro Rugball Club · 1993/94 Cerro Nuevo Rugball Club · 1994/95 Llano Claro Rugball Club · 1995/96 Llano Claro Rugball Club · 1996/97 Llano Claro Rugball Club · 1997/98 Cerro Nuevo Rugball Club · 1998/99 Llano Claro Rugball Club · 1999/00 Llano Claro Rugball Club · 2000/01 Cerro Nuevo Rugball Club · 2001/02 Cerro Nuevo Rugball Club · 2002/03 Sociedad Deportiva Arena Blanca · 2003/04 Atlético Ribera Honda · 2004/05 Atlético Ribera Honda · 2005/06 Atlético Cerro Viejo · 2006/07 Atlético Cerro Viejo · 2007/08 Atlético Cerro Viejo · 2008/09 Atlético Cerro Viejo · 2009/10 Llano Claro Rugball Club · 2010/11 Atlético Cerro Viejo · 2011/12 Sociedad Deportiva Arena Roja · 2012/13 Sociedad Deportiva Arena Roja · 2013/14 Cerro Nuevo Rugball Club · 2014/15 Atlético Mirador Claro · 2015/16 Llano Claro Rugball Club · 2016/17 Atlético Sierra Roja · 2017/18 Sociedad Deportiva Arena Roja · 2018/19 Sociedad Deportiva Arena Roja · 2019/20 Sociedad Deportiva Arena Roja · 2020/21 Atlético Cerro Viejo · 2021/22 Atlético Mirador Claro · 2022/23 Atlético Cerro Viejo · 2023/24 Cerro Nuevo Rugball Club · 2024/25 Atlético Mirador Claro · 2025/26 Club Deportivo Vega Clara
 
 ### França
 
-Títulos: Stade Tour Verte 13 · Olympique Lande Blanche 6 · Stade Phare Serein 5 · Union Sportive Roche Bleue 3 · Association Sportive Combe Profonde 2 · Union Sportive Lande Noire 2 · Stade Pont Blanc 2 · Union Sportive Fontaine Verte 1 · Stade Plaine Profonde 1 · Cercle Phare Doré 1.
+Títulos: Stade Phare Serein 11 · Cercle Pierre Haute 8 · Olympique Lande Blanche 5 · Stade Tour Verte 4 · Union Sportive Roche Bleue 3 · Olympique Étang Vieux 2 · Association Sportive Chêne Bleu 1 · Association Sportive Lande Sereine 1 · Association Sportive Combe Profonde 1.
 
-1990/91 Stade Tour Verte · 1991/92 Union Sportive Fontaine Verte · 1992/93 Stade Plaine Profonde · 1993/94 Stade Phare Serein · 1994/95 Stade Phare Serein · 1995/96 Stade Phare Serein · 1996/97 Stade Phare Serein · 1997/98 Stade Tour Verte · 1998/99 Stade Tour Verte · 1999/00 Stade Tour Verte · 2000/01 Stade Tour Verte · 2001/02 Stade Tour Verte · 2002/03 Stade Tour Verte · 2003/04 Olympique Lande Blanche · 2004/05 Stade Tour Verte · 2005/06 Stade Tour Verte · 2006/07 Union Sportive Roche Bleue · 2007/08 Olympique Lande Blanche · 2008/09 Union Sportive Roche Bleue · 2009/10 Olympique Lande Blanche · 2010/11 Stade Tour Verte · 2011/12 Stade Tour Verte · 2012/13 Olympique Lande Blanche · 2013/14 Stade Tour Verte · 2014/15 Association Sportive Combe Profonde · 2015/16 Olympique Lande Blanche · 2016/17 Olympique Lande Blanche · 2017/18 Stade Phare Serein · 2018/19 Cercle Phare Doré · 2019/20 Association Sportive Combe Profonde · 2020/21 Union Sportive Lande Noire · 2021/22 Union Sportive Roche Bleue · 2022/23 Stade Pont Blanc · 2023/24 Stade Tour Verte · 2024/25 Stade Pont Blanc · 2025/26 Union Sportive Lande Noire
+1990/91 Olympique Lande Blanche · 1991/92 Stade Phare Serein · 1992/93 Stade Phare Serein · 1993/94 Stade Phare Serein · 1994/95 Stade Tour Verte · 1995/96 Stade Phare Serein · 1996/97 Cercle Pierre Haute · 1997/98 Association Sportive Chêne Bleu · 1998/99 Union Sportive Roche Bleue · 1999/00 Cercle Pierre Haute · 2000/01 Stade Tour Verte · 2001/02 Stade Phare Serein · 2002/03 Stade Phare Serein · 2003/04 Olympique Étang Vieux · 2004/05 Olympique Étang Vieux · 2005/06 Cercle Pierre Haute · 2006/07 Stade Phare Serein · 2007/08 Stade Phare Serein · 2008/09 Union Sportive Roche Bleue · 2009/10 Cercle Pierre Haute · 2010/11 Association Sportive Lande Sereine · 2011/12 Stade Phare Serein · 2012/13 Cercle Pierre Haute · 2013/14 Stade Tour Verte · 2014/15 Cercle Pierre Haute · 2015/16 Union Sportive Roche Bleue · 2016/17 Cercle Pierre Haute · 2017/18 Olympique Lande Blanche · 2018/19 Olympique Lande Blanche · 2019/20 Stade Phare Serein · 2020/21 Cercle Pierre Haute · 2021/22 Olympique Lande Blanche · 2022/23 Stade Tour Verte · 2023/24 Stade Phare Serein · 2024/25 Association Sportive Combe Profonde · 2025/26 Olympique Lande Blanche
 
 ### Itália
 
-Títulos: Virtus Colle Azzurro 8 · Virtus Monte Largo 5 · Quercia Grigia Rugball Club 5 · Atletico Lago Rosso 5 · Società Sportiva Piana Dorata 3 · Associazione Sportiva Colle Rosso 2 · Polisportiva Torre Larga 2 · Associazione Sportiva Ponte Sereno 2 · Atletico Poggio Grigio 1 · Unione Sportiva Ponte Chiaro 1 · Società Sportiva Piana Bianca 1 · Polisportiva Valle Dorata 1.
+Títulos: Virtus Monte Largo 9 · Virtus Colle Azzurro 6 · Unione Sportiva Riva Nuova 4 · Associazione Sportiva Ponte Sereno 2 · Quercia Grigia Rugball Club 2 · Atletico Lago Rosso 2 · Associazione Sportiva Rocca Larga 2 · Atletico Poggio Grigio 1 · Unione Sportiva Ponte Chiaro 1 · Associazione Sportiva Colle Rosso 1 · Polisportiva Valle Dorata 1 · Società Sportiva Fiume Vecchio 1 · Società Sportiva Piana Bianca 1 · Virtus Poggio Vecchio 1 · Virtus Monte Dorato 1 · Atletico Colle Bianco 1.
 
-1990/91 Atletico Poggio Grigio · 1991/92 Unione Sportiva Ponte Chiaro · 1992/93 Virtus Monte Largo · 1993/94 Virtus Monte Largo · 1994/95 Società Sportiva Piana Bianca · 1995/96 Quercia Grigia Rugball Club · 1996/97 Virtus Monte Largo · 1997/98 Quercia Grigia Rugball Club · 1998/99 Virtus Monte Largo · 1999/00 Quercia Grigia Rugball Club · 2000/01 Quercia Grigia Rugball Club · 2001/02 Virtus Colle Azzurro · 2002/03 Virtus Colle Azzurro · 2003/04 Virtus Colle Azzurro · 2004/05 Virtus Colle Azzurro · 2005/06 Associazione Sportiva Colle Rosso · 2006/07 Associazione Sportiva Colle Rosso · 2007/08 Atletico Lago Rosso · 2008/09 Quercia Grigia Rugball Club · 2009/10 Società Sportiva Piana Dorata · 2010/11 Società Sportiva Piana Dorata · 2011/12 Virtus Colle Azzurro · 2012/13 Polisportiva Torre Larga · 2013/14 Società Sportiva Piana Dorata · 2014/15 Virtus Colle Azzurro · 2015/16 Virtus Colle Azzurro · 2016/17 Virtus Colle Azzurro · 2017/18 Polisportiva Torre Larga · 2018/19 Atletico Lago Rosso · 2019/20 Atletico Lago Rosso · 2020/21 Atletico Lago Rosso · 2021/22 Associazione Sportiva Ponte Sereno · 2022/23 Associazione Sportiva Ponte Sereno · 2023/24 Polisportiva Valle Dorata · 2024/25 Atletico Lago Rosso · 2025/26 Virtus Monte Largo
+1990/91 Atletico Poggio Grigio · 1991/92 Virtus Colle Azzurro · 1992/93 Unione Sportiva Ponte Chiaro · 1993/94 Associazione Sportiva Colle Rosso · 1994/95 Virtus Monte Largo · 1995/96 Associazione Sportiva Ponte Sereno · 1996/97 Quercia Grigia Rugball Club · 1997/98 Virtus Monte Largo · 1998/99 Virtus Monte Largo · 1999/00 Virtus Monte Largo · 2000/01 Virtus Monte Largo · 2001/02 Virtus Monte Largo · 2002/03 Polisportiva Valle Dorata · 2003/04 Unione Sportiva Riva Nuova · 2004/05 Unione Sportiva Riva Nuova · 2005/06 Virtus Colle Azzurro · 2006/07 Società Sportiva Fiume Vecchio · 2007/08 Virtus Colle Azzurro · 2008/09 Virtus Colle Azzurro · 2009/10 Virtus Monte Largo · 2010/11 Società Sportiva Piana Bianca · 2011/12 Virtus Monte Largo · 2012/13 Virtus Monte Largo · 2013/14 Virtus Colle Azzurro · 2014/15 Atletico Lago Rosso · 2015/16 Virtus Poggio Vecchio · 2016/17 Atletico Lago Rosso · 2017/18 Virtus Monte Dorato · 2018/19 Associazione Sportiva Rocca Larga · 2019/20 Associazione Sportiva Rocca Larga · 2020/21 Quercia Grigia Rugball Club · 2021/22 Unione Sportiva Riva Nuova · 2022/23 Unione Sportiva Riva Nuova · 2023/24 Atletico Colle Bianco · 2024/25 Associazione Sportiva Ponte Sereno · 2025/26 Virtus Colle Azzurro
 
 ### Alemanha
 
-Títulos: SV Silbergrund 14 · SV Wolfsfeld 9 · VfR Eichenstede 7 · SC Grausee 3 · Rugball-Club Wolfsbrück 2 · SC Wolfsheim 1.
+Títulos: Rugball-Club Wolfsbrück 7 · SV Wolfsfeld 6 · TSV Felsensee 5 · TSV Falkengrund 5 · SC Wolfsheim 4 · SV Silbergrund 2 · TSV Eichenheim 2 · Eintracht Lindenfeld 2 · VfR Eichenstede 1 · FC Steinfeld 1 · Rugball-Club Rabenberg 1.
 
-1990/91 SV Silbergrund · 1991/92 SV Silbergrund · 1992/93 SV Wolfsfeld · 1993/94 SV Silbergrund · 1994/95 SV Silbergrund · 1995/96 SV Silbergrund · 1996/97 VfR Eichenstede · 1997/98 SV Silbergrund · 1998/99 SV Silbergrund · 1999/00 SV Silbergrund · 2000/01 SV Silbergrund · 2001/02 SV Silbergrund · 2002/03 SV Silbergrund · 2003/04 SV Silbergrund · 2004/05 SC Wolfsheim · 2005/06 Rugball-Club Wolfsbrück · 2006/07 VfR Eichenstede · 2007/08 SV Wolfsfeld · 2008/09 SC Grausee · 2009/10 SV Wolfsfeld · 2010/11 SV Wolfsfeld · 2011/12 SV Wolfsfeld · 2012/13 SV Wolfsfeld · 2013/14 SC Grausee · 2014/15 SV Wolfsfeld · 2015/16 Rugball-Club Wolfsbrück · 2016/17 SC Grausee · 2017/18 VfR Eichenstede · 2018/19 SV Silbergrund · 2019/20 VfR Eichenstede · 2020/21 VfR Eichenstede · 2021/22 VfR Eichenstede · 2022/23 VfR Eichenstede · 2023/24 SV Wolfsfeld · 2024/25 SV Wolfsfeld · 2025/26 SV Silbergrund
+1990/91 SV Wolfsfeld · 1991/92 TSV Felsensee · 1992/93 VfR Eichenstede · 1993/94 TSV Felsensee · 1994/95 TSV Falkengrund · 1995/96 SC Wolfsheim · 1996/97 SV Silbergrund · 1997/98 SC Wolfsheim · 1998/99 SC Wolfsheim · 1999/00 SC Wolfsheim · 2000/01 TSV Falkengrund · 2001/02 SV Wolfsfeld · 2002/03 TSV Falkengrund · 2003/04 Rugball-Club Wolfsbrück · 2004/05 Rugball-Club Wolfsbrück · 2005/06 TSV Falkengrund · 2006/07 TSV Felsensee · 2007/08 Rugball-Club Wolfsbrück · 2008/09 Rugball-Club Wolfsbrück · 2009/10 TSV Eichenheim · 2010/11 TSV Falkengrund · 2011/12 SV Wolfsfeld · 2012/13 FC Steinfeld · 2013/14 TSV Felsensee · 2014/15 SV Wolfsfeld · 2015/16 Rugball-Club Wolfsbrück · 2016/17 TSV Eichenheim · 2017/18 SV Wolfsfeld · 2018/19 TSV Felsensee · 2019/20 Rugball-Club Rabenberg · 2020/21 Rugball-Club Wolfsbrück · 2021/22 Rugball-Club Wolfsbrück · 2022/23 Eintracht Lindenfeld · 2023/24 Eintracht Lindenfeld · 2024/25 SV Silbergrund · 2025/26 SV Wolfsfeld
 
 ### Inglaterra
 
-Títulos: Kestrelworth FC 13 · Sedgeby Wanderers 5 · Larchleigh Wanderers 3 · Elderleigh Albion 3 · Wrenhurst Athletic 3 · Greygate Rugball Club 2 · Ferncott Athletic 2 · Ravenholme Rovers 1 · Hawkcott Swifts 1 · Thorngate Athletic 1 · Kestrelleigh Swifts 1 · Greyleigh Rugball Club 1.
+Títulos: Kestrelworth FC 9 · Larchleigh Wanderers 7 · Sedgeby Wanderers 5 · Hawkcott Swifts 3 · Kestrelleigh Swifts 3 · Elderleigh Albion 3 · Marshhurst Rugball Club 2 · Ravenholme Rovers 1 · Wrenhurst Athletic 1 · Thorngate Athletic 1 · Sedgestow Wanderers 1.
 
-1990/91 Ravenholme Rovers · 1991/92 Hawkcott Swifts · 1992/93 Sedgeby Wanderers · 1993/94 Larchleigh Wanderers · 1994/95 Larchleigh Wanderers · 1995/96 Thorngate Athletic · 1996/97 Larchleigh Wanderers · 1997/98 Kestrelworth FC · 1998/99 Sedgeby Wanderers · 1999/00 Sedgeby Wanderers · 2000/01 Kestrelworth FC · 2001/02 Kestrelleigh Swifts · 2002/03 Kestrelworth FC · 2003/04 Kestrelworth FC · 2004/05 Kestrelworth FC · 2005/06 Kestrelworth FC · 2006/07 Kestrelworth FC · 2007/08 Kestrelworth FC · 2008/09 Kestrelworth FC · 2009/10 Kestrelworth FC · 2010/11 Kestrelworth FC · 2011/12 Kestrelworth FC · 2012/13 Greygate Rugball Club · 2013/14 Greygate Rugball Club · 2014/15 Elderleigh Albion · 2015/16 Elderleigh Albion · 2016/17 Elderleigh Albion · 2017/18 Kestrelworth FC · 2018/19 Ferncott Athletic · 2019/20 Ferncott Athletic · 2020/21 Wrenhurst Athletic · 2021/22 Sedgeby Wanderers · 2022/23 Greyleigh Rugball Club · 2023/24 Wrenhurst Athletic · 2024/25 Sedgeby Wanderers · 2025/26 Wrenhurst Athletic
+1990/91 Ravenholme Rovers · 1991/92 Sedgeby Wanderers · 1992/93 Larchleigh Wanderers · 1993/94 Larchleigh Wanderers · 1994/95 Hawkcott Swifts · 1995/96 Marshhurst Rugball Club · 1996/97 Kestrelworth FC · 1997/98 Sedgeby Wanderers · 1998/99 Kestrelworth FC · 1999/00 Kestrelworth FC · 2000/01 Kestrelleigh Swifts · 2001/02 Hawkcott Swifts · 2002/03 Sedgeby Wanderers · 2003/04 Hawkcott Swifts · 2004/05 Sedgeby Wanderers · 2005/06 Kestrelworth FC · 2006/07 Wrenhurst Athletic · 2007/08 Kestrelworth FC · 2008/09 Larchleigh Wanderers · 2009/10 Elderleigh Albion · 2010/11 Larchleigh Wanderers · 2011/12 Kestrelworth FC · 2012/13 Kestrelleigh Swifts · 2013/14 Kestrelleigh Swifts · 2014/15 Kestrelworth FC · 2015/16 Thorngate Athletic · 2016/17 Larchleigh Wanderers · 2017/18 Elderleigh Albion · 2018/19 Larchleigh Wanderers · 2019/20 Larchleigh Wanderers · 2020/21 Elderleigh Albion · 2021/22 Sedgeby Wanderers · 2022/23 Kestrelworth FC · 2023/24 Marshhurst Rugball Club · 2024/25 Kestrelworth FC · 2025/26 Sedgestow Wanderers
 
 ### Escócia
 
-Títulos: Bengowan Rovers 8 · Baldhu FC 5 · Tormuir Thistle 5 · Balholm FC 4 · Invershiel FC 4 · Balshiel Rugball Club 3 · Inverburn FC 2 · Torlinn Rugball Club 1 · Ardross Rovers 1 · Kinshiel Albion 1 · Ardholm Rugball Club 1 · Carholm Athletic 1.
+Títulos: Killee Rovers 11 · Baldhu FC 5 · Balholm FC 4 · Bengowan Rovers 4 · Pitmhor Swifts 4 · Dunbrae Thistle 4 · Benbrae Swifts 3 · Ardross Rovers 1.
 
-1990/91 Bengowan Rovers · 1991/92 Baldhu FC · 1992/93 Bengowan Rovers · 1993/94 Balholm FC · 1994/95 Baldhu FC · 1995/96 Tormuir Thistle · 1996/97 Bengowan Rovers · 1997/98 Baldhu FC · 1998/99 Baldhu FC · 1999/00 Bengowan Rovers · 2000/01 Inverburn FC · 2001/02 Torlinn Rugball Club · 2002/03 Invershiel FC · 2003/04 Ardross Rovers · 2004/05 Invershiel FC · 2005/06 Tormuir Thistle · 2006/07 Baldhu FC · 2007/08 Kinshiel Albion · 2008/09 Tormuir Thistle · 2009/10 Balholm FC · 2010/11 Bengowan Rovers · 2011/12 Tormuir Thistle · 2012/13 Balholm FC · 2013/14 Ardholm Rugball Club · 2014/15 Balholm FC · 2015/16 Bengowan Rovers · 2016/17 Carholm Athletic · 2017/18 Balshiel Rugball Club · 2018/19 Bengowan Rovers · 2019/20 Bengowan Rovers · 2020/21 Tormuir Thistle · 2021/22 Balshiel Rugball Club · 2022/23 Balshiel Rugball Club · 2023/24 Inverburn FC · 2024/25 Invershiel FC · 2025/26 Invershiel FC
+1990/91 Killee Rovers · 1991/92 Baldhu FC · 1992/93 Baldhu FC · 1993/94 Balholm FC · 1994/95 Baldhu FC · 1995/96 Killee Rovers · 1996/97 Killee Rovers · 1997/98 Killee Rovers · 1998/99 Bengowan Rovers · 1999/00 Killee Rovers · 2000/01 Killee Rovers · 2001/02 Pitmhor Swifts · 2002/03 Pitmhor Swifts · 2003/04 Pitmhor Swifts · 2004/05 Bengowan Rovers · 2005/06 Bengowan Rovers · 2006/07 Dunbrae Thistle · 2007/08 Bengowan Rovers · 2008/09 Benbrae Swifts · 2009/10 Baldhu FC · 2010/11 Killee Rovers · 2011/12 Ardross Rovers · 2012/13 Killee Rovers · 2013/14 Baldhu FC · 2014/15 Killee Rovers · 2015/16 Killee Rovers · 2016/17 Benbrae Swifts · 2017/18 Dunbrae Thistle · 2018/19 Dunbrae Thistle · 2019/20 Dunbrae Thistle · 2020/21 Killee Rovers · 2021/22 Balholm FC · 2022/23 Balholm FC · 2023/24 Pitmhor Swifts · 2024/25 Benbrae Swifts · 2025/26 Balholm FC
 
 ### País de Gales
 
-Títulos: Aberfedw Dragons 5 · CPD Abercoed 5 · Brynonn Town 4 · Hafodonn Town 4 · Caerddu Rugball Club 4 · CPD Coedgoch 3 · Dolmaen Town 2 · Cwmfrân Town 2 · Trehir Town 1 · Penfawr Rugball Club 1 · Rhosfrân FC 1 · Aberglas Athletic 1 · Abergoch Dragons 1 · Clwb Maeswen 1 · Caerfedw FC 1.
+Títulos: Aberfedw Dragons 11 · Brynonn Town 11 · Trehir Town 4 · Penfawr Rugball Club 3 · Coedfawr Rugball Club 2 · Abergoch Dragons 2 · Caerddu Rugball Club 1 · Clwb Moeleithin 1 · Dolmaen Town 1.
 
-1990/91 Aberfedw Dragons · 1991/92 Trehir Town · 1992/93 Dolmaen Town · 1993/94 Brynonn Town · 1994/95 Brynonn Town · 1995/96 Hafodonn Town · 1996/97 Caerddu Rugball Club · 1997/98 Aberfedw Dragons · 1998/99 Aberfedw Dragons · 1999/00 Caerddu Rugball Club · 2000/01 Caerddu Rugball Club · 2001/02 Caerddu Rugball Club · 2002/03 Penfawr Rugball Club · 2003/04 Aberfedw Dragons · 2004/05 Hafodonn Town · 2005/06 Hafodonn Town · 2006/07 Hafodonn Town · 2007/08 Brynonn Town · 2008/09 CPD Coedgoch · 2009/10 CPD Coedgoch · 2010/11 Rhosfrân FC · 2011/12 Cwmfrân Town · 2012/13 Cwmfrân Town · 2013/14 Brynonn Town · 2014/15 Aberglas Athletic · 2015/16 CPD Abercoed · 2016/17 CPD Abercoed · 2017/18 CPD Abercoed · 2018/19 Abergoch Dragons · 2019/20 Aberfedw Dragons · 2020/21 Clwb Maeswen · 2021/22 CPD Abercoed · 2022/23 Dolmaen Town · 2023/24 CPD Coedgoch · 2024/25 Caerfedw FC · 2025/26 CPD Abercoed
+1990/91 Caerddu Rugball Club · 1991/92 Trehir Town · 1992/93 Coedfawr Rugball Club · 1993/94 Aberfedw Dragons · 1994/95 Coedfawr Rugball Club · 1995/96 Brynonn Town · 1996/97 Brynonn Town · 1997/98 Aberfedw Dragons · 1998/99 Brynonn Town · 1999/00 Brynonn Town · 2000/01 Aberfedw Dragons · 2001/02 Penfawr Rugball Club · 2002/03 Penfawr Rugball Club · 2003/04 Aberfedw Dragons · 2004/05 Brynonn Town · 2005/06 Brynonn Town · 2006/07 Brynonn Town · 2007/08 Clwb Moeleithin · 2008/09 Brynonn Town · 2009/10 Brynonn Town · 2010/11 Trehir Town · 2011/12 Aberfedw Dragons · 2012/13 Aberfedw Dragons · 2013/14 Aberfedw Dragons · 2014/15 Aberfedw Dragons · 2015/16 Dolmaen Town · 2016/17 Penfawr Rugball Club · 2017/18 Trehir Town · 2018/19 Trehir Town · 2019/20 Aberfedw Dragons · 2020/21 Brynonn Town · 2021/22 Aberfedw Dragons · 2022/23 Abergoch Dragons · 2023/24 Brynonn Town · 2024/25 Abergoch Dragons · 2025/26 Aberfedw Dragons
 
 ### Noruega
 
-Títulos: Nordvoll BK 8 · SK Furuhaug 7 · IL Lyngstad 4 · Sølvstad BK 4 · Steindal Rugball 3 · Skjærvik IF 2 · Isvoll Rugball 2 · IL Sjøset 2 · Sjøheim Ballklubb 1 · Isnes BK 1 · IL Ulvnes 1 · FK Ismo 1.
+Títulos: SK Furuhaug 10 · Skjærvik IF 8 · Nordvoll BK 7 · Isnes BK 4 · Steinset Rugball 2 · IL Lyngstad 2 · Sølvstad BK 1 · SK Istun 1 · Sjøheim Ballklubb 1.
 
-1990/91 Nordvoll BK · 1991/92 Nordvoll BK · 1992/93 SK Furuhaug · 1993/94 Nordvoll BK · 1994/95 SK Furuhaug · 1995/96 Nordvoll BK · 1996/97 SK Furuhaug · 1997/98 Nordvoll BK · 1998/99 SK Furuhaug · 1999/00 IL Lyngstad · 2000/01 Nordvoll BK · 2001/02 IL Lyngstad · 2002/03 Sølvstad BK · 2003/04 Sjøheim Ballklubb · 2004/05 Skjærvik IF · 2005/06 Isvoll Rugball · 2006/07 IL Lyngstad · 2007/08 Skjærvik IF · 2008/09 IL Sjøset · 2009/10 IL Sjøset · 2010/11 Steindal Rugball · 2011/12 Isvoll Rugball · 2012/13 Isnes BK · 2013/14 Sølvstad BK · 2014/15 Sølvstad BK · 2015/16 Sølvstad BK · 2016/17 IL Ulvnes · 2017/18 Steindal Rugball · 2018/19 Nordvoll BK · 2019/20 FK Ismo · 2020/21 Nordvoll BK · 2021/22 Steindal Rugball · 2022/23 SK Furuhaug · 2023/24 SK Furuhaug · 2024/25 SK Furuhaug · 2025/26 IL Lyngstad
+1990/91 Nordvoll BK · 1991/92 Nordvoll BK · 1992/93 Nordvoll BK · 1993/94 Sølvstad BK · 1994/95 Nordvoll BK · 1995/96 Skjærvik IF · 1996/97 SK Istun · 1997/98 SK Furuhaug · 1998/99 SK Furuhaug · 1999/00 SK Furuhaug · 2000/01 SK Furuhaug · 2001/02 Skjærvik IF · 2002/03 Skjærvik IF · 2003/04 Skjærvik IF · 2004/05 SK Furuhaug · 2005/06 Skjærvik IF · 2006/07 SK Furuhaug · 2007/08 SK Furuhaug · 2008/09 SK Furuhaug · 2009/10 SK Furuhaug · 2010/11 Steinset Rugball · 2011/12 IL Lyngstad · 2012/13 Sjøheim Ballklubb · 2013/14 Isnes BK · 2014/15 Skjærvik IF · 2015/16 Isnes BK · 2016/17 Isnes BK · 2017/18 Isnes BK · 2018/19 Nordvoll BK · 2019/20 IL Lyngstad · 2020/21 Nordvoll BK · 2021/22 Skjærvik IF · 2022/23 SK Furuhaug · 2023/24 Skjærvik IF · 2024/25 Nordvoll BK · 2025/26 Steinset Rugball
 
 ### Suécia
 
-Títulos: Ekdal BK 11 · Korpstad SK 6 · Rönnäs Rugball 4 · GIF Vargnäs 3 · Norrnäs SK 2 · IF Falkberg 2 · Silvernäs BK 2 · GIF Rönvik 2 · Sjöby IK 2 · Korplund SK 1 · Silversund Rugball 1.
+Títulos: Korpstad SK 11 · Sjöby IK 6 · Ekdal BK 6 · IF Falkberg 5 · GIF Vargnäs 4 · Norrnäs SK 1 · IF Silverlund 1 · Rönnäs Rugball 1 · Falksund SK 1.
 
-1990/91 Norrnäs SK · 1991/92 Norrnäs SK · 1992/93 Ekdal BK · 1993/94 Ekdal BK · 1994/95 Korpstad SK · 1995/96 Korpstad SK · 1996/97 Korpstad SK · 1997/98 Ekdal BK · 1998/99 Korpstad SK · 1999/00 Ekdal BK · 2000/01 GIF Vargnäs · 2001/02 Korpstad SK · 2002/03 IF Falkberg · 2003/04 GIF Vargnäs · 2004/05 Korpstad SK · 2005/06 Ekdal BK · 2006/07 Rönnäs Rugball · 2007/08 Silvernäs BK · 2008/09 Silvernäs BK · 2009/10 GIF Rönvik · 2010/11 Ekdal BK · 2011/12 Rönnäs Rugball · 2012/13 Korplund SK · 2013/14 IF Falkberg · 2014/15 GIF Rönvik · 2015/16 Sjöby IK · 2016/17 Rönnäs Rugball · 2017/18 Ekdal BK · 2018/19 Ekdal BK · 2019/20 Ekdal BK · 2020/21 Ekdal BK · 2021/22 Silversund Rugball · 2022/23 GIF Vargnäs · 2023/24 Ekdal BK · 2024/25 Rönnäs Rugball · 2025/26 Sjöby IK
+1990/91 Norrnäs SK · 1991/92 IF Silverlund · 1992/93 GIF Vargnäs · 1993/94 Sjöby IK · 1994/95 IF Falkberg · 1995/96 GIF Vargnäs · 1996/97 Sjöby IK · 1997/98 Sjöby IK · 1998/99 Korpstad SK · 1999/00 Korpstad SK · 2000/01 Korpstad SK · 2001/02 IF Falkberg · 2002/03 Rönnäs Rugball · 2003/04 Sjöby IK · 2004/05 Ekdal BK · 2005/06 Korpstad SK · 2006/07 Korpstad SK · 2007/08 Ekdal BK · 2008/09 Ekdal BK · 2009/10 Ekdal BK · 2010/11 Sjöby IK · 2011/12 IF Falkberg · 2012/13 GIF Vargnäs · 2013/14 Korpstad SK · 2014/15 GIF Vargnäs · 2015/16 Korpstad SK · 2016/17 Ekdal BK · 2017/18 Korpstad SK · 2018/19 Sjöby IK · 2019/20 IF Falkberg · 2020/21 Falksund SK · 2021/22 Korpstad SK · 2022/23 IF Falkberg · 2023/24 Ekdal BK · 2024/25 Korpstad SK · 2025/26 Korpstad SK
 
 ### Dinamarca
 
-Títulos: FC Falkegård 7 · Ravnerup IK 5 · Stentorp Rugballklub 5 · B Stengård 5 · Birkeby BK 2 · Falketorp Fremad 2 · B Bakkedal 1 · Grantorp Rugballklub 1 · Søsted Fremad 1 · FC Strandnæs 1 · Ålund BK 1 · Stenbjerg BK 1 · Birkeholm BK 1 · FC Sølvbjerg 1 · Søløse IF 1 · FC Egevang 1.
+Títulos: Stentorp Rugballklub 10 · FC Falkegård 8 · Birkeby BK 6 · Ravnerup IK 5 · B Nordsted 5 · B Bakkedal 1 · Søløse IF 1.
 
-1990/91 Ravnerup IK · 1991/92 Stentorp Rugballklub · 1992/93 Birkeby BK · 1993/94 FC Falkegård · 1994/95 FC Falkegård · 1995/96 FC Falkegård · 1996/97 Birkeby BK · 1997/98 FC Falkegård · 1998/99 FC Falkegård · 1999/00 FC Falkegård · 2000/01 FC Falkegård · 2001/02 Stentorp Rugballklub · 2002/03 Stentorp Rugballklub · 2003/04 B Bakkedal · 2004/05 Stentorp Rugballklub · 2005/06 Stentorp Rugballklub · 2006/07 Ravnerup IK · 2007/08 Grantorp Rugballklub · 2008/09 Søsted Fremad · 2009/10 B Stengård · 2010/11 B Stengård · 2011/12 B Stengård · 2012/13 B Stengård · 2013/14 FC Strandnæs · 2014/15 Ålund BK · 2015/16 Falketorp Fremad · 2016/17 Stenbjerg BK · 2017/18 Birkeholm BK · 2018/19 Ravnerup IK · 2019/20 B Stengård · 2020/21 Ravnerup IK · 2021/22 FC Sølvbjerg · 2022/23 Søløse IF · 2023/24 Falketorp Fremad · 2024/25 Ravnerup IK · 2025/26 FC Egevang
+1990/91 FC Falkegård · 1991/92 Ravnerup IK · 1992/93 Birkeby BK · 1993/94 Birkeby BK · 1994/95 Stentorp Rugballklub · 1995/96 Stentorp Rugballklub · 1996/97 Ravnerup IK · 1997/98 Stentorp Rugballklub · 1998/99 Stentorp Rugballklub · 1999/00 FC Falkegård · 2000/01 FC Falkegård · 2001/02 Stentorp Rugballklub · 2002/03 Stentorp Rugballklub · 2003/04 FC Falkegård · 2004/05 Stentorp Rugballklub · 2005/06 B Bakkedal · 2006/07 Søløse IF · 2007/08 Stentorp Rugballklub · 2008/09 FC Falkegård · 2009/10 FC Falkegård · 2010/11 B Nordsted · 2011/12 FC Falkegård · 2012/13 B Nordsted · 2013/14 B Nordsted · 2014/15 Ravnerup IK · 2015/16 B Nordsted · 2016/17 B Nordsted · 2017/18 Ravnerup IK · 2018/19 Stentorp Rugballklub · 2019/20 Stentorp Rugballklub · 2020/21 Birkeby BK · 2021/22 Birkeby BK · 2022/23 Birkeby BK · 2023/24 FC Falkegård · 2024/25 Birkeby BK · 2025/26 Ravnerup IK
 
 ### Finlândia
 
-Títulos: FC Lumiranta 6 · Kuusikoski Pallo 6 · Seura Lumikoski 4 · Urheiluseura Haukkasalo 4 · IF Järvioja 2 · Urheiluseura Tammilehto 2 · Seura Jokilampi 2 · Kotkalahti RC 2 · Korppiniemi Pallo 1 · Järvimäki Rugball 1 · IF Järvivaara 1 · Kotkalehto Rugball 1 · IF Kivioja 1 · IF Jokisaari 1 · Urheiluseura Mäntysalo 1 · Seura Kotkaharju 1.
+Títulos: IF Järvioja 11 · Korppiniemi Pallo 10 · Seura Lumikoski 5 · IF Kivioja 3 · FC Lumiranta 3 · Seura Susivuori 1 · Kuusikoski Pallo 1 · IF Järvivaara 1 · Seura Kotkaharju 1.
 
-1990/91 IF Järvioja · 1991/92 Seura Lumikoski · 1992/93 IF Järvioja · 1993/94 Seura Lumikoski · 1994/95 Seura Lumikoski · 1995/96 FC Lumiranta · 1996/97 Kuusikoski Pallo · 1997/98 FC Lumiranta · 1998/99 FC Lumiranta · 1999/00 FC Lumiranta · 2000/01 Kuusikoski Pallo · 2001/02 Korppiniemi Pallo · 2002/03 Urheiluseura Tammilehto · 2003/04 Kuusikoski Pallo · 2004/05 Kuusikoski Pallo · 2005/06 Kuusikoski Pallo · 2006/07 Järvimäki Rugball · 2007/08 IF Järvivaara · 2008/09 Kotkalehto Rugball · 2009/10 Seura Jokilampi · 2010/11 IF Kivioja · 2011/12 Urheiluseura Tammilehto · 2012/13 FC Lumiranta · 2013/14 IF Jokisaari · 2014/15 Seura Jokilampi · 2015/16 Kotkalahti RC · 2016/17 Urheiluseura Mäntysalo · 2017/18 Urheiluseura Haukkasalo · 2018/19 Urheiluseura Haukkasalo · 2019/20 Urheiluseura Haukkasalo · 2020/21 Urheiluseura Haukkasalo · 2021/22 Seura Lumikoski · 2022/23 Kuusikoski Pallo · 2023/24 Kotkalahti RC · 2024/25 Seura Kotkaharju · 2025/26 FC Lumiranta
+1990/91 Seura Susivuori · 1991/92 IF Järvioja · 1992/93 IF Järvioja · 1993/94 IF Järvioja · 1994/95 Kuusikoski Pallo · 1995/96 Korppiniemi Pallo · 1996/97 IF Kivioja · 1997/98 Korppiniemi Pallo · 1998/99 Korppiniemi Pallo · 1999/00 Korppiniemi Pallo · 2000/01 IF Järvioja · 2001/02 Korppiniemi Pallo · 2002/03 Korppiniemi Pallo · 2003/04 Korppiniemi Pallo · 2004/05 IF Järvioja · 2005/06 IF Järvioja · 2006/07 Seura Lumikoski · 2007/08 IF Järvioja · 2008/09 IF Kivioja · 2009/10 Seura Lumikoski · 2010/11 IF Järvioja · 2011/12 FC Lumiranta · 2012/13 IF Järvioja · 2013/14 Seura Lumikoski · 2014/15 FC Lumiranta · 2015/16 FC Lumiranta · 2016/17 IF Järvivaara · 2017/18 Korppiniemi Pallo · 2018/19 IF Kivioja · 2019/20 Korppiniemi Pallo · 2020/21 IF Järvioja · 2021/22 Seura Lumikoski · 2022/23 IF Järvioja · 2023/24 Korppiniemi Pallo · 2024/25 Seura Lumikoski · 2025/26 Seura Kotkaharju
 
 ### EUA
 
-Títulos: Kestrelrun Pioneers 9 · Hollowpoint Comets 8 · Graniterun Athletic 7 · Granitecreek Rugball Club 6 · Kestrelford Comets 3 · Hollowcreek FC 2 · Summitford Pioneers 1.
+Títulos: Granitecreek Rugball Club 7 · Kestrelrun Pioneers 5 · Harborgate Comets 5 · Hollowcreek FC 4 · Summitford Pioneers 3 · Kestrelbrook Pioneers 3 · Kestrelford Comets 3 · Willowhaven Ironmen 2 · Graniterun Athletic 1 · Ravenbrook Rugball Club 1 · Maplegate United 1 · Ironford Comets 1.
 
-1990/91 Summitford Pioneers · 1991/92 Graniterun Athletic · 1992/93 Hollowpoint Comets · 1993/94 Hollowpoint Comets · 1994/95 Granitecreek Rugball Club · 1995/96 Granitecreek Rugball Club · 1996/97 Hollowpoint Comets · 1997/98 Hollowpoint Comets · 1998/99 Hollowpoint Comets · 1999/00 Hollowpoint Comets · 2000/01 Graniterun Athletic · 2001/02 Hollowpoint Comets · 2002/03 Kestrelrun Pioneers · 2003/04 Kestrelrun Pioneers · 2004/05 Graniterun Athletic · 2005/06 Kestrelrun Pioneers · 2006/07 Kestrelrun Pioneers · 2007/08 Kestrelrun Pioneers · 2008/09 Granitecreek Rugball Club · 2009/10 Hollowcreek FC · 2010/11 Graniterun Athletic · 2011/12 Hollowcreek FC · 2012/13 Graniterun Athletic · 2013/14 Kestrelrun Pioneers · 2014/15 Graniterun Athletic · 2015/16 Hollowpoint Comets · 2016/17 Granitecreek Rugball Club · 2017/18 Kestrelford Comets · 2018/19 Graniterun Athletic · 2019/20 Kestrelford Comets · 2020/21 Kestrelford Comets · 2021/22 Kestrelrun Pioneers · 2022/23 Granitecreek Rugball Club · 2023/24 Kestrelrun Pioneers · 2024/25 Granitecreek Rugball Club · 2025/26 Kestrelrun Pioneers
+1990/91 Summitford Pioneers · 1991/92 Summitford Pioneers · 1992/93 Kestrelrun Pioneers · 1993/94 Kestrelrun Pioneers · 1994/95 Graniterun Athletic · 1995/96 Willowhaven Ironmen · 1996/97 Summitford Pioneers · 1997/98 Granitecreek Rugball Club · 1998/99 Granitecreek Rugball Club · 1999/00 Harborgate Comets · 2000/01 Kestrelrun Pioneers · 2001/02 Harborgate Comets · 2002/03 Kestrelbrook Pioneers · 2003/04 Kestrelbrook Pioneers · 2004/05 Harborgate Comets · 2005/06 Ravenbrook Rugball Club · 2006/07 Hollowcreek FC · 2007/08 Kestrelrun Pioneers · 2008/09 Hollowcreek FC · 2009/10 Kestrelford Comets · 2010/11 Kestrelrun Pioneers · 2011/12 Maplegate United · 2012/13 Kestrelford Comets · 2013/14 Harborgate Comets · 2014/15 Kestrelford Comets · 2015/16 Harborgate Comets · 2016/17 Hollowcreek FC · 2017/18 Hollowcreek FC · 2018/19 Ironford Comets · 2019/20 Kestrelbrook Pioneers · 2020/21 Willowhaven Ironmen · 2021/22 Granitecreek Rugball Club · 2022/23 Granitecreek Rugball Club · 2023/24 Granitecreek Rugball Club · 2024/25 Granitecreek Rugball Club · 2025/26 Granitecreek Rugball Club
 
 ### Canadá
 
-Títulos: Harborhaven Rugball Club 9 · Silverwood Athletic 8 · Copperwood Rugball Club 5 · Willowhaven Pioneers 4 · Union Sportive Combe Blanche 4 · Stade Bois Haut 3 · Prairieridge United 1 · Granitecreek Pioneers 1 · Willowridge United 1.
+Títulos: Silverwood Athletic 13 · Willowhaven Pioneers 8 · Harborhaven Rugball Club 7 · Stade Bois Haut 5 · Union Sportive Combe Blanche 2 · Willowridge United 1.
 
-1990/91 Copperwood Rugball Club · 1991/92 Copperwood Rugball Club · 1992/93 Copperwood Rugball Club · 1993/94 Willowhaven Pioneers · 1994/95 Copperwood Rugball Club · 1995/96 Union Sportive Combe Blanche · 1996/97 Union Sportive Combe Blanche · 1997/98 Copperwood Rugball Club · 1998/99 Silverwood Athletic · 1999/00 Harborhaven Rugball Club · 2000/01 Harborhaven Rugball Club · 2001/02 Harborhaven Rugball Club · 2002/03 Harborhaven Rugball Club · 2003/04 Harborhaven Rugball Club · 2004/05 Harborhaven Rugball Club · 2005/06 Prairieridge United · 2006/07 Silverwood Athletic · 2007/08 Harborhaven Rugball Club · 2008/09 Silverwood Athletic · 2009/10 Harborhaven Rugball Club · 2010/11 Granitecreek Pioneers · 2011/12 Willowhaven Pioneers · 2012/13 Willowridge United · 2013/14 Silverwood Athletic · 2014/15 Silverwood Athletic · 2015/16 Silverwood Athletic · 2016/17 Silverwood Athletic · 2017/18 Union Sportive Combe Blanche · 2018/19 Willowhaven Pioneers · 2019/20 Union Sportive Combe Blanche · 2020/21 Harborhaven Rugball Club · 2021/22 Willowhaven Pioneers · 2022/23 Stade Bois Haut · 2023/24 Silverwood Athletic · 2024/25 Stade Bois Haut · 2025/26 Stade Bois Haut
+1990/91 Willowhaven Pioneers · 1991/92 Stade Bois Haut · 1992/93 Willowhaven Pioneers · 1993/94 Union Sportive Combe Blanche · 1994/95 Willowhaven Pioneers · 1995/96 Silverwood Athletic · 1996/97 Willowhaven Pioneers · 1997/98 Silverwood Athletic · 1998/99 Silverwood Athletic · 1999/00 Willowhaven Pioneers · 2000/01 Willowhaven Pioneers · 2001/02 Stade Bois Haut · 2002/03 Stade Bois Haut · 2003/04 Stade Bois Haut · 2004/05 Harborhaven Rugball Club · 2005/06 Willowridge United · 2006/07 Harborhaven Rugball Club · 2007/08 Union Sportive Combe Blanche · 2008/09 Harborhaven Rugball Club · 2009/10 Harborhaven Rugball Club · 2010/11 Silverwood Athletic · 2011/12 Silverwood Athletic · 2012/13 Silverwood Athletic · 2013/14 Willowhaven Pioneers · 2014/15 Harborhaven Rugball Club · 2015/16 Willowhaven Pioneers · 2016/17 Silverwood Athletic · 2017/18 Harborhaven Rugball Club · 2018/19 Stade Bois Haut · 2019/20 Silverwood Athletic · 2020/21 Silverwood Athletic · 2021/22 Silverwood Athletic · 2022/23 Silverwood Athletic · 2023/24 Silverwood Athletic · 2024/25 Harborhaven Rugball Club · 2025/26 Silverwood Athletic
 
 ### México
 
-Títulos: Deportivo Pampa Verde 8 · Club Atlético Fuente Negra 6 · Médano Viejo Rugball Club 5 · Laguna Dorada Rugball Club 5 · Barranca Clara Rugball Club 5 · Club Quebrada Nueva 2 · Club Atlético Arroyo Bravo 2 · Club Social y Deportivo Peña Dorada 2 · Club Deportivo Torre Alta 1.
+Títulos: Deportivo Pampa Verde 12 · Club Quebrada Nueva 11 · Club Atlético Fuente Negra 7 · Médano Viejo Rugball Club 3 · Laguna Dorada Rugball Club 2 · Unión Llano Hondo 1.
 
-1990/91 Médano Viejo Rugball Club · 1991/92 Médano Viejo Rugball Club · 1992/93 Deportivo Pampa Verde · 1993/94 Club Quebrada Nueva · 1994/95 Club Quebrada Nueva · 1995/96 Laguna Dorada Rugball Club · 1996/97 Laguna Dorada Rugball Club · 1997/98 Laguna Dorada Rugball Club · 1998/99 Deportivo Pampa Verde · 1999/00 Deportivo Pampa Verde · 2000/01 Médano Viejo Rugball Club · 2001/02 Deportivo Pampa Verde · 2002/03 Club Atlético Fuente Negra · 2003/04 Deportivo Pampa Verde · 2004/05 Club Atlético Fuente Negra · 2005/06 Deportivo Pampa Verde · 2006/07 Club Atlético Arroyo Bravo · 2007/08 Club Atlético Fuente Negra · 2008/09 Club Atlético Arroyo Bravo · 2009/10 Médano Viejo Rugball Club · 2010/11 Barranca Clara Rugball Club · 2011/12 Barranca Clara Rugball Club · 2012/13 Barranca Clara Rugball Club · 2013/14 Club Social y Deportivo Peña Dorada · 2014/15 Barranca Clara Rugball Club · 2015/16 Club Social y Deportivo Peña Dorada · 2016/17 Club Deportivo Torre Alta · 2017/18 Laguna Dorada Rugball Club · 2018/19 Club Atlético Fuente Negra · 2019/20 Laguna Dorada Rugball Club · 2020/21 Club Atlético Fuente Negra · 2021/22 Deportivo Pampa Verde · 2022/23 Deportivo Pampa Verde · 2023/24 Barranca Clara Rugball Club · 2024/25 Club Atlético Fuente Negra · 2025/26 Médano Viejo Rugball Club
+1990/91 Médano Viejo Rugball Club · 1991/92 Médano Viejo Rugball Club · 1992/93 Unión Llano Hondo · 1993/94 Club Quebrada Nueva · 1994/95 Club Atlético Fuente Negra · 1995/96 Club Atlético Fuente Negra · 1996/97 Club Atlético Fuente Negra · 1997/98 Deportivo Pampa Verde · 1998/99 Club Atlético Fuente Negra · 1999/00 Club Atlético Fuente Negra · 2000/01 Laguna Dorada Rugball Club · 2001/02 Deportivo Pampa Verde · 2002/03 Deportivo Pampa Verde · 2003/04 Club Quebrada Nueva · 2004/05 Club Quebrada Nueva · 2005/06 Club Atlético Fuente Negra · 2006/07 Club Quebrada Nueva · 2007/08 Club Quebrada Nueva · 2008/09 Club Quebrada Nueva · 2009/10 Deportivo Pampa Verde · 2010/11 Deportivo Pampa Verde · 2011/12 Deportivo Pampa Verde · 2012/13 Deportivo Pampa Verde · 2013/14 Deportivo Pampa Verde · 2014/15 Club Quebrada Nueva · 2015/16 Club Quebrada Nueva · 2016/17 Deportivo Pampa Verde · 2017/18 Club Quebrada Nueva · 2018/19 Deportivo Pampa Verde · 2019/20 Deportivo Pampa Verde · 2020/21 Club Quebrada Nueva · 2021/22 Laguna Dorada Rugball Club · 2022/23 Club Atlético Fuente Negra · 2023/24 Deportivo Pampa Verde · 2024/25 Club Quebrada Nueva · 2025/26 Médano Viejo Rugball Club
 
 ### Brasil
 
-Títulos: Associação Atlética Bosque Fundo 13 · Clube Atlético Vale Bravo 8 · Grêmio Esportivo Ribeira Serena 3 · União Várzea Branca 3 · Clube Atlético Bosque Ruivo 2 · Esporte Clube Rocha Negra 2 · Sociedade Esportiva Fonte Negra 2 · Esporte Clube Lagoa Velha 1 · Clube Atlético Vale Negro 1 · Clube Atlético Ponte Brava 1.
+Títulos: Clube Atlético Vale Bravo 7 · Esporte Clube Rocha Negra 6 · Grêmio Esportivo Ribeira Serena 5 · Associação Atlética Bosque Fundo 4 · União Várzea Branca 4 · Associação Atlética Várzea Velha 2 · Sociedade Esportiva Fonte Negra 2 · Associação Atlética Bosque Bravo 2 · Clube Atlético Bosque Ruivo 1 · Clube Atlético Vale Negro 1 · Clube Atlético Várzea Dourada 1 · Esporte Clube Vale Claro 1.
 
-1990/91 Esporte Clube Lagoa Velha · 1991/92 Clube Atlético Bosque Ruivo · 1992/93 Clube Atlético Vale Negro · 1993/94 Grêmio Esportivo Ribeira Serena · 1994/95 Associação Atlética Bosque Fundo · 1995/96 Associação Atlética Bosque Fundo · 1996/97 Associação Atlética Bosque Fundo · 1997/98 Associação Atlética Bosque Fundo · 1998/99 Associação Atlética Bosque Fundo · 1999/00 Esporte Clube Rocha Negra · 2000/01 Grêmio Esportivo Ribeira Serena · 2001/02 Grêmio Esportivo Ribeira Serena · 2002/03 Clube Atlético Vale Bravo · 2003/04 União Várzea Branca · 2004/05 Clube Atlético Vale Bravo · 2005/06 Esporte Clube Rocha Negra · 2006/07 Clube Atlético Vale Bravo · 2007/08 Clube Atlético Bosque Ruivo · 2008/09 Associação Atlética Bosque Fundo · 2009/10 Associação Atlética Bosque Fundo · 2010/11 Clube Atlético Vale Bravo · 2011/12 Clube Atlético Vale Bravo · 2012/13 Clube Atlético Vale Bravo · 2013/14 Associação Atlética Bosque Fundo · 2014/15 Clube Atlético Ponte Brava · 2015/16 Clube Atlético Vale Bravo · 2016/17 Associação Atlética Bosque Fundo · 2017/18 Associação Atlética Bosque Fundo · 2018/19 Clube Atlético Vale Bravo · 2019/20 Sociedade Esportiva Fonte Negra · 2020/21 União Várzea Branca · 2021/22 União Várzea Branca · 2022/23 Associação Atlética Bosque Fundo · 2023/24 Associação Atlética Bosque Fundo · 2024/25 Associação Atlética Bosque Fundo · 2025/26 Sociedade Esportiva Fonte Negra
+1990/91 Grêmio Esportivo Ribeira Serena · 1991/92 Clube Atlético Bosque Ruivo · 1992/93 Grêmio Esportivo Ribeira Serena · 1993/94 Esporte Clube Rocha Negra · 1994/95 Esporte Clube Rocha Negra · 1995/96 Esporte Clube Rocha Negra · 1996/97 Clube Atlético Vale Bravo · 1997/98 Clube Atlético Vale Bravo · 1998/99 Associação Atlética Bosque Fundo · 1999/00 Associação Atlética Bosque Fundo · 2000/01 Clube Atlético Vale Bravo · 2001/02 Grêmio Esportivo Ribeira Serena · 2002/03 Grêmio Esportivo Ribeira Serena · 2003/04 Clube Atlético Vale Bravo · 2004/05 União Várzea Branca · 2005/06 Associação Atlética Várzea Velha · 2006/07 Associação Atlética Várzea Velha · 2007/08 Clube Atlético Vale Negro · 2008/09 Associação Atlética Bosque Fundo · 2009/10 Clube Atlético Várzea Dourada · 2010/11 Esporte Clube Rocha Negra · 2011/12 Associação Atlética Bosque Fundo · 2012/13 Esporte Clube Rocha Negra · 2013/14 Esporte Clube Rocha Negra · 2014/15 Clube Atlético Vale Bravo · 2015/16 Clube Atlético Vale Bravo · 2016/17 Clube Atlético Vale Bravo · 2017/18 Esporte Clube Vale Claro · 2018/19 União Várzea Branca · 2019/20 União Várzea Branca · 2020/21 Sociedade Esportiva Fonte Negra · 2021/22 União Várzea Branca · 2022/23 Sociedade Esportiva Fonte Negra · 2023/24 Grêmio Esportivo Ribeira Serena · 2024/25 Associação Atlética Bosque Bravo · 2025/26 Associação Atlética Bosque Bravo
 
 ### Argentina
 
-Títulos: Club Llano Viejo 5 · Deportivo Arroyo Blanco 5 · Club Atlético Barranca Verde 5 · Club Deportivo Roca Alta 4 · Unión Monte Sereno 4 · Club Social y Deportivo Puente Alto 4 · Club Social y Deportivo Médano Verde 2 · Unión Cerro Nuevo 2 · Laguna Nueva Rugball Club 1 · Unión Roca Vieja 1 · Club Pampa Clara 1 · Fuente Honda Rugball Club 1 · Club Deportivo Barranca Clara 1.
+Títulos: Laguna Nueva Rugball Club 13 · Unión Monte Sereno 7 · Deportivo Arroyo Blanco 7 · Quebrada Azul Rugball Club 2 · Club Social y Deportivo Fuente Vieja 1 · Club Torre Alta 1 · Monte Dorado Rugball Club 1 · Club Social y Deportivo Quebrada Brava 1 · Club Atlético Barranca Verde 1 · Club Llano Viejo 1 · Club Deportivo Roca Alta 1.
 
-1990/91 Club Llano Viejo · 1991/92 Club Llano Viejo · 1992/93 Club Llano Viejo · 1993/94 Laguna Nueva Rugball Club · 1994/95 Deportivo Arroyo Blanco · 1995/96 Club Deportivo Roca Alta · 1996/97 Club Deportivo Roca Alta · 1997/98 Club Atlético Barranca Verde · 1998/99 Club Deportivo Roca Alta · 1999/00 Club Deportivo Roca Alta · 2000/01 Club Llano Viejo · 2001/02 Unión Monte Sereno · 2002/03 Club Atlético Barranca Verde · 2003/04 Club Atlético Barranca Verde · 2004/05 Club Atlético Barranca Verde · 2005/06 Deportivo Arroyo Blanco · 2006/07 Unión Roca Vieja · 2007/08 Club Atlético Barranca Verde · 2008/09 Club Social y Deportivo Médano Verde · 2009/10 Club Social y Deportivo Médano Verde · 2010/11 Unión Monte Sereno · 2011/12 Unión Monte Sereno · 2012/13 Unión Cerro Nuevo · 2013/14 Unión Cerro Nuevo · 2014/15 Club Pampa Clara · 2015/16 Deportivo Arroyo Blanco · 2016/17 Club Llano Viejo · 2017/18 Club Social y Deportivo Puente Alto · 2018/19 Club Social y Deportivo Puente Alto · 2019/20 Fuente Honda Rugball Club · 2020/21 Club Social y Deportivo Puente Alto · 2021/22 Club Social y Deportivo Puente Alto · 2022/23 Deportivo Arroyo Blanco · 2023/24 Unión Monte Sereno · 2024/25 Deportivo Arroyo Blanco · 2025/26 Club Deportivo Barranca Clara
+1990/91 Club Social y Deportivo Fuente Vieja · 1991/92 Unión Monte Sereno · 1992/93 Unión Monte Sereno · 1993/94 Club Torre Alta · 1994/95 Laguna Nueva Rugball Club · 1995/96 Laguna Nueva Rugball Club · 1996/97 Laguna Nueva Rugball Club · 1997/98 Laguna Nueva Rugball Club · 1998/99 Unión Monte Sereno · 1999/00 Laguna Nueva Rugball Club · 2000/01 Laguna Nueva Rugball Club · 2001/02 Deportivo Arroyo Blanco · 2002/03 Deportivo Arroyo Blanco · 2003/04 Deportivo Arroyo Blanco · 2004/05 Deportivo Arroyo Blanco · 2005/06 Monte Dorado Rugball Club · 2006/07 Unión Monte Sereno · 2007/08 Laguna Nueva Rugball Club · 2008/09 Unión Monte Sereno · 2009/10 Club Social y Deportivo Quebrada Brava · 2010/11 Quebrada Azul Rugball Club · 2011/12 Quebrada Azul Rugball Club · 2012/13 Deportivo Arroyo Blanco · 2013/14 Club Atlético Barranca Verde · 2014/15 Laguna Nueva Rugball Club · 2015/16 Laguna Nueva Rugball Club · 2016/17 Unión Monte Sereno · 2017/18 Laguna Nueva Rugball Club · 2018/19 Club Llano Viejo · 2019/20 Deportivo Arroyo Blanco · 2020/21 Laguna Nueva Rugball Club · 2021/22 Unión Monte Sereno · 2022/23 Laguna Nueva Rugball Club · 2023/24 Laguna Nueva Rugball Club · 2024/25 Deportivo Arroyo Blanco · 2025/26 Club Deportivo Roca Alta
 
 ### Paraguai
 
-Títulos: Unión Valle Bravo 5 · Club Deportivo Arroyo Ancho 3 · Arroyo Verde Rugball Club 3 · Puente Azul Rugball Club 3 · Deportivo Roca Nueva 3 · Club Cerro Ancho 3 · Deportivo Médano Azul 2 · Unión Laguna Colorada 2 · Club Social y Deportivo Médano Sereno 2 · Deportivo Barranca Azul 1 · Club Atlético Arroyo Negro 1 · Deportivo Fuente Vieja 1 · Barranca Verde Rugball Club 1 · Club Social y Deportivo Monte Alto 1 · Deportivo Médano Hondo 1 · Quebrada Nueva Rugball Club 1 · Club Monte Blanco 1 · Valle Dorado Rugball Club 1 · Unión Puente Negro 1.
+Títulos: Deportivo Fuente Vieja 7 · Unión Puente Negro 6 · Unión Laguna Colorada 5 · Deportivo Roca Nueva 5 · Club Atlético Arroyo Negro 5 · Club Monte Blanco 4 · Deportivo Médano Azul 2 · Unión Valle Bravo 1 · Club Barranca Honda 1.
 
-1990/91 Club Deportivo Arroyo Ancho · 1991/92 Deportivo Médano Azul · 1992/93 Arroyo Verde Rugball Club · 1993/94 Unión Laguna Colorada · 1994/95 Unión Laguna Colorada · 1995/96 Unión Valle Bravo · 1996/97 Arroyo Verde Rugball Club · 1997/98 Deportivo Barranca Azul · 1998/99 Unión Valle Bravo · 1999/00 Club Atlético Arroyo Negro · 2000/01 Arroyo Verde Rugball Club · 2001/02 Deportivo Fuente Vieja · 2002/03 Unión Valle Bravo · 2003/04 Unión Valle Bravo · 2004/05 Barranca Verde Rugball Club · 2005/06 Unión Valle Bravo · 2006/07 Puente Azul Rugball Club · 2007/08 Puente Azul Rugball Club · 2008/09 Puente Azul Rugball Club · 2009/10 Club Deportivo Arroyo Ancho · 2010/11 Deportivo Roca Nueva · 2011/12 Club Social y Deportivo Monte Alto · 2012/13 Deportivo Médano Hondo · 2013/14 Quebrada Nueva Rugball Club · 2014/15 Club Cerro Ancho · 2015/16 Club Cerro Ancho · 2016/17 Deportivo Roca Nueva · 2017/18 Deportivo Médano Azul · 2018/19 Deportivo Roca Nueva · 2019/20 Club Social y Deportivo Médano Sereno · 2020/21 Club Social y Deportivo Médano Sereno · 2021/22 Club Monte Blanco · 2022/23 Valle Dorado Rugball Club · 2023/24 Club Deportivo Arroyo Ancho · 2024/25 Club Cerro Ancho · 2025/26 Unión Puente Negro
+1990/91 Unión Laguna Colorada · 1991/92 Unión Valle Bravo · 1992/93 Deportivo Roca Nueva · 1993/94 Unión Puente Negro · 1994/95 Deportivo Roca Nueva · 1995/96 Club Atlético Arroyo Negro · 1996/97 Club Atlético Arroyo Negro · 1997/98 Unión Laguna Colorada · 1998/99 Deportivo Médano Azul · 1999/00 Unión Puente Negro · 2000/01 Unión Laguna Colorada · 2001/02 Unión Puente Negro · 2002/03 Unión Laguna Colorada · 2003/04 Deportivo Médano Azul · 2004/05 Club Monte Blanco · 2005/06 Deportivo Roca Nueva · 2006/07 Unión Laguna Colorada · 2007/08 Deportivo Fuente Vieja · 2008/09 Deportivo Fuente Vieja · 2009/10 Deportivo Fuente Vieja · 2010/11 Deportivo Fuente Vieja · 2011/12 Club Atlético Arroyo Negro · 2012/13 Club Barranca Honda · 2013/14 Club Atlético Arroyo Negro · 2014/15 Deportivo Fuente Vieja · 2015/16 Deportivo Fuente Vieja · 2016/17 Deportivo Roca Nueva · 2017/18 Deportivo Fuente Vieja · 2018/19 Club Atlético Arroyo Negro · 2019/20 Club Monte Blanco · 2020/21 Club Monte Blanco · 2021/22 Club Monte Blanco · 2022/23 Unión Puente Negro · 2023/24 Unión Puente Negro · 2024/25 Unión Puente Negro · 2025/26 Deportivo Roca Nueva
 
 ## Prémios Rugball
 
 | Época | Melhor jogador | Melhor treinador | Futuro talento |
 |---|---|---|---|
-| 1990/91 | Christoph Dietrich (SV Silbergrund) | Enzo Furtado (Esporte Clube Lagoa Velha) | Wyatt Thornton (Kestrelwood United) |
-| 1991/92 | Håkon Fossum (FK Isskog) | Rhys Barraclough (Hawkcott Swifts) | Wyatt Thornton (Kestrelwood United) |
-| 1992/93 | Wyatt Thornton (Kestrelwood United) | Valentín Villalba (Clube Atlético Vale Negro) | Wyatt Thornton (Kestrelwood United) |
-| 1993/94 | Ville Kallio (Stade Phare Serein) | Owen Fairbanks (Stade Phare Serein) | Gonçalo Valadares (SV Wolfsfeld) |
-| 1994/95 | Sion Powell (Stentorp Rugballklub) | Mason Bancroft (Copperwood Rugball Club) | Anders Lund (Rugball-Club Wolfsbrück) |
-| 1995/96 | Filip Sjöberg (Korpstad SK) | Finlay Fergusson (Thorngate Athletic) | Joe Thackeray (Sedgestow Wanderers) |
-| 1996/97 | Gregor Dalgleish (Tormuir Thistle) | Kalle Virtanen (Hollowpoint Comets) | Hywel Pritchard (Kestrelleigh Swifts) |
-| 1997/98 | Raffaele Marchetti (Associazione Sportiva Ponte Sereno) | Santiago Trejo (Copperwood Rugball Club) | Matheus Uchoa (Associação Atlética Bosque Fundo) |
-| 1998/99 | Cai Prosser (SV Silbergrund) | Niko Niemi (Atlético Serra Nova) | Leonardo Núñez (Entente Étang Bleu) |
-| 1999/00 | Raffaele Marchetti (Associazione Sportiva Ponte Sereno) | Óscar Navarro (Sociedad Deportiva Arena Blanca) | Leon Busch (Rugball-Club Rabenberg) |
-| 2000/01 | Adrián Carrasco (Kestrelworth FC) | Elliot Lockwood (Kestrelworth FC) | Bruno Pellegrini (Quercia Grigia Rugball Club) |
-| 2001/02 | Sion Powell (Stentorp Rugballklub) | Caetano Seixas (Harborhaven Rugball Club) | Macsen Nicholas (Caerddu Rugball Club) |
-| 2002/03 | Til Pohl (Silverwood Athletic) | Caetano Seixas (Harborhaven Rugball Club) | Jaime Quintana (Sociedad Deportiva Arena Roja) |
-| 2003/04 | Til Pohl (Silverwood Athletic) | Tomás Cuesta (Olympique Lande Blanche) | Til Dietrich (SC Grausee) |
-| 2004/05 | Andrea Farina (Virtus Fiume Azzurro) | Óscar Navarro (Sociedad Deportiva Arena Blanca) | Mauro Amaral (Atlético Serra Nova) |
-| 2005/06 | Til Pohl (Silverwood Athletic) | Derek Hayes (Prairieridge United) | Álvaro Aranda (Unión Sierra Dorada) |
-| 2006/07 | Til Pohl (Silverwood Athletic) | Olli Virtanen (Järvimäki Rugball) | Thiago Leme (Associação Atlética Bosque Fundo) |
-| 2007/08 | Garrett Ingram (Harborhaven Rugball Club) | Elliot Lockwood (Kestrelworth FC) | Fabio Caruso (Quercia Grigia Rugball Club) |
-| 2008/09 | Tegid Nicholas (SV Wolfsfeld) | Konstantin Graf (Unión Sierra Dorada) | Nolan Fairbanks (Deportivo Quebrada Dorada) |
-| 2009/10 | Tegid Nicholas (SV Wolfsfeld) | Ezequiel Salinas (B Stengård) | Joaquín Godoy (Granitehaven Rugball Club) |
-| 2010/11 | Tegid Nicholas (SV Wolfsfeld) | Charlie Dobson (SV Wolfsfeld) | Thiago Godoy (Hawkcott Swifts) |
-| 2011/12 | Tegid Nicholas (SV Wolfsfeld) | Charlie Dobson (SV Wolfsfeld) | Eero Hakala (Stade Tour Verte) |
-| 2012/13 | Mathis Marais (Stade Tour Verte) | Marcelo Queiroz (Greygate Rugball Club) | Eero Hakala (Stade Tour Verte) |
-| 2013/14 | Mathis Marais (Stade Tour Verte) | Rodrigo Pacheco (Greygate Rugball Club) | Mauricio Ríos (Atlético Mirador Claro) |
-| 2014/15 | Mathis Marais (Stade Tour Verte) | Iván Domínguez (Club Pampa Clara) | Hugo Jacquet (Association Sportive Combe Profonde) |
-| 2015/16 | Enzo Paixão (Rugball-Club Wolfsbrück) | Oliver Dalgaard (Falketorp Fremad) | Pontus Dahlgren (Associazione Sportiva Colle Rosso) |
-| 2016/17 | Enzo Paixão (Rugball-Club Wolfsbrück) | Mathias Brekke (Elderleigh Albion) | Everton Albuquerque (União Várzea Branca) |
-| 2017/18 | Nils Palmqvist (Korplund SK) | Henri Ahonen (Urheiluseura Haukkasalo) | Rasmus Jokinen (SV Silberhain) |
-| 2018/19 | Emil Frederiksen (Ravnerup IK) | Shane Northcutt (Cercle Phare Doré) | Tiago Rebelo (Ekdal BK) |
-| 2019/20 | Ezequiel Acosta (Kestrelford Comets) | Llŷr Howells (Ferncott Athletic) | Brandon Holloway (Harborcreek United) |
-| 2020/21 | Harvey Thackeray (Kestrelford Comets) | Trygve Eide (Wrenhurst Athletic) | Sixten Ekström (Union Sportive Roche Bleue) |
-| 2021/22 | Blake Sutton (União Várzea Branca) | Hampus Granqvist (Cerro Nuevo Rugball Club) | Jaime Valverde (Sociedad Deportiva Arena Blanca) |
-| 2022/23 | Facundo Cabrera (Stade Pont Blanc) | Henri Ahonen (Greyleigh Rugball Club) | Ville Palmqvist (Club Atlético Fuente Negra) |
-| 2023/24 | Philipp Albrecht (Rugball-Club Rabenberg) | Morgan Jenkins (Atlético Ribera Honda) | Finlay Dalgleish (Marshthwaite Rugball Club) |
-| 2024/25 | Lauri Heikkilä (Cerro Nuevo Rugball Club) | Eero Tuominen (Seura Kotkaharju) | Linus Nyström (Rönnäs Rugball) |
-| 2025/26 | Sebastián Ríos (Thundermere FC) | Gaëtan Bouchard (Sociedade Desportiva Serra Negra) | Leonardo Ledesma (Ravenbrook Rugball Club) |
+| 1990/91 | Vidar Sæther (Elvli Rugball) | Dafydd Bevan (Caerddu Rugball Club) | Tadeo Salinas (Arroyo Verde Rugball Club) |
+| 1991/92 | Matteo Palumbo (Virtus Colle Azzurro) | Kenzie Fergusson (Baldhu FC) | Gregor Dalgleish (Tormuir Thistle) |
+| 1992/93 | Wesley Bastos (Grêmio Esportivo Ribeira Serena) | Derek Brewer (Unión Llano Hondo) | Wyatt Thornton (Kestrelwood United) |
+| 1993/94 | Gregor Wishart (Bengowan Rovers) | Malcolm Strachan (Balholm FC) | Mason Ellison (Kestrelrun Pioneers) |
+| 1994/95 | Viggo Winther (Søsted Fremad) | Federico Juárez (Club Social y Deportivo Quebrada Brava) | Bruno Ríos (Clube Atlético Ponte Brava) |
+| 1995/96 | Facundo Figueroa (Unión Puente Negro) | Sam Netherton (Marshhurst Rugball Club) | Leonel Cardoso (Kestrelworth FC) |
+| 1996/97 | Sune Lauridsen (FC Falkegård) | Víctor Navarro (Club Deportivo Vega Clara) | Igor Holanda (Esporte Clube Rocha Negra) |
+| 1997/98 | Sune Lauridsen (FC Falkegård) | Ulises Trejo (Association Sportive Chêne Bleu) | Kalle Lindroos (Atlético Ribera Honda) |
+| 1998/99 | Sune Lauridsen (FC Falkegård) | Matías Núñez (Club Torre Alta) | Ulises Domínguez (Ravenwood Comets) |
+| 1999/00 | Sune Lauridsen (FC Falkegård) | Kristoffer Myklebust (Harborgate Comets) | Mason Thornton (Harborgate Comets) |
+| 2000/01 | Macsen Rowlands (SV Eisenburg) | Ruben Pohl (TSV Falkengrund) | Ícaro Furtado (Clube Atlético Vale Bravo) |
+| 2001/02 | Lachlan Munro (Inverburn FC) | Emiliano Trejo (Harborgate Comets) | Aled Ellis (Maplegate United) |
+| 2002/03 | Sion Powell (Agrupación Deportiva Sierra Blanca) | Finley Ramsbottom (Polisportiva Valle Dorata) | Vinícius Queiroz (Grêmio Esportivo Ribeira Serena) |
+| 2003/04 | Reid Brewer (Granitevale FC) | Víctor Quintana (Atlético Ribera Honda) | Vinícius Queiroz (Grêmio Esportivo Ribeira Serena) |
+| 2004/05 | Sune Lauridsen (União Torre Nova) | Gabriele Pellegrini (Olympique Étang Vieux) | Brage Tveit (SK Furuhaug) |
+| 2005/06 | Mauricio Cabrera (Willowridge United) | Simão Leitão (Ravenbrook Rugball Club) | Caleb Ellison (Ravenbrook Rugball Club) |
+| 2006/07 | Gonzalo Salcedo (Korpstad SK) | Håkon Brekke (Wrenhurst Athletic) | Albin Blomqvist (Sjöby IK) |
+| 2007/08 | Leandro Leme (Outeiro Negro Rugball Clube) | Tegid Watkins (Grupo Desportivo Penedo Sereno) | Edgar Sarmento (Stade Chêne Vieux) |
+| 2008/09 | Cesare Marchetti (Atletico Colle Bianco) | Nahuel Cabrera (Benbrae Swifts) | Tomás Montero (Atlético Cerro Viejo) |
+| 2009/10 | Romain Noël (Sociedad Deportiva Arena Roja) | Ezequiel Godoy (Clube Atlético Várzea Dourada) | Cody Brewer (Associação Atlética Várzea Velha) |
+| 2010/11 | George Entwistle (Hollowcreek FC) | Bryn Maddox (Quebrada Azul Rugball Club) | Tyler Ramsey (Granitecreek Rugball Club) |
+| 2011/12 | Caleb Merritt (Copperwood Rugball Club) | Ramiro Benítez (Quebrada Azul Rugball Club) | Silas Kjær (Greyleigh Rugball Club) |
+| 2012/13 | Caleb Merritt (Copperwood Rugball Club) | Craig Moffat (FC Steinfeld) | Tyler Langston (Maplegate United) |
+| 2013/14 | Nahuel Núñez (Club Médano Bravo) | Emiliano Trejo (Harborgate Comets) | Matías Juárez (Atlético Cerro Viejo) |
+| 2014/15 | Thiago Xavier (Kestrelwood United) | Gonzalo Benítez (Club Quebrada Nueva) | Thiago Xavier (Sociedade Esportiva Ribeira Azul) |
+| 2015/16 | Steffan Probert (Atlético Cerro Negro) | Óscar Domínguez (Atlético Cerro Negro) | Emiliano Escobar (Kestrelford Comets) |
+| 2016/17 | Sebastián Juárez (Atletico Colle Bianco) | Ivo Barreto (Unión Monte Sereno) | Ethan Kendrick (Timberhill Pioneers) |
+| 2017/18 | Lachlan Kerr (Baldhu FC) | Niall Lindsay (Esporte Clube Vale Claro) | Elias Holmberg (Norrberg IK) |
+| 2018/19 | Mauricio Vera (Esporte Clube Fonte Branca) | Travis Langston (Associazione Sportiva Rocca Larga) | Scott Buchanan (Bengowan Rovers) |
+| 2019/20 | Halfdan Overgaard (Stentorp Rugballklub) | Leon Haas (Rugball-Club Rabenberg) | Grant Holloway (Silverwood Athletic) |
+| 2020/21 | Morgan Lewis (Birkeby BK) | Thiago Figueroa (Associação Desportiva Torre Clara) | Fábio Cavalcanti (Grêmio Esportivo Cerro Novo) |
+| 2021/22 | Mason Garrison (Silverwood Athletic) | Gregor Halliday (Unione Sportiva Riva Nuova) | Sune Vestergaard (Gransted Rugballklub) |
+| 2022/23 | Murray Drummond (Birkeby BK) | Bryn Griffiths (Eintracht Lindenfeld) | Federico Domínguez (Club Llano Viejo) |
+| 2023/24 | Afonso Varela (Clube Cerro Negro) | Bryn Griffiths (Eintracht Lindenfeld) | Jonas Vestergaard (Gransted Rugballklub) |
+| 2024/25 | Marcelo Macedo (Granitecreek Rugball Club) | Ilkka Tuominen (Associação Atlética Bosque Bravo) | Thiago Campos (Associação Atlética Bosque Bravo) |
+| 2025/26 | Nahuel Figueroa (Associação Atlética Várzea Velha) | Lukas Thiel (Club Deportivo Vega Clara) | Óscar Villalba (Graniterun Athletic) |
 
 ## Acontecimentos
+
+**1990/91**
+
+- Crise: Graniterun Athletic: o presidente gastou acima das posses; 24 M€ de reservas afinal não existem, dívida de 43 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Club Cerro Ancho: 6 talentos de uma vez (o maior, Gael Quiroga, potencial 90)
+- Geração de ouro: Geração de ouro na academia do Olympique Étang Vieux: 6 talentos de uma vez (o maior, Antoine Barbier, potencial 89)
+- Geração de ouro: Geração de ouro na academia do Hawkfold Rovers: 5 talentos de uma vez (o maior, Will Wainwright, potencial 90)
+- Geração de ouro: Geração de ouro na academia do CPD Abercoed: 6 talentos de uma vez (o maior, Cai Maddox, potencial 92)
+
+**1991/92**
+
+- Geração de ouro: Geração de ouro na academia do Club Peña Dorada: 6 talentos de uma vez (o maior, Agustín Ríos, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Grupo Desportivo Pedra Ruiva: 4 talentos de uma vez (o maior, Filipe Calado, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Laguna Clara Rugball Club: 4 talentos de uma vez (o maior, Darío Navarro, potencial 92)
 
 **1992/93**
 
 - Investidor: o empresário Aled Hopkin (País de Gales) compra o Torre Verde Rugball Clube: cerca de 14 M€ por época durante 6 épocas
-- Crise: Skjærvik IF: o presidente gastou acima das posses; 21 M€ de reservas afinal não existem, dívida de 21 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Hollowcreek FC: 6 talentos de uma vez (o maior, Grant Yates, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Sociedade Desportiva Ponte Dourada: 6 talentos de uma vez (o maior, Aurélio Pimentel, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Associazione Sportiva Fonte Nera: 6 talentos de uma vez (o maior, Samuele Pellegrini, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Atletico Prato Vecchio: 5 talentos de uma vez (o maior, Alessio Orlando, potencial 92)
+- Crise: Skjærvik IF: o presidente gastou acima das posses; 23 M€ de reservas afinal não existem, dívida de 21 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Club Pampa Clara: 4 talentos de uma vez (o maior, Valentín Barrios, potencial 92)
 
 **1993/94**
 
-- Investidor: o empresário Sondre Isaksen (Noruega) compra o Club Deportivo Roca Brava: cerca de 3 M€ por época durante 9 épocas
-- Investidor: o fundo de investimento Valadares Holdings compra o Grupo Desportivo Pedra Ruiva: cerca de 16 M€ por época durante 9 épocas
-- Investidor: o grupo industrial Llorente Capital compra o Sociedad Deportiva Puente Negro: cerca de 27 M€ por época durante 5 épocas
-- Investidor: o fundo de investimento Thackeray Holdings compra o Thorngate Athletic: cerca de 28 M€ por época durante 8 épocas
-- Geração de ouro: Geração de ouro na academia do Polisportiva Poggio Azzurro: 6 talentos de uma vez (o maior, Gabriele Caruso, potencial 92)
-- Geração de ouro: Geração de ouro na academia do SK Sjømo: 6 talentos de uma vez (o maior, Jostein Brekke, potencial 92)
+- Investidor: o fundo de investimento Leme Partners compra o Grêmio Esportivo Cerro Novo: cerca de 17 M€ por época durante 8 épocas
+- Investidor: o grupo industrial Galli Group compra o Polisportiva Valle Dorata: cerca de 18 M€ por época durante 5 épocas
+- Geração de ouro: Geração de ouro na academia do Balshiel Rugball Club: 4 talentos de uma vez (o maior, Niall Munro, potencial 92)
 
 **1994/95**
 
-- Crise: Korppiniemi Pallo: auditoria revela contas falsificadas; 55 M€ de reservas afinal não existem, dívida de 19 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Ravencreek Ironmen: 6 talentos de uma vez (o maior, Garrett Ellison, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Club Deportivo Pampa Nueva: 4 talentos de uma vez (o maior, Federico Godoy, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Ardross Rovers: 5 talentos de uma vez (o maior, Craig Buchanan, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Mosehavn IF: 6 talentos de uma vez (o maior, Mads Kjær, potencial 92)
-- Geração de ouro: Geração de ouro na academia do FC Strandnæs: 5 talentos de uma vez (o maior, Esben Enevoldsen, potencial 92)
+- Crise: Kuusikoski Pallo: o presidente gastou acima das posses; 17 M€ de reservas afinal não existem, dívida de 19 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Club Fuente Serena: 5 talentos de uma vez (o maior, Joaquín Zárate, potencial 88)
+- Geração de ouro: Geração de ouro na academia do Club Social y Deportivo Puente Alto: 6 talentos de uma vez (o maior, Nahuel Benítez, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Marshhurst Rugball Club: 4 talentos de uma vez (o maior, Jack Ibbotson, potencial 91)
 
 **1995/96**
 
-- Geração de ouro: Geração de ouro na academia do Granitehaven Rugball Club: 5 talentos de uma vez (o maior, Austin Underwood, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Ravencreek Ironmen: 4 talentos de uma vez (o maior, Garrett Langston, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Fuente Honda Rugball Club: 4 talentos de uma vez (o maior, Rodrigo Ríos, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Union Sportive Combe Rouge: 6 talentos de uma vez (o maior, Baptiste Lacombe, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Mont Gris Rugball Club: 6 talentos de uma vez (o maior, Damien Fabre, potencial 89)
+- Geração de ouro: Geração de ouro na academia do SV Eisenburg: 6 talentos de uma vez (o maior, Niklas Engel, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Kotkamäki Pallo: 4 talentos de uma vez (o maior, Joonas Virtanen, potencial 90)
+- Geração de ouro: Geração de ouro na academia do B Stengård: 5 talentos de uma vez (o maior, Lasse Bisgaard, potencial 91)
 
 **1996/97**
 
-- Investidor: o grupo industrial Juárez Holdings compra o Unión Roca Vieja: cerca de 8 M€ por época durante 7 épocas
-- Crise: Deportivo Arroyo Blanco: o presidente gastou acima das posses; 112 M€ de reservas afinal não existem, dívida de 17 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Unión Cerro Colorado: 6 talentos de uma vez (o maior, Federico Villalba, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Arroyo Verde Rugball Club: 4 talentos de uma vez (o maior, Lautaro Godoy, potencial 92)
-- Geração de ouro: Geração de ouro na academia do União Torre Azul: 6 talentos de uma vez (o maior, Afonso Falcão, potencial 92)
-- Geração de ouro: Geração de ouro na academia do IF Haukkakoski: 5 talentos de uma vez (o maior, Matias Järvinen, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Nantfrân Town: 4 talentos de uma vez (o maior, Cai Prosser, potencial 92)
+- Investidor: o grupo industrial Juárez Holdings compra o Deportivo Roca Brava: cerca de 10 M€ por época durante 7 épocas
+- Investidor: o empresário Rasmus Holmberg (Suécia) compra o TSV Eichenheim: cerca de 29 M€ por época durante 6 épocas
+- Investidor: o empresário Tuomas Salminen compra o IF Koivusuo: cerca de 11 M€ por época durante 6 épocas
+- Geração de ouro: Geração de ouro na academia do TSV Lindenbach: 4 talentos de uma vez (o maior, Sebastian Nowak, potencial 91)
 
 **1997/98**
 
-- Investidor: o grupo industrial Lindgren Group compra o IF Röndal: cerca de 12 M€ por época durante 8 épocas
-- Crise: Laguna Dorada Rugball Club: o presidente gastou acima das posses; 103 M€ de reservas afinal não existem, dívida de 37 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Club Social y Deportivo Torre Verde: 4 talentos de uma vez (o maior, Joaquín Cáceres, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Fonte Velha Rugball Clube: 6 talentos de uma vez (o maior, Valter Falcão, potencial 92)
+- Crise: Sjöby IK: auditoria revela contas falsificadas; 44 M€ de reservas afinal não existem, dívida de 38 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Fuente Honda Rugball Club: 6 talentos de uma vez (o maior, Joaquín Trejo, potencial 91)
+- Geração de ouro: Geração de ouro na academia do SV Eichensee: 4 talentos de uma vez (o maior, Emil Haas, potencial 90)
+- Geração de ouro: Geração de ouro na academia do CPD Coedgoch: 4 talentos de uma vez (o maior, Gwion Rees, potencial 91)
 
 **1998/99**
 
 - Investidor sai: o empresário Aled Hopkin (País de Gales) deixa o Torre Verde Rugball Clube ao fim de 6 épocas
-- Investidor sai: o grupo industrial Llorente Capital deixa o Sociedad Deportiva Puente Negro ao fim de 5 épocas
-- Investidor: o empresário Adrián Aranda (Espanha) compra o IF Jokisaari: cerca de 10 M€ por época durante 9 épocas
-- Crise: Virtus Monte Largo: o presidente gastou acima das posses; 246 M€ de reservas afinal não existem, dívida de 53 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Investidor sai: o grupo industrial Galli Group deixa o Polisportiva Valle Dorata ao fim de 5 épocas
+- Investidor sai: o empresário Tuomas Salminen sai de repente do IF Koivusuo
+- Crise: Virtus Colle Azzurro: auditoria revela contas falsificadas; 53 M€ de reservas afinal não existem, dívida de 69 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Søsted Fremad: 4 talentos de uma vez (o maior, Nikolaj Hvid, potencial 91)
 
 **1999/00**
 
-- Investidor: o empresário Íker Ibarra compra o Unión Laguna Dorada: cerca de 21 M€ por época durante 9 épocas
+- Crise: Llano Claro Rugball Club: auditoria revela contas falsificadas; 87 M€ de reservas afinal não existem, dívida de 84 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Stade Chêne Vieux: 4 talentos de uma vez (o maior, Corentin Rolland, potencial 92)
 
 **2000/01**
 
-- Investidor: o empresário Zachary Northcutt compra o Cedarcreek Comets: cerca de 22 M€ por época durante 9 épocas
-- Investidor sai: o fundo de investimento Valadares Holdings sai de repente do Grupo Desportivo Pedra Ruiva
-- Investidor: o fundo de investimento Montero Capital compra o Club Puente Rojo: cerca de 31 M€ por época durante 7 épocas
-- Investidor: o empresário Sixten Wallin (Suécia) compra o Greyleigh Rugball Club: cerca de 26 M€ por época durante 5 épocas
-- Investidor: o fundo de investimento Moen Capital compra o IL Fururud: cerca de 10 M€ por época durante 7 épocas
-- Crise: Balholm FC: auditoria revela contas falsificadas; 200 M€ de reservas afinal não existem, dívida de 27 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Strathholm FC: 6 talentos de uma vez (o maior, Ross Wishart, potencial 92)
+- Investidor: o empresário Zachary Northcutt compra o Granitevale FC: cerca de 26 M€ por época durante 9 épocas
+- Investidor: o empresário Ramiro Barrios (Paraguai) compra o Clube Vale Fundo: cerca de 17 M€ por época durante 9 épocas
+- Investidor: o fundo de investimento Xavier Capital (Brasil) compra o IF Lindholm: cerca de 14 M€ por época durante 9 épocas
+- Crise: Kestrelleigh Swifts: auditoria revela contas falsificadas; 85 M€ de reservas afinal não existem, dívida de 100 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Harborcreek United: 6 talentos de uma vez (o maior, Nolan Underwood, potencial 90)
+- Geração de ouro: Geração de ouro na academia do Greyfold Albion: 4 talentos de uma vez (o maior, Alfie Ashworth, potencial 91)
 
 **2001/02**
 
-- Investidor sai: o fundo de investimento Thackeray Holdings deixa o Thorngate Athletic ao fim de 8 épocas
-- Investidor sai: o grupo industrial Lindgren Group sai de repente do IF Röndal
-- Crise: Bengowan Rovers: auditoria revela contas falsificadas; 269 M€ de reservas afinal não existem, dívida de 22 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do SV Silberhain: 5 talentos de uma vez (o maior, Florian Pohl, potencial 92)
+- Investidor sai: o fundo de investimento Leme Partners deixa o Grêmio Esportivo Cerro Novo ao fim de 8 épocas
+- Investidor: o empresário Jaime Carrasco (Espanha) compra o Rugball-Club Rabenberg: cerca de 22 M€ por época durante 5 épocas
+- Investidor: o fundo de investimento Pickering Partners compra o Wrenleigh Albion: cerca de 44 M€ por época durante 6 épocas
+- Geração de ouro: Geração de ouro na academia do Strathlinn Swifts: 4 talentos de uma vez (o maior, Torquil Strachan, potencial 91)
 
 **2002/03**
 
-- Investidor sai: o empresário Sondre Isaksen (Noruega) deixa o Club Deportivo Roca Brava ao fim de 9 épocas
-- Geração de ouro: Geração de ouro na academia do Olympique Étang Vieux: 5 talentos de uma vez (o maior, Julien Sauvage, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Virtus Poggio Vecchio: 6 talentos de uma vez (o maior, Leonardo De Santis, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Heronleigh Athletic: 4 talentos de uma vez (o maior, Freddie Dobson, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Gransted Rugballklub: 4 talentos de uma vez (o maior, Lasse Skov, potencial 92)
+- Investidor sai: o empresário Rasmus Holmberg (Suécia) deixa o TSV Eichenheim ao fim de 6 épocas
+- Investidor sai: o fundo de investimento Xavier Capital (Brasil) sai de repente do IF Lindholm
+- Geração de ouro: Geração de ouro na academia do FK Ismo: 4 talentos de uma vez (o maior, Vegard Lien, potencial 92)
+- Falência: Associazione Sportiva Fonte Nera
 
 **2003/04**
 
-- Investidor sai: o grupo industrial Juárez Holdings deixa o Unión Roca Vieja ao fim de 7 épocas
+- Investidor sai: o grupo industrial Juárez Holdings deixa o Deportivo Roca Brava ao fim de 7 épocas
+- Geração de ouro: Geração de ouro na academia do Club Atlético Monte Alto: 6 talentos de uma vez (o maior, Nahuel Figueroa, potencial 92)
 
 **2004/05**
 
-- Investidor: o empresário Toby Cartwright (Inglaterra) compra o B Stengård: cerca de 18 M€ por época durante 5 épocas
-- Geração de ouro: Geração de ouro na academia do Club Fuente Nueva: 5 talentos de uma vez (o maior, Iván Zárate, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Club Atlético Torre Honda: 6 talentos de uma vez (o maior, Santiago Ibáñez, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Club Cerro Bravo: 6 talentos de uma vez (o maior, Emiliano Figueroa, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Club Médano Claro: 4 talentos de uma vez (o maior, Ezequiel Juárez, potencial 92)
+- Crise: Stentorp Rugballklub: o presidente gastou acima das posses; 91 M€ de reservas afinal não existem, dívida de 42 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Falência: Associazione Sportiva Fonte Nera
 
 **2005/06**
 
-- Investidor sai: o empresário Sixten Wallin (Suécia) deixa o Greyleigh Rugball Club ao fim de 5 épocas
-- Investidor sai: o fundo de investimento Moen Capital sai de repente do IL Fururud
-- Crise: Kuusikoski Pallo: o presidente gastou acima das posses; 353 M€ de reservas afinal não existem, dívida de 35 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Investidor: o grupo industrial Guedes Partners compra o Esporte Clube Vale Claro: cerca de 21 M€ por época durante 5 épocas
+- Crise: Nordvoll BK: auditoria revela contas falsificadas; 29 M€ de reservas afinal não existem, dívida de 27 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Associação Atlética Bosque Bravo: 6 talentos de uma vez (o maior, Fábio Nogueira, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Unión Monte Claro: 4 talentos de uma vez (o maior, Marcos Llorente, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Unione Sportiva Bosco Grigio: 4 talentos de uma vez (o maior, Samuele Marchetti, potencial 89)
+- Falência: Club Deportivo Sierra Honda
+- Falência: Club Peña Colorada
+- Falência: Ravenholme Rovers
 
 **2006/07**
 
-- Investidor sai: o fundo de investimento Montero Capital sai de repente do Club Puente Rojo
-- Geração de ouro: Geração de ouro na academia do IF Röndal: 6 talentos de uma vez (o maior, Kalle Rosén, potencial 92)
+- Investidor sai: o empresário Jaime Carrasco (Espanha) deixa o Rugball-Club Rabenberg ao fim de 5 épocas
+- Geração de ouro: Geração de ouro na academia do Moserup BK: 5 talentos de uma vez (o maior, Sune Holst, potencial 91)
+- Falência: Associazione Sportiva Fonte Nera
+- Falência: Urheiluseura Lumioja
 
 **2007/08**
 
-- Investidor sai: o empresário Adrián Aranda (Espanha) deixa o IF Jokisaari ao fim de 9 épocas
-- Investidor: o grupo industrial Villalba Group (Argentina) compra o Lyngheim BK: cerca de 18 M€ por época durante 6 épocas
-- Geração de ouro: Geração de ouro na academia do Benbrae Swifts: 5 talentos de uma vez (o maior, Scott Galbraith, potencial 92)
+- Investidor sai: o fundo de investimento Pickering Partners deixa o Wrenleigh Albion ao fim de 6 épocas
+- Geração de ouro: Geração de ouro na academia do Deportivo Torre Ancha: 4 talentos de uma vez (o maior, Sebastián Juárez, potencial 91)
+- Falência: Unione Sportiva Ponte Chiaro
+- Falência: Urheiluseura Lumioja
 
 **2008/09**
 
-- Investidor sai: o empresário Íker Ibarra deixa o Unión Laguna Dorada ao fim de 9 épocas
-- Crise: Deportivo Pampa Verde: o presidente gastou acima das posses; 624 M€ de reservas afinal não existem, dívida de 53 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Thornley Swifts: 6 talentos de uma vez (o maior, Reece Hollins, potencial 92)
-- Geração de ouro: Geração de ouro na academia do CPD Abercoed: 4 talentos de uma vez (o maior, Dafydd Griffiths, potencial 92)
+- Crise: Club Quebrada Nueva: auditoria revela contas falsificadas; 115 M€ de reservas afinal não existem, dívida de 68 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Falência: Urheiluseura Lumioja
 
 **2009/10**
 
-- Investidor sai: o empresário Zachary Northcutt deixa o Cedarcreek Comets ao fim de 9 épocas
-- Investidor sai: o empresário Toby Cartwright (Inglaterra) deixa o B Stengård ao fim de 5 épocas
-- Crise: SK Furuhaug: auditoria revela contas falsificadas; 719 M€ de reservas afinal não existem, dívida de 27 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Investidor sai: o empresário Zachary Northcutt deixa o Granitevale FC ao fim de 9 épocas
+- Investidor sai: o empresário Ramiro Barrios (Paraguai) deixa o Clube Vale Fundo ao fim de 9 épocas
+- Crise: B Bakkedal: o presidente gastou acima das posses; 93 M€ de reservas afinal não existem, dívida de 45 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Coedfrân FC: 5 talentos de uma vez (o maior, Bryn Thomas, potencial 92)
+- Falência: Thundercreek Athletic
+- Falência: Harborbluff FC
+- Falência: Club Peña Colorada
+- Falência: Sociedade Desportiva Vale Dourado
+- Falência: Urheiluseura Lumioja
+- Falência: Auchburn FC
 
 **2010/11**
 
-- Crise: Granitecreek Rugball Club: o presidente gastou acima das posses; 364 M€ de reservas afinal não existem, dívida de 119 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Union Sportive Rive Neuve: 4 talentos de uma vez (o maior, Preston Sutton, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Hawkcott Swifts: 4 talentos de uma vez (o maior, Jack Ibbotson, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Heronwell FC: 4 talentos de uma vez (o maior, Rhys Netherton, potencial 92)
-- Falência: Unione Sportiva Ponte Chiaro
+- Investidor sai: o grupo industrial Guedes Partners deixa o Esporte Clube Vale Claro ao fim de 5 épocas
+- Crise: Kestrelrun Pioneers: o presidente gastou acima das posses; 75 M€ de reservas afinal não existem, dívida de 105 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Kotkalehto Rugball: 5 talentos de uma vez (o maior, Ville Karjalainen, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Steinset Rugball: 6 talentos de uma vez (o maior, Njål Lien, potencial 91)
+- Falência: Club Social y Deportivo Roca Negra
+- Falência: Club Social y Deportivo Roca Verde
+- Falência: Grupo Desportivo Ribeira Ruiva
+- Falência: Associazione Sportiva Fonte Nera
+- Falência: Urheiluseura Lumioja
+- Falência: Ravenholme Rovers
+- Falência: Drumbrae Thistle
+- Falência: Caerhir Town
 
 **2011/12**
 
-- Crise: Ekdal BK: auditoria revela contas falsificadas; 665 M€ de reservas afinal não existem, dívida de 46 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Club Deportivo Vega Clara: 4 talentos de uma vez (o maior, Íker Robles, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Laguna Clara Rugball Club: 5 talentos de uma vez (o maior, Ignacio Gallardo, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Union Sportive Lande Noire: 6 talentos de uma vez (o maior, Hugo Barbier, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Hawkcott Swifts: 5 talentos de uma vez (o maior, Toby Pennington, potencial 92)
+- Crise: IF Falkberg: o presidente gastou acima das posses; 95 M€ de reservas afinal não existem, dívida de 75 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Maplehill Athletic: 6 talentos de uma vez (o maior, Dalton Northcutt, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Korpås Rugball: 6 talentos de uma vez (o maior, Nils Lundqvist, potencial 92)
+- Falência: Club Deportivo Sierra Honda
 
 **2012/13**
 
-- Geração de ouro: Geração de ouro na academia do Outeiro Claro Rugball Clube: 6 talentos de uma vez (o maior, Lucas Campos, potencial 92)
+- Falência: Thundercreek Athletic
+- Falência: Club Social y Deportivo Roca Verde
+- Falência: Grupo Desportivo Ribeira Clara
+- Falência: Urheiluseura Lumioja
+- Falência: Caerhir Town
 
 **2013/14**
 
-- Investidor: o empresário Bruno Cabrera compra o Deportivo Médano Azul: cerca de 8 M€ por época durante 5 épocas
-- Investidor sai: o grupo industrial Villalba Group (Argentina) deixa o Lyngheim BK ao fim de 6 épocas
-- Crise: Graniterun Athletic: auditoria revela contas falsificadas; 94 M€ de reservas afinal não existem, dívida de 146 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Greygate Rugball Club: 5 talentos de uma vez (o maior, Sam Thackeray, potencial 92)
+- Crise: Granitecreek Rugball Club: auditoria revela contas falsificadas; 76 M€ de reservas afinal não existem, dívida de 130 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Entente Pont Blanc: 4 talentos de uma vez (o maior, Dalton Brewer, potencial 89)
+- Geração de ouro: Geração de ouro na academia do Atletico Colle Bianco: 5 talentos de uma vez (o maior, Davide Mancini, potencial 92)
+- Falência: Harborbluff FC
+- Falência: Grupo Desportivo Ribeira Clara
+- Falência: Eintracht Hochstede
+- Falência: Ravenholme Rovers
+- Falência: Glenshiel Athletic
+- Falência: Auchburn FC
+- Falência: Höktorp IK
 
 **2014/15**
 
-- Geração de ouro: Geração de ouro na academia do Club Médano Hondo: 4 talentos de uma vez (o maior, Iván Godoy, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Olympique Étang Profond: 4 talentos de uma vez (o maior, Théo Perrin, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Quebrada Azul Rugball Club: 5 talentos de uma vez (o maior, Mauricio Zárate, potencial 91)
+- Falência: Étang Serein Rugball Club
+- Falência: Associazione Sportiva Fonte Nera
+- Falência: SC Wolfsheim
+- Falência: Urheiluseura Lumioja
+- Falência: Caerhir Town
+- Falência: GIF Granås
 
 **2015/16**
 
-- Investidor sai: o empresário Bruno Cabrera sai de repente do Deportivo Médano Azul
-- Crise: União Torre Nova: auditoria revela contas falsificadas; 457 M€ de reservas afinal não existem, dívida de 55 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Associação Desportiva Fonte Verde: 5 talentos de uma vez (o maior, Óscar Vilela, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Ardross Rovers: 6 talentos de uma vez (o maior, Angus MacAulay, potencial 92)
-- Falência: Ravenholme Rovers
+- Investidor: o grupo industrial Ødegård Partners (Noruega) compra o União Outeiro Novo: cerca de 16 M€ por época durante 6 épocas
+- Investidor: o empresário Aled Nicholas (País de Gales) compra o Club Deportivo Barranca Clara: cerca de 13 M€ por época durante 6 épocas
+- Geração de ouro: Geração de ouro na academia do Club Atlético Llano Sereno: 6 talentos de uma vez (o maior, Joaquín Herrera, potencial 92)
+- Geração de ouro: Geração de ouro na academia do IF Järvivaara: 6 talentos de uma vez (o maior, Mikko Koskinen, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Sølvhaug IF: 5 talentos de uma vez (o maior, Brage Nygård, potencial 92)
+- Falência: Thundercreek Athletic
+- Falência: Summitgate Ironmen
+- Falência: Club Peña Colorada
+- Falência: Club Social y Deportivo Roca Verde
+- Falência: Grupo Desportivo Ribeira Clara
+- Falência: Polisportiva Valle Profonda
+- Falência: Falkeløse Fremad
 
 **2016/17**
 
-- Crise: Clube Fonte Alta: o presidente gastou acima das posses; 697 M€ de reservas afinal não existem, dívida de 58 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Prairievale Ironmen: 5 talentos de uma vez (o maior, Mason Thornton, potencial 92)
+- Investidor sai: o empresário Aled Nicholas (País de Gales) sai de repente do Club Deportivo Barranca Clara
+- Investidor: o fundo de investimento Magalhães Partners compra o Grupo Desportivo Monte Ruivo: cerca de 29 M€ por época durante 6 épocas
+- Geração de ouro: Geração de ouro na academia do Deportivo Laguna Verde: 5 talentos de uma vez (o maior, Bruno Paredes, potencial 91)
+- Falência: Club Monte Blanco
+- Falência: Urheiluseura Lumioja
+- Falência: Ravenholme Rovers
+- Falência: Glenshiel Athletic
+- Falência: Caerhir Town
 
 **2017/18**
 
-- Investidor: o fundo de investimento Arrieta Holdings compra o Vega Vieja Rugball Club: cerca de 49 M€ por época durante 5 épocas
-- Geração de ouro: Geração de ouro na academia do Unión Cerro Colorado: 4 talentos de uma vez (o maior, Valentín Zárate, potencial 92)
-- Geração de ouro: Geração de ouro na academia do CPD Abercoed: 6 talentos de uma vez (o maior, Gethin Prosser, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Valle Dorado Rugball Club: 6 talentos de uma vez (o maior, Gael Ibáñez, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Clwb Hafodwen: 6 talentos de uma vez (o maior, Gruffudd Meredith, potencial 92)
+- Geração de ouro: Geração de ouro na academia do SK Sjømo: 5 talentos de uma vez (o maior, Sindre Sæther, potencial 91)
+- Falência: Thundercreek Athletic
+- Falência: Harborbluff FC
+- Falência: Club Deportivo Sierra Honda
+- Falência: Club Deportivo Roca Brava
+- Falência: Drumbrae Thistle
 
 **2018/19**
 
-- Investidor: o fundo de investimento Bermejo Capital (Espanha) compra o Wrengate FC: cerca de 75 M€ por época durante 6 épocas
-- Crise: IF Kivioja: o presidente gastou acima das posses; 698 M€ de reservas afinal não existem, dívida de 34 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do União Rocha Dourada: 4 talentos de uma vez (o maior, Gilberto Vasconcelos, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Heronleigh Athletic: 5 talentos de uma vez (o maior, Charlie Ramsbottom, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Lindå IK: 6 talentos de uma vez (o maior, Sixten Palmqvist, potencial 92)
+- Investidor sai: o grupo industrial Ødegård Partners (Noruega) sai de repente do União Outeiro Novo
+- Crise: FC Lumiranta: auditoria revela contas falsificadas; 134 M€ de reservas afinal não existem, dívida de 41 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Unión Ribera Vieja: 5 talentos de uma vez (o maior, Borja Carrasco, potencial 89)
+- Falência: Sociedade Desportiva Vale Dourado
+- Falência: Grupo Desportivo Ribeira Clara
+- Falência: Étang Serein Rugball Club
+- Falência: Unione Sportiva Ponte Chiaro
+- Falência: Associazione Sportiva Fonte Nera
+- Falência: Nordtorp IK
 
 **2019/20**
 
-- Geração de ouro: Geração de ouro na academia do Ravenbrook Rugball Club: 5 talentos de uma vez (o maior, Derek Sutton, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Club Deportivo Arena Nueva: 5 talentos de uma vez (o maior, Íker Lozano, potencial 92)
+- Investidor: o empresário Mateo Gallardo compra o Unión Torre Nueva: cerca de 49 M€ por época durante 5 épocas
+- Investidor: o fundo de investimento Dalgaard Partners compra o Mosehavn IF: cerca de 20 M€ por época durante 6 épocas
+- Crise: Sociedad Deportiva Arena Roja: o presidente gastou acima das posses; 92 M€ de reservas afinal não existem, dívida de 161 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Falência: Thundercreek Athletic
+- Falência: Thunderbrook Comets
+- Falência: Club Deportivo Sierra Honda
+- Falência: Club Monte Blanco
+- Falência: Grupo Desportivo Ribeira Ruiva
+- Falência: Entente Pierre Blanche
+- Falência: Eintracht Hochstede
 - Falência: Ravenholme Rovers
+- Falência: Glenshiel Athletic
+- Falência: Pengarn Athletic
+- Falência: Granheim Ballklubb
+- Falência: Rönnäs Rugball
+- Falência: B Ravneholm
 
 **2020/21**
 
-- Investidor: o empresário Oliver Stanworth compra o Brambleley Wanderers: cerca de 62 M€ por época durante 5 épocas
-- Crise: Korppiniemi Pallo: o presidente gastou acima das posses; 566 M€ de reservas afinal não existem, dívida de 36 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Investidor: o grupo industrial Bach Holdings compra o Gransted Rugballklub: cerca de 26 M€ por época durante 5 épocas
+- Crise: VfR Eichenstede: o presidente gastou acima das posses; 63 M€ de reservas afinal não existem, dívida de 149 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Club Cerro Ancho: 5 talentos de uma vez (o maior, Joaquín Acosta, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Sedgeden Rugball Club: 5 talentos de uma vez (o maior, Oliver Fairclough, potencial 92)
+- Geração de ouro: Geração de ouro na academia do FC Sølvbjerg: 5 talentos de uma vez (o maior, Valdemar Bisgaard, potencial 91)
+- Falência: Club Peña Colorada
+- Falência: Unión Laguna Dorada
+- Falência: Union Sportive Pierre Large
+- Falência: Cwmerw Dragons
+- Falência: SK Lyngvik
+- Falência: Älvholm FF
+- Falência: FC Grangård
+- Falência: Nordtorp IK
 
 **2021/22**
 
-- Crise: Union Sportive Combe Blanche: auditoria revela contas falsificadas; 660 M€ de reservas afinal não existem, dívida de 90 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Strathholm FC: 6 talentos de uma vez (o maior, Murray Moffat, potencial 92)
+- Crise: Rugball-Club Wolfsbrück: o presidente gastou acima das posses; 158 M€ de reservas afinal não existem, dívida de 185 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Silverstone Ironmen: 4 talentos de uma vez (o maior, Mason Dempsey, potencial 98)
+- Geração de ouro: Geração de ouro na academia do TSV Silberfurt: 6 talentos de uma vez (o maior, Felix Ziegler, potencial 91)
+- Falência: Thundercreek Athletic
+- Falência: Club Monte Blanco
+- Falência: Club Atlético Peña Brava
+- Falência: Associazione Sportiva Prato Azzurro
+- Falência: IF Koivusuo
+- Falência: Drumbrae Thistle
 
 **2022/23**
 
-- Investidor sai: o fundo de investimento Arrieta Holdings deixa o Vega Vieja Rugball Club ao fim de 5 épocas
-- Investidor sai: o empresário Oliver Stanworth sai de repente do Brambleley Wanderers
-- Crise: SV Silbergrund: auditoria revela contas falsificadas; 539 M€ de reservas afinal não existem, dívida de 131 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Deportivo Quebrada Vieja: 6 talentos de uma vez (o maior, Santiago Ibáñez, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Deportivo Fuente Vieja: 4 talentos de uma vez (o maior, Valentín Escobar, potencial 92)
-- Geração de ouro: Geração de ouro na academia do Llano Alto Rugball Club: 4 talentos de uma vez (o maior, Adrián Echevarría, potencial 92)
-- Geração de ouro: Geração de ouro na academia do TSV Graufeld: 4 talentos de uma vez (o maior, Benedikt Graf, potencial 92)
-- Falência: Unione Sportiva Ponte Chiaro
+- Investidor sai: o fundo de investimento Magalhães Partners deixa o Grupo Desportivo Monte Ruivo ao fim de 6 épocas
+- Investidor sai: o empresário Mateo Gallardo sai de repente do Unión Torre Nueva
+- Investidor: o fundo de investimento Imrie Group compra o Glenshiel Athletic: cerca de 25 M€ por época durante 5 épocas
+- Crise: IF Järvioja: o presidente gastou acima das posses; 186 M€ de reservas afinal não existem, dívida de 46 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Rocha Dourada Rugball Clube: 4 talentos de uma vez (o maior, Martim Fontes, potencial 92)
+- Falência: Club Atlético Peña Brava
+- Falência: Grupo Desportivo Ribeira Clara
+- Falência: Grupo Desportivo Pedra Ruiva
+- Falência: Unión Laguna Dorada
+- Falência: Unione Sportiva Fiume Bianco
+- Falência: Associazione Sportiva Fonte Nera
+- Falência: Eintracht Hochstede
+- Falência: Granheim Ballklubb
 
 **2023/24**
 
-- Investidor: o grupo industrial Holanda Capital (Brasil) compra o Polisportiva Fonte Alta: cerca de 40 M€ por época durante 5 épocas
-- Crise: Barranca Clara Rugball Club: o presidente gastou acima das posses; 904 M€ de reservas afinal não existem, dívida de 47 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Koivumäki RC: 4 talentos de uma vez (o maior, Rasmus Hakala, potencial 85)
-- Falência: Summitford Pioneers
-- Falência: Étang Serein Rugball Club
-- Falência: Ravenholme Rovers
+- Investidor: o fundo de investimento Bouchard Capital compra o Entente Chêne Vert: cerca de 47 M€ por época durante 5 épocas
+- Crise: Laguna Dorada Rugball Club: o presidente gastou acima das posses; 85 M€ de reservas afinal não existem, dívida de 96 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Silverwood FC: 4 talentos de uma vez (o maior, Nolan Merritt, potencial 92)
+- Geração de ouro: Geração de ouro na academia do Strandholm IF: 5 talentos de uma vez (o maior, Lasse Mortensen, potencial 91)
+- Falência: Harborbluff FC
+- Falência: Thundercreek Athletic
+- Falência: Deportivo Roca Brava
+- Falência: Club Atlético Peña Brava
+- Falência: SC Wolfsheim
+- Falência: Eintracht Nordau
+- Falência: IF Koivusuo
+- Falência: Elderthwaite FC
+- Falência: Myrli Ballklubb
+- Falência: Älvholm FF
+- Falência: FC Grangård
 
 **2024/25**
 
-- Investidor: o empresário Raul Amaral (Portugal) compra o VfR Tannengrund: cerca de 65 M€ por época durante 6 épocas
-- Investidor sai: o fundo de investimento Bermejo Capital (Espanha) deixa o Wrengate FC ao fim de 6 épocas
-- Crise: Deportivo Roca Nueva: auditoria revela contas falsificadas; 643 M€ de reservas afinal não existem, dívida de 13 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Maplebluff FC: 4 talentos de uma vez (o maior, Grant Calloway, potencial 92)
+- Investidor: o grupo industrial Villalba Holdings (Paraguai) compra o Atlético Roca Clara: cerca de 41 M€ por época durante 8 épocas
+- Investidor: o fundo de investimento Santis Holdings compra o Fiume Alto Rugball Club: cerca de 51 M€ por época durante 5 épocas
+- Crise: Unión Puente Negro: auditoria revela contas falsificadas; 178 M€ de reservas afinal não existem, dívida de 23 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Falência: Thunderbrook Comets
+- Falência: Club Deportivo Sierra Honda
+- Falência: Unión Laguna Dorada
+- Falência: Tour Large Rugball Club
+- Falência: Ravenholme Rovers
+- Falência: Lochlee Rugball Club
+- Falência: Cwmerw Dragons
+- Falência: Granheim Ballklubb
+- Falência: Höktorp IK
 
 **2025/26**
 
-- Investidor: o fundo de investimento Llewellyn Holdings (País de Gales) compra o Älvvik FF: cerca de 26 M€ por época durante 6 épocas
-- Crise: Sjöby IK: auditoria revela contas falsificadas; 819 M€ de reservas afinal não existem, dívida de 84 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
-- Geração de ouro: Geração de ouro na academia do Björkdal SK: 4 talentos de uma vez (o maior, Casper Rosén, potencial 92)
+- Investidor: o grupo industrial Olivier Holdings compra o Stade Chêne Vieux: cerca de 87 M€ por época durante 9 épocas
+- Investidor: o empresário Trygve Brekke compra o Isset BK: cerca de 30 M€ por época durante 8 épocas
+- Investidor sai: o fundo de investimento Dalgaard Partners deixa o Mosehavn IF ao fim de 6 épocas
+- Investidor sai: o grupo industrial Bach Holdings deixa o Gransted Rugballklub ao fim de 5 épocas
+- Crise: Elderleigh Albion: auditoria revela contas falsificadas; 86 M€ de reservas afinal não existem, dívida de 179 M€ a pagar em 3 épocas, patrocinadores afastam-se, proibição de contratar e vendas forçadas
+- Geração de ouro: Geração de ouro na academia do Kinbrae Swifts: 5 talentos de uma vez (o maior, Malcolm Imrie, potencial 91)
+- Geração de ouro: Geração de ouro na academia do Clwb Hafodwen: 5 talentos de uma vez (o maior, Cai Maddox, potencial 92)
+- Falência: Thundercreek Athletic
+- Falência: Club Deportivo Arroyo Ancho
+- Falência: Grupo Desportivo Ribeira Clara
+- Falência: Olympique Pierre Grise
+- Falência: Unione Sportiva Ponte Chiaro
+- Falência: Mäntyvuori Pallo
+- Falência: Pengarn Athletic
 
 ## Contas dos clubes Platinum (valores a meio, em milhões de euros)
 
 | Época | Receita | Salários / receita | Resultado / receita | Caixa no fim |
 |---|---|---|---|---|
-| 1990/91 | 12.8 | 44% | 39% | 8 |
-| 1995/96 | 17.0 | 47% | 29% | 37 |
-| 2000/01 | 22.7 | 41% | 28% | 70 |
-| 2005/06 | 28.6 | 34% | 30% | 108 |
-| 2010/11 | 33.3 | 34% | 33% | 148 |
-| 2015/16 | 36.9 | 30% | 31% | 206 |
-| 2020/21 | 44.7 | 31% | 31% | 267 |
-| 2025/26 | 55.5 | 29% | 37% | 355 |
+| 1990/91 | 19.1 | 46% | 25% | 0.44 épocas de receita |
+| 1995/96 | 26.7 | 51% | 16% | 0.74 épocas de receita |
+| 2000/01 | 29.4 | 52% | 13% | 0.67 épocas de receita |
+| 2005/06 | 34.2 | 49% | 14% | 0.68 épocas de receita |
+| 2010/11 | 36.9 | 51% | 13% | 0.68 épocas de receita |
+| 2015/16 | 46.9 | 51% | 13% | 0.72 épocas de receita |
+| 2020/21 | 52.0 | 52% | 13% | 0.74 épocas de receita |
+| 2025/26 | 56.7 | 51% | 14% | 0.75 épocas de receita |
+| 2025/26 | 56.7 | 51% | 14% | 0.75 épocas de receita |
 
-Os clubes acumulam dinheiro sem o gastar: é o principal defeito desta corrida, a corrigir na próxima (ver `docs/09-arquitetura.md`).
+O lucro que sobra vai para obras e instalações (estádio, centro de treinos, academia, equipa técnica), impostos e fundações, por isso as reservas ficam abaixo de um ano de receita. Ver `docs/13-mercado-e-financas.md`.
+
+## Estratégia dos clubes
+
+Fatia de cada estilo de jogo nas ligas, treinadores que mudaram de estilo nesse defeso e presidentes que passaram a gastar mais ou menos.
+
+| Época | Equilíbrio | Bombardeiro | Canhão | Carrossel | Cofre | Muralha | Mudaram de estilo | Presidentes +/− |
+|---|---|---|---|---|---|---|---|---|
+| 1990/91 | 30% | 14% | 13% | 14% | 15% | 15% | 48 | 62 / 65 |
+| 1995/96 | 29% | 14% | 12% | 13% | 17% | 15% | 60 | 192 / 123 |
+| 2000/01 | 29% | 16% | 12% | 12% | 17% | 14% | 72 | 157 / 194 |
+| 2005/06 | 27% | 15% | 12% | 13% | 18% | 15% | 42 | 177 / 150 |
+| 2010/11 | 26% | 15% | 13% | 12% | 17% | 17% | 53 | 135 / 168 |
+| 2015/16 | 28% | 15% | 13% | 12% | 16% | 16% | 51 | 149 / 143 |
+| 2020/21 | 30% | 16% | 14% | 12% | 15% | 14% | 59 | 158 / 152 |
+| 2025/26 | 29% | 16% | 15% | 12% | 16% | 12% | 55 | 152 / 141 |
+| 2025/26 | 29% | 16% | 15% | 12% | 16% | 12% | 55 | 152 / 141 |
