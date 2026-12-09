@@ -125,9 +125,9 @@ Cada federação tem contas próprias, fechadas no fim de cada época.
 
 ## Regras e castigos
 
-1. **Limite salarial**: os salários não podem passar de 70% das receitas.
+1. **Limite salarial**: os salários não podem passar de 70% das receitas. Na prática, cada clube planeia gastar 56–61% de uma base que é a receita esperada, mais uma parte das reservas, menos 1,25 vezes os compromissos fixos: prestação do estádio, pensões e um quarto da dívida (paga em cerca de 4 anos). A base nunca desce abaixo de 35% da receita. Um clube em dívida pode dispensar até 6 jogadores por defeso para cortar salários (os outros, até 3).
 2. **Castigos**: quem passa o limite (ou tem dívida acima de 30% das receitas) leva uma multa de 2% das receitas na primeira época; na segunda seguida, proibição de inscrever jogadores; na terceira, perda de 6 pontos na época seguinte.
-3. **Falência**: dívida acima de uma época de receitas dá descida administrativa à Bronze; os lugares vagos são ocupados por quem ficou logo atrás dos lugares de subida.
+3. **Falência**: dívida acima de uma época de receitas dá descida administrativa à Bronze; os lugares vagos são ocupados por quem ficou logo atrás dos lugares de subida. Os credores perdoam parte da dívida: o clube recomeça com uma dívida de 10% da receita e a prestação do estádio a metade.
 4. **Cláusulas nos contratos**: quem desce de divisão passa a ganhar 40% menos; quem sobe, 15% mais.
 5. **Orçamento**: a receita esperada de cada clube é metade do modelo do escalão e metade do que faturou na última época (sem vendas de jogadores), se estava no mesmo escalão. Assim, um clube do fundo da tabela, que ganha menos em bilhetes e patrocínios, não gasta como se fosse um clube do topo.
 6. **Margem de segurança**: as receitas variam cerca de 15% de uma época para a outra (posição na tabela, bilhetes, patrocínios). Por isso os clubes planeiam os salários para cerca de 60% da base salarial (receita esperada mais 15% das reservas acima de meia época), e não para os 70% do limite.

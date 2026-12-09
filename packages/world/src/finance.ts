@@ -63,7 +63,18 @@ const TOP5 = [0.36, 0.24, 0.17, 0.13, 0.1];
 export const RESERVE_TO_WAGES = 0.15;
 export function wageBase(c: Club, year: number): number {
   const R = expectedRevenue(c, year);
-  return R + RESERVE_TO_WAGES * Math.max(0, (c.cash ?? 0) - 0.5 * R);
+  return Math.max(0.35 * R, R + RESERVE_TO_WAGES * Math.max(0, (c.cash ?? 0) - 0.5 * R) - DEBT_WEIGHT * fixedObligations(c, year));
+}
+
+/**
+ * Compromissos que vêm antes dos salários: prestação do estádio, pensões e um quarto da dívida (paga em cerca de
+ * quatro anos). Pesam mais do que um euro de receita no limite salarial, para o clube conseguir mesmo pagá-los.
+ */
+export const DEBT_WEIGHT = 1.25;
+export function fixedObligations(c: Club, year: number): number {
+  const loan = c.stadium.loan && c.stadium.loan.until >= year ? c.stadium.loan.annualEUR : 0;
+  const pensions = (c.pensions ?? []).filter((x) => x.until >= year).reduce((s, x) => s + x.amountEUR, 0);
+  return loan + pensions + 0.25 * Math.max(0, -(c.cash ?? 0));
 }
 
 /** Nível geral dos salários pedidos (fração do valor de referência da qualidade do jogador). */
@@ -331,10 +342,12 @@ export function applyBankruptcies(w: World, res: SeasonResult, bankrupt: string[
   for (const id of bankrupt) {
     const c = w.clubs.find((x) => x.id === id)!;
     const from = c.tier;
-    if (from === 'bronze') { c.cash = -0.3 * revenuePotential(c, res.season); continue; }
-    c.tier = 'bronze';
-    c.cash = -0.3 * revenuePotential(c, res.season);
+    // Os credores perdoam parte da dívida: o clube recomeça com 10% da receita em dívida e a prestação do estádio a metade.
+    c.cash = -0.1 * revenuePotential(c, res.season);
+    if (c.stadium.loan) c.stadium.loan = { ...c.stadium.loan, annualEUR: Math.round(c.stadium.loan.annualEUR / 2) };
     c.strikes = 0;
+    if (from === 'bronze') continue;
+    c.tier = 'bronze';
     res.movements.push({ club: id, country: c.country, from, to: 'bronze', reason: 'falencia' });
     // Sobe quem ficou logo atrás dos lugares de subida em cada divisão abaixo.
     const fillFrom = (tier: Tier, below: Tier) => {

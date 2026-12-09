@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateWorld } from '../src/index';
-import { marketValue, rookieWage, wageFor } from '../src/finance';
+import { marketValue, rookieWage, wageBase, wageFor } from '../src/finance';
 import { overall } from '../src/generate';
 
 describe('finanças', () => {
@@ -19,5 +19,16 @@ describe('finanças', () => {
       expect(c.cash).toBeGreaterThan(0);
       expect(wages / c.budgetEUR).toBeLessThan(0.7);
     }
+  });
+  it('a prestação do estádio e a dívida baixam o limite salarial', () => {
+    const c = structuredClone(plat);
+    c.cash = 0; c.stadium.loan = undefined;
+    const free = wageBase(c, 1991);
+    c.stadium.loan = { annualEUR: 0.2 * free, until: 2010 };
+    const loaned = wageBase(c, 1991);
+    c.cash = -free;
+    expect(loaned).toBeLessThan(free * 0.8);
+    expect(wageBase(c, 1991)).toBeLessThan(loaned);
+    expect(wageBase(c, 1991)).toBeGreaterThanOrEqual(0.35 * free - 1);
   });
 });

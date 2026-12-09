@@ -332,7 +332,7 @@ export function endOfSeason(w: World, res: SeasonResult, cfg: PlayerConfig): Off
     let squad = sqm.of(c.id);
     let bill = squad.reduce((s2, p) => s2 + p.salaryEUR, 0);
     let guard = 0;
-    while (bill > cap && guard++ < 3) {
+    while (bill > cap && guard++ < ((c.cash ?? 0) < 0 ? 6 : 3)) {
       const ovs = squad.map(overall).sort((a, b) => b - a);
       const starterCut = ovs[10] ?? 0;
       const cand = squad.filter((p) => !p.loanFrom && !(p.golden && ageAt(p, next) < 22)).sort((a, b) =>
