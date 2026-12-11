@@ -75,23 +75,19 @@ Cada tarefa é idempotente: se falhar, pode ser repetida sem duplicar factos.
 
 1. Especificações e parâmetros no repositório. **Feito.**
 2. Motor de jogo, árbitros em campo e visualizador 2D; calibração. **Feito** (ver [Motor e calibração](10-motor-e-calibracao.md)); a afinação continua.
-3. Geração do mundo e história desde 1990. **Em curso**: o mundo de 1990 está feito (ver [Geração do mundo](11-geracao-do-mundo.md)); a história completa está a ser jogada.
+3. Geração do mundo e história desde 1990. **Feito**: o mundo de 1990 (ver [Geração do mundo](11-geracao-do-mundo.md)) e a história completa até 2026, guardada em `historia/rugball-1990/` (estado final, resumos de cada época e crónica).
 4. Época completa: competições, mercado, finanças, eleições. **Feito** em modo de história (ver [Épocas](12-epocas-e-historia.md) e [Mercado](13-mercado-e-financas.md)).
 5. Base de dados (PostgreSQL) com a história e orquestrador: o mundo passa a correr sozinho, dia a dia, a partir da época atual.
 6. Site em todas as línguas, com direto.
 7. Media (textos e voz), redes sociais e operação autónoma.
 
-## Para a próxima corrida da história
+## Última corrida da história (quarta, dezembro de 2026)
 
-Ideias aprovadas que mudam o mundo desde 1990 e por isso entram todas juntas, antes de voltar a jogar a história completa:
+Entraram todas juntas: agentes que se adaptam (ver [Treinadores que aprendem](03-treinadores-e-taticas.md#treinadores-que-aprendem) e [Presidentes que ajustam a política](04-clubes-financas-governacao.md#presidentes-que-ajustam-a-política)), dinheiro que se gasta em vez de se acumular (ver [Onde vai o dinheiro](13-mercado-e-financas.md#onde-vai-o-dinheiro)), dívida e estádio no limite salarial, falência com perdão parcial da dívida e teto suave do potencial.
 
-1. **Agentes que se adaptam** (feito, a testar; ver [Treinadores que aprendem](03-treinadores-e-taticas.md#treinadores-que-aprendem) e [Presidentes que ajustam a política](04-clubes-financas-governacao.md#presidentes-que-ajustam-a-política)):
-   - treinadores guardam que estilos e táticas lhes correram bem e tendem a repeti-los, com teimosia e erros conforme a adaptabilidade; podem surgir modas táticas e antídotos;
-   - presidentes ajustam o orçamento ao que veem: dinheiro parado, rivais a gastar, adeptos insatisfeitos;
-   - clubes copiam o que dá certo aos rivais, por exemplo investir na academia.
-2. **Dinheiro parado** (feito, a testar): salários pela riqueza do clube, reservas que pagam salários e obras, equipa técnica com efeito no jogo, fundação e imposto sobre o lucro (ver [Mercado e finanças](13-mercado-e-financas.md#onde-vai-o-dinheiro)).
-3. **Teto do potencial** (feito): acima de 84 o potencial aproxima-se dos 92 aos poucos.
-4. **Medir de novo** contra os alvos: receita↔classificação 0,60 a 0,75, 3 a 6 campeões diferentes por década nas ligas grandes, vencedores continentais de ligas pequenas.
+Medida contra os alvos: receita↔classificação de 0,67 a 0,73; 3 a 8 campeões diferentes por década na Europa; vencedores continentais de ligas pequenas; reservas da Platinum perto de 0,75 épocas de receita; salários a 50% da receita; 4 falências em 36 anos.
+
+Características aceites tal como estão: as ligas das Américas são mais dominadas por um clube (Ribeira Serena ganhou 18 títulos no Brasil) e, entre países, o dinheiro não compra plantéis muito melhores, por isso a Champions Cup é muito aberta.
 
 ## Decisões em aberto
 
