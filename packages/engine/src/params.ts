@@ -56,13 +56,13 @@ export const TUNING = {
   kickMaxBase: 21, kickMaxGain: 13,
   // remates (desvio angular em radianos)
   shotYawBase: 0.085, shotYawSkill: 0.05,
-  shotOpenPlay: 2.9, shotPressure: 1.1,
+  shotOpenPlay: 2.2, shotPressure: 1.1,
   crossErr: 2.3, passYawBase: 0.025, passYawSkill: 0.06,
   headerYawBase: 0.26, headerYawSkill: 0.1,
   // decisões
   decisionEvery: 0.4,
   /** Calibração do valor que o jogador dá a cruzar e a rematar (para bater com o que acontece em jogo). */
-  crossValue: 0.4, shotValue: 1.3,
+  crossValue: 0.22, shotValue: 1.3,
   softmaxT: 0.003,
   // faltas
   tackleRate: 0.8, foulBase: 0.085, tacticalFoulRate: 0.35, handballRate: 0.004,
