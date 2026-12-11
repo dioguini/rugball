@@ -12,6 +12,7 @@ import type { BodyPart, MatchSetup, RestartType, Side, StyleName } from './types
 import * as AI from './ai';
 import * as OFF from './officials';
 
+export const PASSDBG: Record<string, number> = {};
 const R = TUNING.ballRadius;
 const emptyStats = (): TeamStats => ({ possession: 0, shots: 0, shotsHigh: 0, headers: 0, crosses: 0, passes: 0, passesOk: 0, fouls: 0, corners: 0, throwIns: 0, offsides: 0 });
 
@@ -60,6 +61,8 @@ export class Match {
   stats: [TeamStats, TeamStats] = [emptyStats(), emptyStats()];
   shootout: [number, number] | null = null;
   tracking: Tracking | null = null;
+  /** Registo para aprendizagem: decisões [t, lado, u, v], toques deliberados [t, lado], golos [t, lado]. */
+  learn: { dec: number[][]; touch: number[][]; goal: number[][] } | null = null;
   private tick = 0;
   /** Jogadores que já tentaram tocar na bola neste passo. */
   tried = new Set<PlayerState>();
@@ -117,6 +120,7 @@ export class Match {
       mk('fourth', o.fourth.name, o.fourth.attrs.condicao, 4, 1, laws.L / 2, -4),
     );
 
+    if (setup.recordLearning) this.learn = { dec: [], touch: [], goal: [] };
     if (setup.recordTracking) {
       this.tracking = {
         hz: 5,
@@ -446,12 +450,31 @@ export class Match {
 
   // ───────────── toques e chutos ─────────────
   registerTouch(p: PlayerState, part: BodyPart, kind: TouchKind, deliberate: boolean, setPiece: RestartType | null = null) {
+    // Passe certo: o toque seguinte a um passe é de um colega (de pé ou de cabeça).
+    const prev = this.history[this.history.length - 1];
+    if (prev && prev.kind === 'pass' && !prev.counted && prev.pid !== p.def.id) { const k = prev.side === p.side ? 'colega' : 'adversario:' + (kind) + ':' + (this.ball.z > 1.5 ? 'alto' : 'baixo'); PASSDBG[k] = (PASSDBG[k] ?? 0) + 1; const pp = (this as any).lastPassP; if (pp != null && prev.part === 'pe') { const b = Math.min(9, Math.floor(pp * 10)); const key = 'P' + b; PASSDBG[key + (prev.side === p.side ? 'ok' : 'ko')] = (PASSDBG[key + (prev.side === p.side ? 'ok' : 'ko')] ?? 0) + 1;
+      const lf = (this as any).lastPassFrom;
+      if (pp > 0.8 && prev.side !== p.side && lf) {
+        const L = Math.hypot(lf.tx - lf.x, lf.ty - lf.y) || 1;
+        const t = ((this.ball.x - lf.x) * (lf.tx - lf.x) + (this.ball.y - lf.y) * (lf.ty - lf.y)) / (L * L);
+        const off = Math.abs((this.ball.x - lf.x) * (lf.ty - lf.y) - (this.ball.y - lf.y) * (lf.tx - lf.x)) / L;
+        const rd = lf.recv ? Math.hypot(lf.recv.x - this.ball.x, lf.recv.y - this.ball.y) : -1;
+        const k2 = `F t=${t < 0.5 ? '<0.5' : t < 0.9 ? '0.5-0.9' : t < 1.2 ? '0.9-1.2' : '>1.2'} desvio=${off < 2 ? '<2' : off < 5 ? '2-5' : '>5'} recetor=${rd < 2 ? '<2' : rd < 6 ? '2-6' : '>6'}`;
+        PASSDBG[k2] = (PASSDBG[k2] ?? 0) + 1;
+      } } }
+    if (prev && prev.kind === 'pass' && prev.side === p.side && prev.pid !== p.def.id && !prev.counted) {
+      prev.counted = true;
+      const passer = this.players.find((q) => q.def.id === prev.pid);
+      if (passer) passer.stats.passesOk++;
+      this.stats[p.side].passesOk++;
+    }
     const rec: TouchRec = {
       pid: p.def.id, side: p.side, part, kind, deliberate,
       x: this.ball.x, y: this.ball.y, z: this.ball.z, v: Math.round(hyp3(this.ball.vx, this.ball.vy, this.ball.vz) * 10) / 10, t: this.t,
       distToGoal: this.distToGoal(p.side, this.ball.x), setPiece,
     };
     this.history.push(rec);
+    if (this.learn && deliberate) this.learn.touch.push([this.t, p.side]);
     if (this.history.length > 12) this.history.shift();
     p.stats.touches++;
     if (this.takerLock && this.takerLock !== p) this.takerLock = null;
@@ -479,15 +502,9 @@ export class Match {
   }
 
   giveBall(p: PlayerState, part: BodyPart, kind: TouchKind = 'control') {
-    const prevSide = this.lastTouch()?.side;
-    const lastPasser = this.lastTouch();
     this.owner = p;
     this.ball.vz = 0; this.ball.z = R;
     this.registerTouch(p, part, kind, true);
-    if (lastPasser && lastPasser.kind === 'pass' && prevSide === p.side) {
-      const passer = this.players.find((q) => q.def.id === lastPasser.pid);
-      if (passer && passer !== p) { passer.stats.passesOk++; this.stats[p.side].passesOk++; }
-    }
     p.nextDecision = this.t + 0.2 + (1 - n(p.def.attrs.controlo)) * 0.35;
   }
 
@@ -657,6 +674,7 @@ export class Match {
       if (sp) sp.stats.lineSaves--;
     }
     this.goals.push(rec);
+    if (this.learn) this.learn.goal.push([this.t, side]);
     if (scorer && !ownGoal) scorer.stats.goals++;
     this.event('golo', { side, pid: scorer?.def.id, data: { kind, part, ownGoal, reason, distance: rec.distance, score: [...this.score] } });
     this.phase = 'celebration';
@@ -799,6 +817,7 @@ export class Match {
       lineSaves: this.lineSaves.map(({ t: _t, ...s }) => s),
       players: this.players.filter((p) => p.stats.seconds > 0).map((p) => ({ pid: p.def.id, side: p.side, pos: p.def.pos, stats: { ...p.stats, seconds: Math.round(p.stats.seconds) } })),
       realSeconds: Math.round(this.t), usefulSeconds: Math.round(this.usefulTotal),
+      learn: this.learn ?? undefined,
       tracking: this.tracking ?? undefined,
     };
   }

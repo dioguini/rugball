@@ -66,6 +66,8 @@ export interface MatchSetup {
   importance: number;
   derby: boolean;
   recordTracking: boolean;
+  /** Regista decisões, posses e golos para aprender o valor de cada zona do campo (scripts/learn-xt.ts). */
+  recordLearning?: boolean;
   /** Segunda mão de uma eliminatória: golos da primeira mão [desta equipa da casa, desta equipa de fora]. */
   aggregate?: [number, number];
 }

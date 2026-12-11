@@ -5,6 +5,7 @@ import * as OFF from './officials';
 import { TUNING } from './params';
 import type { Incident, PlayerState } from './state';
 import { formationSlots, STYLES, type Slot } from './tactics';
+import { XT, XT_DU, XT_DW } from './xt';
 import type { BodyPart, RestartType, Side } from './types';
 
 const R = TUNING.ballRadius;
@@ -36,6 +37,13 @@ const goalY = (m: Match) => m.W / 2;
 
 /** Valor de uma posição para a equipa com a bola (probabilidade aproximada de golo na posse). */
 export function threat(m: Match, side: Side, x: number, y: number): number {
+  if (XT) {
+    // Grelha aprendida (scripts/learn-xt.ts), com interpolação bilinear.
+    const fu = clamp(m.u(side, x) / XT_DU, 0, XT.length - 1), fw = clamp(Math.abs(y - goalY(m)) / XT_DW, 0, XT[0].length - 1);
+    const i = Math.min(XT.length - 2, Math.floor(fu)), j = Math.min(XT[0].length - 2, Math.floor(fw));
+    const a = fu - i, b = fw - j;
+    return (XT[i][j] * (1 - a) + XT[i + 1][j] * a) * (1 - b) + (XT[i][j + 1] * (1 - a) + XT[i + 1][j + 1] * a) * b;
+  }
   const d = m.distToGoal(side, x);
   const off = Math.abs(y - goalY(m));
   const shot = d >= m.laws.headZone ? 0.16 * Math.exp(-(((d - m.laws.headZone - 3) / 8) ** 2)) * Math.exp(-((off / 16) ** 2)) : 0;
@@ -204,6 +212,7 @@ export function liveTick(m: Match) {
     }
   }
 
+  if (m.owner) supportRuns(m, m.owner, targets, wants);
   for (const side of [0, 1] as Side[]) boxDefence(m, side, targets);
   // Marcação de perto ao pontapeador adversário quando ele está ao alcance da baliza.
   for (const side of [0, 1] as Side[]) {
@@ -246,6 +255,49 @@ export function liveTick(m: Match) {
   }
 }
 
+/**
+ * Apoios: os colegas mais perto de quem tem a bola procuram espaço com linha de passe limpa (8 a 20 m), sem ficarem
+ * em fora de jogo nem em cima uns dos outros. Sob pressão, um deles aproxima-se para dar uma saída curta.
+ */
+function supportRuns(m: Match, own: PlayerState, targets: Map<PlayerState, { x: number; y: number }>, wants: Map<PlayerState, number>) {
+  const side = own.side;
+  const opps = m.onPitch((1 - side) as Side);
+  const line = offsideLineU(m, side);
+  const pr = pressureOn(m, own);
+  const mates = m.onPitch(side).filter((q) => q !== own && !isLineGuard(m, q) && q.pos !== 'G' && !targets.has(q))
+    .sort((x, y) => dist(x.x, x.y, own.x, own.y) - dist(y.x, y.y, own.x, own.y)).slice(0, pr.pressure > 0.2 ? 3 : 2);
+  const taken: { x: number; y: number }[] = [];
+  const ownU = m.u(side, own.x);
+  for (const q of mates) {
+    let best: { x: number; y: number } | null = null, bestS = -Infinity;
+    const reach = q.vmax * 2.2;
+    for (let k = 0; k < 12; k++) {
+      const ang = (k / 12) * Math.PI * 2;
+      for (const r of pr.pressure > 0.2 ? [8, 12, 16] : [10, 15, 20]) {
+        const sx = own.x + Math.cos(ang) * r, sy = own.y + Math.sin(ang) * r;
+        if (sx < 1 || sx > m.L - 1 || sy < 1.5 || sy > m.W - 1.5) continue;
+        const su = m.u(side, sx);
+        if (su > line - 0.5 || su < ownU - 14) continue;
+        const run = dist(q.x, q.y, sx, sy);
+        if (run > reach + 8) continue;
+        let lane = 6, mark = 6;
+        for (const o of opps) {
+          lane = Math.min(lane, pointSeg(o.x, o.y, own.x, own.y, sx, sy).d);
+          mark = Math.min(mark, dist(o.x, o.y, sx, sy));
+        }
+        let crowd = 0;
+        for (const t of taken) if (dist(t.x, t.y, sx, sy) < 7) crowd++;
+        const s = 0.5 * lane / 6 + 0.3 * mark / 6 + 2.5 * threat(m, side, sx, sy) + 0.05 * (su - ownU) / 10 - 0.02 * run - 0.6 * crowd;
+        if (s > bestS) { bestS = s; best = { x: sx, y: sy }; }
+      }
+    }
+    if (!best) continue;
+    taken.push(best);
+    targets.set(q, best);
+    wants.set(q, clamp(0.5 + dist(q.x, q.y, best.x, best.y) / 15, 0.5, 0.95));
+  }
+}
+
 // ───────────── decisões com bola ─────────────
 
 function shotSigma(m: Match, p: PlayerState, pressure: number, powerFrac: number, setPiece: boolean) {
@@ -278,7 +330,7 @@ function shotOption(m: Match, p: PlayerState, pressure: number, setPiece: boolea
   const P = pWithin(tol, sigma) * phi((kmax - req) / (0.05 * req)) * (1 - 0.3 * pressure * (setPiece ? 0 : 1));
   const via = m.style(p.side).via.remate;
   const pk = p.pos === 'P' ? 1.15 : 1;
-  return { kind: 'shot', ev: (P * 1.0 - (1 - P) * 0.035) * via * pk };
+  return { kind: 'shot', ev: (P * 1.0 - (1 - P) * 0.01) * via * pk };
 }
 
 function aerialStrength(p: PlayerState, z = 2.3) {
@@ -304,13 +356,16 @@ function crossOption(m: Match, p: PlayerState, pressure: number): Option | null 
     const head = (0.14 + 0.22 * n(q.def.attrs.cabeceamento)) * (dg < 12 ? 1 : 0.55) * 0.82 ** guardsOnLine;
     const Dc = dist(m.ball.x, m.ball.y, q.x, q.y);
     const del = clamp(0.4 + 0.45 * n(p.def.attrs.cruzamento) - 0.3 * pressure - 0.004 * Math.max(0, Dc - 25), 0.1, 0.9);
-    opts.push({ kind: 'cross', ev: (del * win * head + 0.02) * m.style(side).via.cabeca, target: q });
+    opts.push({ kind: 'cross', ev: (del * win * head + 0.006) * m.style(side).via.cabeca, target: q });
   }
   // O cruzamento procura quem está mais solto, não sempre o mesmo cabeceador: escolha ponderada.
   const best = opts.reduce((a, b) => (b.ev > a.ev ? b : a));
   const pick = opts[m.rng.weighted(opts.map((o) => Math.exp((o.ev - best.ev) / 0.035)))];
   return { ...pick, ev: best.ev };
 }
+
+/** Custo de perder a bola num ponto: o perigo que o adversário passa a ter dali, mais um pouco pela posse perdida. */
+function lossCost(m: Match, side: Side, x: number, y: number) { return 0.004 + threat(m, (1 - side) as Side, x, y); }
 
 function passOptions(m: Match, p: PlayerState, pressure: number): Option[] {
   const side = p.side;
@@ -334,15 +389,18 @@ function passOptions(m: Match, p: PlayerState, pressure: number): Option[] {
       if (Math.abs(yAtGoal - goalY(m)) < 8) continue;
     }
     if (m.u(side, q.x) > m.L / 2 && m.u(side, lx) > line + 0.2 && aware > 0.6) continue;
-    const tb = D / 13;
+    // Mesmo modelo que a física: velocidade do passe (doPass) e tempo de reação de quem corta (interceptFor).
+    const tb = D / (passSpeed(D) * 0.88);
     let keep = 1, landingOpp = 0;
+    const tq = 0.15 + Math.max(0, dist(q.x, q.y, lx, ly) - 0.6) / (q.vmax * 0.95);
     for (const o of opps) {
       const ps = pointSeg(o.x, o.y, m.ball.x, m.ball.y, lx, ly);
-      if (ps.d < 8) {
-        const to = Math.max(0, ps.d - 0.8) / (o.vmax * 0.9) + 0.25;
-        keep *= 1 - 0.8 * sigmoid((tb * ps.t - to) * 4);
+      if (ps.d < 9) {
+        const to = 0.15 + Math.max(0, ps.d - 0.85) / (o.vmax * 0.95);
+        keep *= 1 - 0.9 * sigmoid((tb * ps.t - to) * 5);
       }
-      if (dist(o.x, o.y, lx, ly) < 3) landingOpp++;
+      const dl = dist(o.x, o.y, lx, ly);
+      if (dl < 3 || 0.15 + Math.max(0, dl - 0.6) / (o.vmax * 0.95) < tq - 0.2) landingOpp++;
     }
     const acc = 0.97 - D * 0.004 * (1.3 - n(p.def.attrs.passe)) - 0.15 * pressure;
     const ground = clamp(acc * keep * (landingOpp ? 0.85 : 1), 0.02, 0.98);
@@ -350,28 +408,42 @@ function passOptions(m: Match, p: PlayerState, pressure: number): Option[] {
     const useLob = D > 25 && lofted > ground + 0.05;
     const P = useLob ? lofted : ground;
     const V = threat(m, side, lx, ly);
-    const loss = m.u(side, p.x) < m.laws.headZone ? 0.06 : 0.025;
+    // Perder a bola custa o perigo que o adversário ganha onde a recupera (a meio do caminho).
+    const loss = lossCost(m, side, (m.ball.x + lx) / 2, (m.ball.y + ly) / 2);
     const progress = (m.u(side, lx) - m.u(side, p.x)) / 100;
     const ev = P * V - (1 - P) * loss + (cons < 0 ? 0.012 * P * -cons : 0) + (cons > 0 ? 0.03 * progress * cons : 0);
-    out.push({ kind: useLob ? 'lob' : 'pass', ev, target: q, tx: lx, ty: ly });
+    out.push({ kind: useLob ? 'lob' : 'pass', ev, target: q, tx: lx, ty: ly, prob: P } as any);
   }
   return out;
 }
 
+/** Conduzir: várias direções (baliza, em frente, para o meio, para longe do adversário); escolhe a melhor. */
 function dribbleOption(m: Match, p: PlayerState, pr: ReturnType<typeof pressureOn>): Option {
   const side = p.side;
   const gx = m.oppGoalX(side);
-  let dx = gx - p.x, dy = goalY(m) - p.y;
-  const d = hyp(dx, dy) || 1; dx /= d; dy /= d;
-  if (pr.nearest && pr.d < 5) {
-    const ax = p.x - pr.nearest.x, ay = p.y - pr.nearest.y, ad = hyp(ax, ay) || 1;
-    dx = dx * 0.7 + (ax / ad) * 0.3; dy = dy * 0.7 + (ay / ad) * 0.3;
-  }
-  const tx = clamp(p.x + dx * 7, 1, m.L - 1), ty = clamp(p.y + dy * 7, 1.5, m.W - 1.5);
+  const fwd = m.attacksPlusX[side] ? 1 : -1;
+  const dirs: [number, number][] = [];
+  { const dx = gx - p.x, dy = goalY(m) - p.y, d = hyp(dx, dy) || 1; dirs.push([dx / d, dy / d]); }
+  dirs.push([fwd, 0]);
+  { const dy = goalY(m) - p.y; const d = hyp(1, dy / 12) || 1; dirs.push([fwd / d, (dy / 12) / d]); }
+  if (pr.nearest && pr.d < 6) { const ax = p.x - pr.nearest.x, ay = p.y - pr.nearest.y, ad = hyp(ax, ay) || 1; dirs.push([ax / ad * 0.6 + fwd * 0.4, ay / ad * 0.6]); }
   const a = p.def.attrs;
-  const defSkill = pr.nearest ? n(pr.nearest.def.attrs.desarme) : 0.5;
-  const keep = 1 - pr.pressure * 0.55 * (defSkill + 0.3) / (n(a.drible) * 0.7 + n(a.controlo) * 0.3 + 0.3);
-  return { kind: 'dribble', ev: keep * threat(m, side, tx, ty) - (1 - keep) * 0.03, tx, ty };
+  const skill = n(a.drible) * 0.7 + n(a.controlo) * 0.3 + 0.3;
+  const opps = m.onPitch((1 - side) as Side);
+  let best: Option | null = null;
+  for (const [ux, uy] of dirs) {
+    const tx = clamp(p.x + ux * 7, 1, m.L - 1), ty = clamp(p.y + uy * 7, 1.5, m.W - 1.5);
+    let keep = 1 - pr.pressure * 0.55 * ((pr.nearest ? n(pr.nearest.def.attrs.desarme) : 0.5) + 0.3) / skill;
+    for (const o of opps) {
+      if (o === pr.nearest) continue;
+      const ps = pointSeg(o.x, o.y, p.x, p.y, tx, ty);
+      if (ps.d < 3) keep *= 1 - 0.35 * (1 - ps.d / 3) * (n(o.def.attrs.desarme) + 0.3) / skill;
+    }
+    keep = clamp(keep, 0.05, 1);
+    const ev = keep * threat(m, side, tx, ty) - (1 - keep) * lossCost(m, side, p.x, p.y);
+    if (!best || ev > best.ev) best = { kind: 'dribble', ev, tx, ty };
+  }
+  return best!;
 }
 
 export function ownerAct(m: Match, p: PlayerState) {
@@ -394,7 +466,9 @@ export function decideAndAct(m: Match, p: PlayerState, setPiece: RestartType | n
   if (setPiece !== 'corner') opts.push(...passOptions(m, p, pr.pressure));
   if (!setPiece) {
     opts.push(dribbleOption(m, p, pr));
-    opts.push({ kind: 'hold', ev: threat(m, p.side, p.x, p.y) * 0.96 - pr.pressure * 0.012 });
+    // Segurar a bola: sob pressão arrisca perdê-la; sem pressão, cada segundo parado deixa a defesa organizar-se.
+    const held = p.holdSince != null ? m.t - p.holdSince : 0;
+    opts.push({ kind: 'hold', ev: threat(m, p.side, p.x, p.y) * (0.94 - 0.45 * pr.pressure) - 0.45 * pr.pressure * lossCost(m, p.side, p.x, p.y) - 0.002 * held });
   }
   if (!opts.length) {
     // Sem opções: alívio para a frente.
@@ -405,14 +479,16 @@ export function decideAndAct(m: Match, p: PlayerState, setPiece: RestartType | n
   const best = Math.max(...opts.map((o) => o.ev));
   const i = m.rng.weighted(opts.map((o) => Math.exp((o.ev - best) / T)));
   const o = opts[i];
+  if (!setPiece && m.learn) m.learn.dec.push([m.t, p.side, m.u(p.side, m.ball.x), m.ball.y]);
   switch (o.kind) {
     case 'shot': return doShot(m, p, pr.pressure, setPiece);
     case 'cross': return doCross(m, p, o.target!, pr.pressure, setPiece);
-    case 'pass': return doPass(m, p, o.tx!, o.ty!, pr.pressure, setPiece);
-    case 'lob': return doLob(m, p, o.tx!, o.ty!, setPiece, 'pass');
+    case 'pass': (m as any).lastPassP = (o as any).prob; (m as any).lastPassFrom = { x: p.x, y: p.y, tx: o.tx, ty: o.ty, recv: o.target }; (m as any).lastPassD = dist(p.x, p.y, o.tx!, o.ty!); return doPass(m, p, o.tx!, o.ty!, pr.pressure, setPiece);
+    case 'lob': (m as any).lastPassP = null; return doLob(m, p, o.tx!, o.ty!, setPiece, 'pass');
     case 'dribble': p.dribbleTo = { x: o.tx!, y: o.ty! }; p.tx = o.tx!; p.ty = o.ty!; p.want = 0.9; break;
-    case 'hold': p.dribbleTo = null; p.tx = p.x; p.ty = p.y; p.want = 0.3; break;
+    case 'hold': p.dribbleTo = null; p.tx = p.x; p.ty = p.y; p.want = 0.3; p.holdSince ??= m.t; break;
   }
+  if (o.kind !== 'hold') p.holdSince = null;
   p.nextDecision = m.t + TUNING.decisionEvery * (0.8 + 0.5 * m.rng.next());
 }
 
@@ -450,9 +526,12 @@ export function doCross(m: Match, p: PlayerState, q: PlayerState, pressure: numb
   m.event('cruzamento', { side: p.side, pid: p.def.id, pid2: q.def.id, data: { setPiece } });
 }
 
+/** Velocidade de um passe rasteiro: firme, para não dar tempo ao corte, e mais forte quanto mais longe. */
+const passSpeed = (D: number) => clamp(Math.sqrt(150 + 4 * D), 12, 26);
+
 export function doPass(m: Match, p: PlayerState, tx: number, ty: number, pressure: number, setPiece: RestartType | null) {
   const D = dist(m.ball.x, m.ball.y, tx, ty);
-  const speed = clamp(Math.sqrt(100 + 2 * 0.95 * D), 9, 26);
+  const speed = passSpeed(D);
   const sigma = TUNING.passYawBase + TUNING.passYawSkill * (1 - n(p.def.attrs.passe)) * (1 + pressure);
   const ang = Math.atan2(ty - m.ball.y, tx - m.ball.x) + m.rng.normal(0, sigma);
   m.release(p, { vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, vz: 0 }, 'pe', 'pass', setPiece);
@@ -568,7 +647,7 @@ function attempt(m: Match, p: PlayerState, d: number, part: BodyPart): boolean {
   const rel = hyp3(b.vx - p.vx, b.vy - p.vy, b.vz);
   const rain = 1 - 0.02 * Math.min(m.env.rain, 5);
   let pc: number;
-  if (part === 'pe') pc = clamp(0.95 - 0.028 * Math.max(0, rel - 7) + 0.1 * (n(a.controlo) - 0.5) - 0.15 * Math.max(0, d - 0.6), 0.08, 0.97);
+  if (part === 'pe') pc = clamp(0.96 - 0.016 * Math.max(0, rel - 11) + 0.1 * (n(a.controlo) - 0.5) - 0.12 * Math.max(0, d - 0.7), 0.08, 0.97);
   else if (part === 'cabeca') pc = clamp(0.88 - 0.02 * Math.max(0, rel - 12) + 0.1 * (n(a.cabeceamento) - 0.5), 0.2, 0.95);
   else pc = clamp(0.8 - 0.03 * Math.max(0, rel - 8) + 0.15 * (n(a.controlo) - 0.5), 0.1, 0.9);
   const gb = m.goalbound(p.side);
@@ -719,10 +798,12 @@ export function contests(m: Match, dt: number) {
       if (resolveIncident(m, inc, false)) return;
       continue;
     }
-    if (!m.rng.chance(TUNING.tackleRate * dt * aggr)) continue;
+    // Quem está parado com a bola é mais fácil de desarmar.
+    const still = hyp(own.vx, own.vy) < 1.5;
+    if (!m.rng.chance(TUNING.tackleRate * dt * aggr * (still ? 1.8 : 1))) continue;
     q.stats.tackles++;
     const pWin = clamp(0.32 + 0.45 * (n(qa.desarme) - (n(oa.drible) + n(oa.controlo)) / 2) + 0.12 * (n(qa.forca) - n(oa.forca)) +
-      0.08 * (n(qa.equilibrio) - n(oa.equilibrio)) - 0.05 * Math.min(m.env.rain, 4) / 4, 0.08, 0.8);
+      0.08 * (n(qa.equilibrio) - n(oa.equilibrio)) - 0.05 * Math.min(m.env.rain, 4) / 4 + (still ? 0.1 : 0), 0.08, 0.85);
     if (m.rng.chance(pWin)) {
       m.owner = null;
       if (m.rng.chance(0.5)) { m.giveBall(q, 'pe', 'tackle'); }

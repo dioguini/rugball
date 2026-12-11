@@ -26,6 +26,8 @@ export interface PlayerState {
   lockUntil: number;
   /** Ação de condução em curso (alvo para onde leva a bola). */
   dribbleTo: { x: number; y: number } | null;
+  /** Desde quando segura a bola parado (para não ficar com ela sem fazer nada). */
+  holdSince?: number | null;
   stats: PlayerStats;
 }
 
@@ -128,6 +130,7 @@ export interface MatchResult {
   realSeconds: number;
   usefulSeconds: number;
   tracking?: Tracking;
+  learn?: { dec: number[][]; touch: number[][]; goal: number[][] };
 }
 
 export type { Ball, TouchRec };

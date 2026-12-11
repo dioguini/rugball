@@ -9,6 +9,8 @@ export interface TouchRec {
   kind: TouchKind;
   /** O toque dá a entender intenção (falso só nos desvios involuntários). */
   deliberate: boolean;
+  /** Já contado como passe certo (estatística). */
+  counted?: boolean;
   x: number; y: number; z: number;
   /** Velocidade da bola logo a seguir ao toque (m/s). */
   v?: number;

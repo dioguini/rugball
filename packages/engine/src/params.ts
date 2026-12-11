@@ -61,7 +61,7 @@ export const TUNING = {
   headerYawBase: 0.26, headerYawSkill: 0.1,
   // decisões
   decisionEvery: 0.4,
-  softmaxT: 0.012,
+  softmaxT: 0.003,
   // faltas
   tackleRate: 0.8, foulBase: 0.085, tacticalFoulRate: 0.35, handballRate: 0.004,
   headClashRate: 0.0025, injuryRatePerMin: 0.0006,
