@@ -298,6 +298,7 @@ function supportRuns(m: Match, own: PlayerState, targets: Map<PlayerState, { x: 
   }
 }
 
+export const DEBUG: Record<string, number> = {};
 // ───────────── decisões com bola ─────────────
 
 function shotSigma(m: Match, p: PlayerState, pressure: number, powerFrac: number, setPiece: boolean) {
@@ -330,7 +331,7 @@ function shotOption(m: Match, p: PlayerState, pressure: number, setPiece: boolea
   const P = pWithin(tol, sigma) * phi((kmax - req) / (0.05 * req)) * (1 - 0.3 * pressure * (setPiece ? 0 : 1));
   const via = m.style(p.side).via.remate;
   const pk = p.pos === 'P' ? 1.15 : 1;
-  return { kind: 'shot', ev: (P * 1.0 - (1 - P) * 0.01) * via * pk };
+  return { kind: 'shot', ev: (TUNING.shotValue * P - (1 - P) * 0.01) * via * pk };
 }
 
 function aerialStrength(p: PlayerState, z = 2.3) {
@@ -356,7 +357,7 @@ function crossOption(m: Match, p: PlayerState, pressure: number): Option | null 
     const head = (0.14 + 0.22 * n(q.def.attrs.cabeceamento)) * (dg < 12 ? 1 : 0.55) * 0.82 ** guardsOnLine;
     const Dc = dist(m.ball.x, m.ball.y, q.x, q.y);
     const del = clamp(0.4 + 0.45 * n(p.def.attrs.cruzamento) - 0.3 * pressure - 0.004 * Math.max(0, Dc - 25), 0.1, 0.9);
-    opts.push({ kind: 'cross', ev: (del * win * head + 0.006) * m.style(side).via.cabeca, target: q });
+    opts.push({ kind: 'cross', ev: (TUNING.crossValue * del * win * head + 0.004) * m.style(side).via.cabeca, target: q });
   }
   // O cruzamento procura quem está mais solto, não sempre o mesmo cabeceador: escolha ponderada.
   const best = opts.reduce((a, b) => (b.ev > a.ev ? b : a));
@@ -479,6 +480,7 @@ export function decideAndAct(m: Match, p: PlayerState, setPiece: RestartType | n
   const best = Math.max(...opts.map((o) => o.ev));
   const i = m.rng.weighted(opts.map((o) => Math.exp((o.ev - best) / T)));
   const o = opts[i];
+  if (!setPiece) { const k = `${o.kind}|${pr.pressure > 0.3 ? 'p' : 'l'}|${m.distToGoal(p.side, p.x) < m.laws.headZone ? 'zc' : m.u(p.side, p.x) > m.L / 2 ? 'zr' : 'def'}`; DEBUG[k] = (DEBUG[k] ?? 0) + 1; }
   if (!setPiece && m.learn) m.learn.dec.push([m.t, p.side, m.u(p.side, m.ball.x), m.ball.y]);
   switch (o.kind) {
     case 'shot': return doShot(m, p, pr.pressure, setPiece);

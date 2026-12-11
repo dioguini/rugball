@@ -61,6 +61,8 @@ export const TUNING = {
   headerYawBase: 0.26, headerYawSkill: 0.1,
   // decisões
   decisionEvery: 0.4,
+  /** Calibração do valor que o jogador dá a cruzar e a rematar (para bater com o que acontece em jogo). */
+  crossValue: 0.4, shotValue: 1.3,
   softmaxT: 0.003,
   // faltas
   tackleRate: 0.8, foulBase: 0.085, tacticalFoulRate: 0.35, handballRate: 0.004,
